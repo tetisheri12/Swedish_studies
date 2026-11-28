@@ -309,7 +309,7 @@ window.catAvatar=function(av){var m=AVRE.exec(av||'');return m?avHTML(m[1]):null
   <a class="brandlogo" href="daily.html"><img src="icon-192.png" alt="" width="38" height="38"><strong>RAGNARS SKATT</strong></a>
   <nav aria-label="Main navigation">
     <a href="daily.html">Idag</a>
-    <a href="index.html">Uppdrag</a>
+    <a href="uppdrag.html">Uppdrag</a>
     <a href="arena.html" aria-current="page">Arena</a>
     
     <a href="reader.html">Läsa</a>
@@ -1404,4 +1404,4 @@ if(EMBED){
   const gm=GAMES.find(g=>g.id===gid);if(!gm){post({type:'arena-close'})}else{$('home').hidden=true;$('play').hidden=false;const s=$('stage');s.replaceChildren();const h=node('h2',gm.e+' '+gm.name);h.lang='sv';s.append(node('div',(gm.lvl||'')+' · '+gm.en,'label'),h);const dp=demoPlayer(gm.id);if(dp)s.append(dp);const d=node('div','','sheet');d.innerHTML=gm.sheet;d.lang='sv';s.append(d);const r=node('div','','row center');const go=button('Start ▶  (10 questions)',()=>start([gid]),'primary');go.style.fontSize='20px';r.append(go);s.append(r)}
 }else{(function(){const pr=window.SV&&SV.cur();if(!pr)return;const nm=String(pr.name).toLowerCase();let me=S.players.find(x=>String(x.name).toLowerCase()===nm);
   if(!me){me={id:'pf-'+pr.id,name:pr.name,av:pr.av||AVATARS[S.players.length%AVATARS.length],lv:pr.lv==='pro'?'pro':'junior',xp:0,best:{},miss:{}};S.players.push(me);save()}picked=[me.id]})();renderHome();{const g0=QS.get('game');if(g0&&GAMES.some(g=>g.id===g0)&&picked.length)setTimeout(()=>start([g0]),0)}}
-</script><nav class="tabbar" aria-label="App"><a href="daily.html"><i>🏠</i>Idag</a><a href="index.html"><i>🗺️</i>Uppdrag</a><a href="arena.html" aria-current="page"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html"><i>🎧</i>Resurser</a></nav><script>initCatSay()</script></body></html>
+</script><nav class="tabbar" aria-label="App"><a href="daily.html"><i>🏠</i>Idag</a><a href="uppdrag.html"><i>🗺️</i>Uppdrag</a><a href="arena.html" aria-current="page"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html"><i>🎧</i>Resurser</a></nav><script>initCatSay()</script></body></html>

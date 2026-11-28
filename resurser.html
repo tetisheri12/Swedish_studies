@@ -279,7 +279,7 @@ window.catAvatar=function(av){var m=AVRE.exec(av||'');return m?avHTML(m[1]):null
 })();
 </script></head><body><header><a class="brandlogo" href="daily.html"><img src="icon-192.png" alt="" width="38" height="38"><strong>RAGNARS SKATT</strong></a><nav aria-label="Main navigation">
     <a href="daily.html">Idag</a>
-    <a href="index.html">Uppdrag</a>
+    <a href="uppdrag.html">Uppdrag</a>
     <a href="arena.html">Arena</a>
     
     <a href="reader.html">Läsa</a>
@@ -311,4 +311,4 @@ function button(x,f,c){const b=node('button',x,c);b.type='button';b.onclick=f;re
 function mediaCard(title,sub,embed,link,extra){const d=node('div','','mcard');const h=node('div','','mhead');const t=node('div');t.append(node('b',title),node('div',sub,'muted'));const open=button('▶ Visa',()=>{const ex=d.querySelector('.mbody');if(ex){ex.remove();open.textContent='▶ Visa';return}const b=node('div','','mbody');const w=node('div','','vid'+(extra||''));const f=node('iframe');f.src=embed;f.title=title;f.allow='autoplay *; encrypted-media *; picture-in-picture; fullscreen; clipboard-write';f.allowFullscreen=true;f.loading='lazy';w.append(f);b.append(w);const a=node('a','Open ↗');a.href=link;a.target='_blank';a.rel='noopener';b.append(a);d.append(b);open.textContent='✕ Stäng'});h.append(t,open);d.append(h);return d}
 PODCASTS.forEach(x=>document.getElementById('podList').append(mediaCard(x[0],x[1]+' · from '+x[4],x[2],x[3],' pod')));
 CHANNELS.forEach(x=>document.getElementById('chanList').append(mediaCard(x[0],x[4]+(x[3]==='sv'?' · på svenska':' · in English'),'https://www.youtube-nocookie.com/embed/videoseries?list=UU'+x[2].slice(2)+'&hl=sv&cc_lang_pref=sv','https://www.youtube.com/@'+x[1])));
-</script><nav class="tabbar" aria-label="App"><a href="daily.html"><i>🏠</i>Idag</a><a href="index.html"><i>🗺️</i>Uppdrag</a><a href="arena.html"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html" aria-current="page"><i>🎧</i>Resurser</a></nav></body></html>
+</script><nav class="tabbar" aria-label="App"><a href="daily.html"><i>🏠</i>Idag</a><a href="uppdrag.html"><i>🗺️</i>Uppdrag</a><a href="arena.html"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html" aria-current="page"><i>🎧</i>Resurser</a></nav></body></html>

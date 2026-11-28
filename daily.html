@@ -366,7 +366,7 @@ body.nopeople #backup{display:none}
   <a class="brandlogo" href="daily.html"><img src="icon-192.png" alt="" width="38" height="38"><strong>RAGNARS SKATT</strong></a>
   <nav aria-label="Main navigation">
     <a href="daily.html" aria-current="page">Idag</a>
-    <a href="index.html">Uppdrag</a>
+    <a href="uppdrag.html">Uppdrag</a>
     <a href="arena.html">Arena</a>
     
     <a href="reader.html">Läsa</a>
@@ -1801,7 +1801,7 @@ function renderMap(){const box=$('map');box.replaceChildren();box.append(chaseBa
     const m=node('div','','map');us.forEach(u=>{const k=UIDX.get(u.id);const d=node('div','','stn'+(ust(u).done?' done':k===S.unit?' cur':k>S.unit?' locked':''));const b=button(ust(u).done?'✓':String(k+1),()=>stationInfo(u));b.title=u.title;b.setAttribute('aria-label','Station '+(k+1)+': '+u.title);d.append(b);if(u!==us[us.length-1])d.append(node('span','','ln'));m.append(d)});box.append(m)})}
 function stationInfo(u){const k=UIDX.get(u.id),st=ust(u);const b=$('dlgbody');b.replaceChildren(node('div',u.lvl+' · '+BOOKS[u.book]+' · '+u.ch,'label'),node('h2','Station '+(k+1)+': '+u.title));
   const g=GAME_NAMES[u.game]||['🎯',u.game];b.append(node('p',unitWords(u).length+' words · grammar: '+g[0]+' '+g[1]+' · '+u.videos.length+' video'+(u.videos.length>1?'s':'')));b.append(sv('p','🎙 '+u.q,'muted'));
-  {const p0=curProf();const gd0=(readLS(profKeyB('swedish-gram-v1',p0))||{}).done||{};const mst0=missState(p0);const lk=node('div','','row');const ga=node('a','🎓 Grammar lesson');ga.href='grammatik.html#'+u.game;lk.append(ga);(ST_MISS[u.id]||[]).forEach(i=>{const s=mst0(i);if(!s)return;const a=node('a','📖 '+s.m.title+' '+s.n+'/'+s.tot);a.href='index.html#m='+i;lk.append(a)});b.append(lk)}
+  {const p0=curProf();const gd0=(readLS(profKeyB('swedish-gram-v1',p0))||{}).done||{};const mst0=missState(p0);const lk=node('div','','row');const ga=node('a','🎓 Grammar lesson');ga.href='grammatik.html#'+u.game;lk.append(ga);(ST_MISS[u.id]||[]).forEach(i=>{const s=mst0(i);if(!s)return;const a=node('a','📖 '+s.m.title+' '+s.n+'/'+s.tot);a.href='uppdrag.html#m='+i;lk.append(a)});b.append(lk)}
   if(st.done)b.append(node('p','✓ Done! Its words keep coming back in your reviews.','fb ok'));
   if(k!==S.unit)b.append(button(k>S.unit?'🔒 Jump to this station (parent)':'Go back to this station',()=>{const go=()=>{S.unit=k;save();$('dlg').close();renderHome()};if(k>S.unit){$('dlg').close();needPin(()=>{if(confirm('Jump ahead to station '+(k+1)+'? Earlier stations stay open.')){S.unit=k;save();renderHome()}})}else go()}));
   $('dlgclose').onclick=()=>$('dlg').close();$('dlg').showModal()}
@@ -1834,7 +1834,7 @@ function runLesson(){const u=curUnit(),id=nextLesson(u);if(!id){finishStep();ret
   const f=node('iframe');f.className='arena';f.title='Grammar lesson';f.src='grammatik.html?embed=1#'+id;s.append(f);lessonMsg=m=>{if(m.type==='gram-next'){lessonMsg=null;finishStep()}};
   const r=node('div',undefined,'row');r.append(button('Skip today',()=>{lessonMsg=null;finishStep()}),exitBtn());s.append(r)}
 function runMission(){const u=curUnit(),pk=nextMissionFor(u);if(!pk){finishStep();return}const [mi,st0]=pk;const base=st0.n;let fired=false;const s=shell('📖 '+st0.m.title,'Do about 5 challenges today.');
-  const f=node('iframe');f.className='arena';f.title='Mission';f.src='index.html?embed=1#m='+mi;s.append(f);
+  const f=node('iframe');f.className='arena';f.title='Mission';f.src='uppdrag.html?embed=1#m='+mi;s.append(f);
   missionMsg=m=>{if(m.type==='mission-progress'&&m.i===mi&&!fired&&(m.solved-base>=5||m.done)){fired=true;toast('🎉 Bra! Klart för idag');setTimeout(()=>{missionMsg=null;finishStep()},1200)}};
   const r=node('div',undefined,'row');r.append(button('Done for today →',()=>{missionMsg=null;finishStep()},'primary'),exitBtn());s.append(r)}
 function runStep(){({ear:runEar,review:runReview,new:runNew,lesson:runLesson,game:runGame,watch:runWatch,mission:runMission,say:runSay})[STEPS[stepIdx][0]]()}
@@ -1842,7 +1842,7 @@ function backHome(){if(synth)synth.cancel();stopRec();$('session').hidden=true;$
 function exitBtn(){return button('Pause — back to start',backHome)}
 function confetti(s,n){const em=['🎉','⭐','⚽','🏆','✨','🇸🇪'];for(let i=0;i<(n||26);i++){const c=node('span',pickOne(em),'confetti');c.style.left=Math.random()*95+'%';c.style.animationDelay=(Math.random()*.9)+'s';s.append(c);setTimeout(()=>c.remove(),3600)}}
 function celebrate(){if(window.catDance)setTimeout(()=>catDance('Dagen klar!','Alla steg gjorda i dag – Ragnar dansar! 🐾'),500);const s=shell();s.append(window.catEl?catEl('happy','orange','bigcat party'):node('div','🏆','party'),node('h2','Bra jobbat! Klart för idag.'),node('p','Streak: '+streak()+' 🔥 · '+(S.xp||0)+' XP. Every word you practised today will come back at the right time. Vi ses imorgon!'));
-  const r=node('div',undefined,'row center');{const bm=node('a','📖 Bonus: Uppdrag');bm.href='index.html';r.append(bm)}r.append(button('Practise a few more cards',()=>{stepIdx=STEPS.findIndex(x=>x[0]==='review');runReview(true)}),button('Back to start',backHome,'primary'));s.append(r);confetti(s)}
+  const r=node('div',undefined,'row center');{const bm=node('a','📖 Bonus: Uppdrag');bm.href='uppdrag.html';r.append(bm)}r.append(button('Practise a few more cards',()=>{stepIdx=STEPS.findIndex(x=>x[0]==='review');runReview(true)}),button('Back to start',backHome,'primary'));s.append(r);confetti(s)}
 function stationDone(u){if(window.catDance)setTimeout(()=>catDance('Station klar!',u.title+' ✓'),900);const st=ust(u);st.done=true;S.xp=(S.xp||0)+50;const k=UIDX.get(u.id);if(S.unit===k&&k<UNITS.length-1)S.unit=k+1;save();
   const s=shell();const g=SAGA.get(u.id)||{e:'🎖️',badge:u.title};s.append(node('h2','Station klar: '+u.title+'!'));
   const rv=node('div','','reveal');const st2=node('div','','stone');st2.append(node('div',g.e,'e'),node('b',g.badge),node('div',toRunes(g.badge),'r'));rv.append(st2);s.append(rv);
@@ -2253,4 +2253,4 @@ window.addEventListener('pageshow',()=>{if(!$('home').hidden&&curProf()){load();
 /* ---------- boot ---------- */
 if(!P.list.length&&readLS(BASEKEY)){P.list.push({id:'p1',name:'Spelare 1',av:'⚽',lv:'junior',start:0,harvest:true,s6:1,s7:1});P.cur='p1';saveP();load();showHome();setTimeout(()=>toast('Tip: tap your name (top right) to rename yourself or add a grown-up.'),600)}
 else if(curProf()){load();showHome()}else showPick();
-</script><nav class="tabbar" aria-label="App"><a href="daily.html" aria-current="page"><i>🏠</i>Idag</a><a href="index.html"><i>🗺️</i>Uppdrag</a><a href="arena.html"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html"><i>🎧</i>Resurser</a></nav></body></html>
+</script><nav class="tabbar" aria-label="App"><a href="daily.html" aria-current="page"><i>🏠</i>Idag</a><a href="uppdrag.html"><i>🗺️</i>Uppdrag</a><a href="arena.html"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html"><i>🎧</i>Resurser</a></nav></body></html>
