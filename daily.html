@@ -1930,7 +1930,7 @@ function prodCard(s,c,done){
   const w=c.w,lx=LEXI.get(w);s.append(node('p','What is this in Swedish? Type it — with en or ett if you can.','label'),node('div',picOf(w),'pic'));
   if(S.words[w]&&S.words[w].tag)s.append(node('div',S.words[w].tag,'tag'));if(lx&&lx.clue)s.append(sv('div',lx.clue,'clue'));
   typeIn(s,{ph:'svenska ord',accept:[w,bare(w)],skip:'I’ll say it · Visa svaret',done,reveal:()=>{const h=node('div',undefined,'word');h.append(sv('span',w),sayBtn(w));s.append(h);say(w)}})}
-function selfGrade(s,done){const r=node('div',undefined,'row center');r.append(button('✗ Inte än',()=>done(false)),button('✓ Jag kunde det',()=>done(true),'good'));s.append(node('p','Did you remember it?','muted center'),r)}
+function selfGrade(s,done){const r=node('div',undefined,'row center');const b1=button('✗ Inte än',()=>done(false)),b2=button('✓ Jag kunde det',()=>done(true),'good');b1.disabled=b2.disabled=true;setTimeout(()=>{b1.disabled=b2.disabled=false},1000);r.append(b1,b2);s.append(node('p','Did you remember it?','muted center'),r)}
 function spellCard(s,c,done){
   const w=c.w;s.append(node('p','Listen and write the word','label'),node('div',picOf(w),'pic'));const r0=node('div',undefined,'row center');r0.append(button('🔊 Lyssna',()=>say(w)));s.append(r0);
   const inp=node('input',undefined,'spell');inp.lang='sv';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.spellcheck=false;inp.setAttribute('aria-label','Write the word');
@@ -2028,7 +2028,7 @@ function runUnitCheck(u,after){
     const card=node('div','','okcard');const h=node('div',undefined,'word');h.append(artSpan(vWord(v)),sayBtn(vWord(v)));card.append(h);
     if(v.ex){card.append(exNode(v.ex,false));const r0=node('div','','row center');r0.append(sayBtn(exFull(v.ex),'🔊 Hear sentence'),button('🐢',()=>say(exFull(v.ex),.65)));card.append(r0)}
     const hr=node('div','','row center');hr.append(hintBtn(v.en));card.append(hr);s.append(card);
-    let going=false;const go=(known,cls)=>{if(going)return;going=true;if(!known){if(!unk.has(v.id))fresh++;unk.add(v.id)}else unk.delete(v.id);document.onkeydown=null;
+    let going=false;const t0=Date.now();const go=(known,cls)=>{if(going)return;if(Date.now()-t0<900){toast('Read the word first 🙂');return}going=true;if(!known){if(!unk.has(v.id))fresh++;unk.add(v.id)}else unk.delete(v.id);document.onkeydown=null;
       if(!known){hr.replaceChildren(node('p','= '+v.en,'center'));card.classList.add('okshow');setTimeout(()=>{card.classList.add(cls);setTimeout(()=>{pos++;draw()},230)},1500)}else{card.classList.add(cls);setTimeout(()=>{pos++;draw()},230)}};
     const r=node('div','','row center okbtns');
     r.append(button('✗ Nytt för mig',()=>go(false,'okleft'),'oknew'),button('🤔 Osäker',()=>go(false,'okleft'),'okmaybe'),button('✓ Jag förstår',()=>go(true,'okright'),'primary okyes'));s.append(r);
@@ -2134,7 +2134,9 @@ function runWatch(){
   const ar=node('div','','row');if(!V[3]){const a=node('a','Open on YouTube ↗');a.href='https://www.youtube.com/watch?v='+vid;a.target='_blank';a.rel='noopener';ar.append(a)}
   ar.append(button('📖 Audiobook instead today',()=>{ADB.all().then(bs=>{if(!bs.length){toast('No audiobook yet — a parent can add one in the 🎧 Lyssna tab.');return}w.replaceWith(audioPlayer(bs[0]));toast('Listen for about 10 minutes, then tap ✓ Klar.')}).catch(()=>toast('Audiobooks are not available in this browser.'))}));s.append(ar);
   s.append(node('p','⏱ 5–8 minutes is enough — you can stop any time after that. Afterwards, tell someone at home one thing you learned (in Swedish!).','muted'));
-  const r=node('div',undefined,'row');r.append(button('✓ Klar',()=>{if(!st.videos.includes(vid)&&u.videos.includes(vid))st.videos.push(vid);addXP(5,s);save();finishStep()},'primary'),button('Video doesn’t work',()=>{st.videoSkip=true;save();toast('OK — this station’s video counts as done.');finishStep()}),button('Skip today',finishStep),exitBtn());s.append(r);
+  const r=node('div',undefined,'row');const WAIT=180,t0=Date.now();const klar=button('✓ Klar',()=>{if(!st.videos.includes(vid)&&u.videos.includes(vid))st.videos.push(vid);addXP(5,s);save();finishStep()},'primary');klar.disabled=true;
+  const tick=()=>{const left=WAIT-Math.floor((Date.now()-t0)/1000);if(!document.body.contains(klar)){clearInterval(iv);return}if(left<=0){klar.disabled=false;klar.textContent='✓ Klar';clearInterval(iv)}else klar.textContent='Klar om '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};let iv;
+  r.append(klar,button('Video doesn’t work',()=>{const a=13+Math.floor(Math.random()*7),b=12+Math.floor(Math.random()*7);const v=prompt('Grown-up check: '+a+' × '+b+' = ?');if(v===null)return;if(Number(v)!==a*b){toast('Not quite — ask a grown-up.');return}st.videoSkip=true;save();toast('OK — this station’s video counts as done.');finishStep()}),button('Skip today',finishStep),exitBtn());s.append(r);iv=setInterval(tick,1000);tick();
 }
 
 /* ---------- level test (nivåprov) ---------- */
@@ -2259,7 +2261,7 @@ function runSay(){
   const rb=node('div','','rec');recorder(rb);s.append(rb);
   const ch=node('div',undefined,'chips');const ta=node('textarea');ta.lang='sv';ta.placeholder='Skriv här …';
   usePrompt[2].forEach(x=>ch.append(button(x+' …',()=>{ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+x+' ';ta.focus()})));
-  s.append(ch,ta);const r=node('div',undefined,'row');r.append(button('Save ✓',()=>{const t=ta.value.trim();if(t.length<3){toast('Write at least a few words.');return}stopRec();S.out.push({d:T,q:usePrompt[0],text:t,corr:null,isl});if(!st.said)st.said=true;else if(isl)S.isl[isl]++;addXP(5,s);save();toast('Saved — a parent will check it');finishStep()},'primary'),button('Skip today',()=>{stopRec();finishStep()}),exitBtn());s.append(r);
+  s.append(ch,ta);const r=node('div',undefined,'row');r.append(button('Save ✓',()=>{const t=ta.value.trim();let rest=t.toLowerCase();usePrompt[2].forEach(x=>{rest=rest.split(String(x).toLowerCase()).join(' ')});if((rest.match(/[a-zåäöéü]{2,}/g)||[]).length<3){toast('Write at least 3 words of your own 🙂');return}stopRec();S.out.push({d:T,q:usePrompt[0],text:t,corr:null,isl});if(!st.said)st.said=true;else if(isl)S.isl[isl]++;addXP(5,s);save();toast('Saved — a parent will check it');finishStep()},'primary'),button('Skip today',()=>{stopRec();finishStep()}),exitBtn());s.append(r);
 }
 
 /* ---------- picture word check (A2 core) ---------- */

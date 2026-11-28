@@ -1372,7 +1372,8 @@ function ask(p,q){
 }
 function answer(p,q,ok,given,secs,fb){
   const gm=q.gm;p.miss=p.miss||{};const list=p.miss[gm.id]||(p.miss[gm.id]=[]);const k=q.key;
-  if(ok){R.combo[p.id]++;R.right[p.id]++;const speed=secs<4?5:secs<8?2:0;const pts=10+speed+Math.min(R.combo[p.id]-1,5)*2;R.score[p.id]+=pts;fb.textContent='Rätt! +'+pts+(speed?' ⚡':'');fb.className='fb ok';beep(true);
+  if(ok&&secs<1){R.combo[p.id]=0;fb.textContent='⏱ Too quick — read it first. This one does not count.';fb.className='fb no';beep(false)}
+  else if(ok){R.combo[p.id]++;R.right[p.id]++;const speed=secs<4?5:secs<8?2:0;const pts=10+speed+Math.min(R.combo[p.id]-1,5)*2;R.score[p.id]+=pts;fb.textContent='Rätt! +'+pts+(speed?' ⚡':'');fb.className='fb ok';beep(true);
     if(R.practise){const i=list.indexOf(k);if(i>=0)list.splice(i,1)}}
   else{try{const k='swedish-arena-miss-v1';const all=JSON.parse(localStorage.getItem(k)||'{}');const nm=String(p.name).toLowerCase();const blank=q.kind==='tiles'?q.tiles[1]:q.kind==='gap'?'inte':String(q.answer);(all[nm]=all[nm]||[]).push({full:q.say,blank,game:gm.id});all[nm]=all[nm].slice(-60);localStorage.setItem(k,JSON.stringify(all))}catch(e){}R.combo[p.id]=0;fb.textContent='✗ Inte riktigt';fb.className='fb no';beep(false);if(!list.includes(k))list.push(k);if(list.length>60)list.shift();R.missed.push({p,q,given})}
   const ex=sv('div',q.explain,'hint');ex.style.fontSize='19px';ex.style.color='var(--ink)';ex.append(' ',sayBtn(q.say));
