@@ -862,7 +862,29 @@ På måndag|har|jag|tid.|2
 
 
 /* The journey A1 → C1. One station = one book chapter. Written for this site. */
-const VIDEOS={
+const VIDEOS={'Kq6qJ2DI7R8':['Genus, artiklar, kongruensböjning','Peter SFI','sv'],'eXoAw01tnFw':['Substantiv: singular/plural, obestämd/bestämd','Peter SFI','sv'],'4zBhI3sDElw':['Substantiv: bestämd form och plural','Peter SFI','sv'],'clbb1JKT4LE':['Ska eller kommer att (futurum)','Peter SFI','sv'],'ZP7QmzqZTyg':['Två adverb tillsammans (rumsadverb)','Peter SFI','sv'],'ZYWPz5-LatY':['Positiva och negativa ord','Peter SFI','sv'],'ekiNUKjJ58c':['Förstå verb och tempus','Peter SFI','sv'],'cT-vASpOx4k':['Vad handlar nyheten om?','Peter SFI','sv'],'2QAEYL7Sjzo':['Verb på vintern','Peter SFI','sv'],'gwp-ve_N2bQ':['De svåraste prepositionerna (på och i)','Peter SFI','sv'],'wdcQjATiPnQ':['Olika prepositioner, olika betydelse','Peter SFI','sv'],'eOu5eAsjGMU':['Vi övar bisatsinledare','Peter SFI','sv'],'OZWMHqtQo_8':['Bisatsinledare med exempel','Peter SFI','sv'],'tkitjW_P3gc':['Frågebisats','Peter SFI','sv'],'ha7axzZhx4Y':['Bjuda in – inbjuden (particip)','Peter SFI','sv'],'bgy-x7U9Tds':['Ord med två betydelser','Peter SFI','sv'],'kvWJ1usNd1A':['Jämt, just, igen, redan (tidsadverb)','Peter SFI','sv'],'MAzzxV1kQBE':['Åt, för, till (svåra prepositioner)','Peter SFI','sv'],'-F7RmNz3pQk':['Vilka prepositioner är fel?','Peter SFI','sv'],'2uW3HOV7MhI':['Adverbial','Peter SFI','sv'],'HLIEw7TyfvY':['Uttryck med partikelverb','Peter SFI','sv'],'p7ABE1CbG3o':['Skratta, skrattande, skrattet (ordformer)','Peter SFI','sv'],'55mpTsLDNHE':['Ord med under- prefix','Peter SFI','sv'],'6qEHenREREo':['Formell text','Peter SFI','sv'],'Mm1sgfd9Smo':['Informell text','Peter SFI','sv'],'qGo4-gKy1sU':['Uttryck i vardagen','Peter SFI','sv'],'T3VxwF2EC30':['Förstå vanliga uttryck','Peter SFI','sv'],'qvaEEresE6s':['Gissa yrken','Peter SFI','sv'],'MB_VpiTSgR8':['Hur får man jobb?','Peter SFI','sv'],'uDK2toAVYeg':['Vad äter svenskar?','Peter SFI','sv'],'QQD_hE-b5-o':['Verb som visar rörelser','Peter SFI','sv'],'3lSsUoZoJEA':['Kan ni sjukdomarna?','Peter SFI','sv'],'Kpmza0BXpT8':['Turist i Sverige','Peter SFI','sv'],
+'EJ3VwXNnOnI':['Presentera dig på svenska', 'Marie Edström', 'sv'],
+'XjQ3b808_bs':['Presentation', 'C Borelius', 'sv'],
+'LdMi0gSnORM':['Hej, hejdå', 'Svenska med Kalle', 'sv'],
+'bbMsFH_j-84':['Presentation – mamma, pappaledig', 'Svenska med Lisa', 'sv'],
+'cmiA_PinbHA':['Priser', 'Anna-Karin Almswik', 'sv'],
+'fDQqerRGXrw':['Anna handlar', 'Svenska med Lisa', 'sv'],
+'jV9wV-dcYtM':['Vad dricker du? Vad äter du?', 'Svenska med Kalle', 'sv'],
+'jLs15Hib0yM':['I affären', 'C Borelius', 'sv'],
+'RFdEZ_NX9k8':['Familj', 'Svenska med Kalle', 'sv'],
+'5Av7iUX3EVc':['Familjen Flodin', 'Sigun Boström', 'sv'],
+'YsUzjYQqDTo':['Mia fyller år', 'Sigun Boström', 'sv'],
+'d5TZjblG1gs':['Affär – kläder', 'Svenska med Lisa', 'sv'],
+'Wa6kpTIJXwY':['Byta skor', 'Sigun Boström', 'sv'],
+'5wvIJFtaq5s':['Väder', 'Svenska med Lisa', 'sv'],
+'flGddfM5BtE':['Väder – ordkunskap', 'Marie Edström', 'sv'],
+'1bO-E87lorM':['Måltider och mat', 'Sigun Boström', 'sv'],
+'VrGeLqvKTug':['Frukt, bär och grönsaker', 'Sigun Boström', 'sv'],
+'kFQCWSNxJro':['Kroppen', 'Marie Edström', 'sv'],
+'3tGDwn0jtbg':['Jag har ont i …', 'Sigun Boström', 'sv'],
+'1Ar2fV2eyio':['På apoteket', 'Svenska med Lisa', 'sv'],
+'VK7_w_yYvVc':['Hur mår du?', 'Marie Edström', 'sv'],
+'J6tz6n7GVfo':['Svenska pengar', 'Sigun Boström', 'sv'],
 '6ZL4ArHevn8':['Rumsadverb (hem, hemma, dit, där …)', 'Peter SFI', 'sv'],
 'l2ctjbeuwHM':['Substantiv i plural med -n', 'Svenska med Marie', 'sv'],
 '6VK9tx6C3vI':['25 verb med vokalväxling', 'Svenska med Marie', 'sv'],
@@ -916,61 +938,61 @@ const VIDEOS={
 };
 /* id|level|book|chapter|title|grammar game|videos (comma)|speaking question|hint|starters (;) */
 const UNITS_RAW=`
-a1|A2|riv|1|Hej! Namn, språk och länder|v2|GRAyd0aeKgA,udui70tSXa8|Vem är du? Berätta om dig själv!|Introduce yourself|Jag heter;Jag kommer från;Jag pratar
-a2|A2|riv|2|Hälsa, småprata och min väska|enett|gpecA1j-ejQ,w_Yrfx1nHLw|Vad har du i din väska i dag?|What's in your bag?|I min väska har jag;Jag mår;Jag gillar
-a3|A2|riv|3|Siffror, tid och ålder|enett|w_Yrfx1nHLw,8s3G7vGreVM|När fyller du år, och hur firar du?|When is your birthday?|Jag fyller år den;Jag blir;Vi brukar
+a1|A2|riv|1|Hej! Namn, språk och länder|v2|GRAyd0aeKgA,udui70tSXa8,EJ3VwXNnOnI,XjQ3b808_bs|Vem är du? Berätta om dig själv!|Introduce yourself|Jag heter;Jag kommer från;Jag pratar
+a2|A2|riv|2|Hälsa, småprata och min väska|enett|Kq6qJ2DI7R8,gpecA1j-ejQ,w_Yrfx1nHLw,LdMi0gSnORM,bbMsFH_j-84|Vad har du i din väska i dag?|What's in your bag?|I min väska har jag;Jag mår;Jag gillar
+a3|A2|riv|3|Siffror, tid och ålder|enett|w_Yrfx1nHLw,8s3G7vGreVM,J6tz6n7GVfo|När fyller du år, och hur firar du?|When is your birthday?|Jag fyller år den;Jag blir;Vi brukar
 k1|A2|kid|1|Skolan och klassrummet|enett|udui70tSXa8,5v6vQOJaCnY|Vad gör du i skolan? Berätta!|A day at school|På rasten;Min lärare;Jag har
 k2|A2|kid|2|Kompisar och lek|verb|5v6vQOJaCnY|Vad leker du med dina kompisar?|Playing with friends|Vi leker;Vill du;Det är roligt när
 k3|A2|kid|3|Sport och idrott|plural|udui70tSXa8,5v6vQOJaCnY|Vilken sport gillar du bäst?|Your favourite sport|Jag tränar;Vårt lag;Jag gillar att
 k4|A2|kid|4|Hemma hos mig|def|udui70tSXa8|Hur ser ditt rum ut, och vad hjälper du till med hemma?|Your room and chores|I mitt rum finns;Jag hjälper till med;Efter middagen
 k5|A2|kid|5|I affären och på stan|inte|6swEOQeEICU|Vad köper du för din veckopeng?|What you buy with pocket money|Jag köper;Det kostar;Jag har inte
-a4|A2|riv|4|Handla och äta ute|plural|6swEOQeEICU,l2ctjbeuwHM|Vad köper du när du är hungrig efter skolan?|After school snacks|Jag köper;Det kostar;Jag gillar
-a5|A2|riv|5|Planer och fritid|verb|PyW2JSxKgvk,udui70tSXa8|Vad ska du göra i helgen?|Your weekend plans|På lördag ska jag;Sedan ska vi;Jag vill
-a6|A2|riv|6|Familj och forskning|def|gpecA1j-ejQ|Berätta om någon i din familj.|Someone in your family|Min … heter;Hon/han jobbar som;Vi brukar
-a7|A2|riv|7|Shopping|adj|TfRhnTDIul4|Beskriv dina favoritkläder.|Your favourite clothes|Jag har en;Den är;Jag köpte den
-a8|A2|riv|8|Skansen och djur|v2|TFGBGmOVzxc,GRAyd0aeKgA|Vilket djur skulle du vilja ha?|An animal you would like|Jag skulle vilja ha;Den är;Den äter
-a9|A2|riv|9|Resa och transport|inte|9TIPeKgenBQ|Hur tar du dig till skolan?|How you get to school|Jag åker;Det tar;Ibland
-a10|A2|riv|10|Sveriges natur|grupp|czfqShAQNQ8|Vilken plats i Sverige gillar du mest?|A place in Sweden|Jag gillar;Där kan man;Förra sommaren
-a11|A2|riv|11|Semester och förslag|verb|jEEFY6vyBAU,KtpbB5-kA_0|Vad gjorde du på ditt senaste lov?|Your last school holiday|På lovet;Vi åkte;Det bästa var
-a12|A2|riv|12|Svensk mat|komp|EY-CAVCS_0U|Vilken mat är godast? Jämför!|Compare foods|… är godare än;Det bästa är;Jag tycker inte om
-a13|A2|riv|13|Yrken och drömmar|v2|6_ssFjqncBM|Vad vill du bli när du blir stor? Varför?|Dream job|Jag vill bli;eftersom;Man måste
-a14|A2|riv|14|Sommar på landet|adj|jEEFY6vyBAU,GRAyd0aeKgA|Beskriv en perfekt sommardag.|A perfect summer day|På morgonen;Sedan;Det är
-a15|A2|riv|15|Namn och Medelsvensson|plural|l2ctjbeuwHM|Vad är typiskt svenskt, tycker du?|Typically Swedish|Jag tycker att;Svenskar brukar;I Turkiet
+a4|A2|riv|4|Handla och äta ute|plural|eXoAw01tnFw,6swEOQeEICU,l2ctjbeuwHM,cmiA_PinbHA,fDQqerRGXrw,jV9wV-dcYtM|Vad köper du när du är hungrig efter skolan?|After school snacks|Jag köper;Det kostar;Jag gillar
+a5|A2|riv|5|Planer och fritid|verb|clbb1JKT4LE,PyW2JSxKgvk,udui70tSXa8|Vad ska du göra i helgen?|Your weekend plans|På lördag ska jag;Sedan ska vi;Jag vill
+a6|A2|riv|6|Familj och forskning|def|4zBhI3sDElw,gpecA1j-ejQ,RFdEZ_NX9k8,5Av7iUX3EVc,YsUzjYQqDTo|Berätta om någon i din familj.|Someone in your family|Min … heter;Hon/han jobbar som;Vi brukar
+a7|A2|riv|7|Shopping|adj|ZYWPz5-LatY,TfRhnTDIul4,d5TZjblG1gs,Wa6kpTIJXwY|Beskriv dina favoritkläder.|Your favourite clothes|Jag har en;Den är;Jag köpte den
+a8|A2|riv|8|Skansen och djur|v2|QQD_hE-b5-o,TFGBGmOVzxc,GRAyd0aeKgA|Vilket djur skulle du vilja ha?|An animal you would like|Jag skulle vilja ha;Den är;Den äter
+a9|A2|riv|9|Resa och transport|inte|QQD_hE-b5-o,9TIPeKgenBQ|Hur tar du dig till skolan?|How you get to school|Jag åker;Det tar;Ibland
+a10|A2|riv|10|Sveriges natur|grupp|Kpmza0BXpT8,czfqShAQNQ8,5wvIJFtaq5s|Vilken plats i Sverige gillar du mest?|A place in Sweden|Jag gillar;Där kan man;Förra sommaren
+a11|A2|riv|11|Semester och förslag|verb|ekiNUKjJ58c,jEEFY6vyBAU,KtpbB5-kA_0|Vad gjorde du på ditt senaste lov?|Your last school holiday|På lovet;Vi åkte;Det bästa var
+a12|A2|riv|12|Svensk mat|komp|uDK2toAVYeg,EY-CAVCS_0U,1bO-E87lorM,VrGeLqvKTug|Vilken mat är godast? Jämför!|Compare foods|… är godare än;Det bästa är;Jag tycker inte om
+a13|A2|riv|13|Yrken och drömmar|v2|qvaEEresE6s,MB_VpiTSgR8,6_ssFjqncBM|Vad vill du bli när du blir stor? Varför?|Dream job|Jag vill bli;eftersom;Man måste
+a14|A2|riv|14|Sommar på landet|adj|ZYWPz5-LatY,jEEFY6vyBAU,GRAyd0aeKgA|Beskriv en perfekt sommardag.|A perfect summer day|På morgonen;Sedan;Det är
+a15|A2|riv|15|Namn och Medelsvensson|plural|eXoAw01tnFw,l2ctjbeuwHM|Vad är typiskt svenskt, tycker du?|Typically Swedish|Jag tycker att;Svenskar brukar;I Turkiet
 a16|A2|riv|16|Skolan|inte|9TIPeKgenBQ|Vilket är ditt bästa ämne och varför?|Your best school subject|Mitt bästa ämne är;eftersom;Jag tycker inte om
-a17|A2|riv|17|Boende|def|6ZL4ArHevn8,gpecA1j-ejQ|Beskriv ditt rum.|Your room|I mitt rum finns;Sängen står;Jag skulle vilja ha
-a18|A2|riv|18|Hösten och förändringar|grupp|6VK9tx6C3vI,PyW2JSxKgvk|Vad har förändrats sedan förra året?|What changed this year|Förra året;Nu;Jag har börjat
-a19|A2|riv|19|Kroppen och hälsan|enett|8s3G7vGreVM|Hur håller du dig frisk?|How you stay healthy|Jag tränar;Jag äter;Man ska
-a20|A2|riv|20|Nyheter|verb|j4IJK-g_49o|Berätta om en nyhet du hörde nyligen.|A recent news story|Jag hörde att;Det hände;Jag tycker att
-b1|B1|b12|1|Fritid|prep|j4IJK-g_49o,yg3fGvmQJS0|Är du en soffpotatis eller en hurtbulle? Varför?|Couch potato or sporty?|Jag tränar;varje vecka;Ibland
-b2|B1|b12|2|Vänner|bisats|SU3ZvV4q0Wk,TFGBGmOVzxc|Vad är en bra vän, tycker du?|What makes a good friend|En bra vän är;Min bästa vän;Vi brukar
+a17|A2|riv|17|Boende|def|ZP7QmzqZTyg,4zBhI3sDElw,6ZL4ArHevn8,gpecA1j-ejQ|Beskriv ditt rum.|Your room|I mitt rum finns;Sängen står;Jag skulle vilja ha
+a18|A2|riv|18|Hösten och förändringar|grupp|2QAEYL7Sjzo,6VK9tx6C3vI,PyW2JSxKgvk,flGddfM5BtE|Vad har förändrats sedan förra året?|What changed this year|Förra året;Nu;Jag har börjat
+a19|A2|riv|19|Kroppen och hälsan|enett|Kq6qJ2DI7R8,3lSsUoZoJEA,8s3G7vGreVM,kFQCWSNxJro,3tGDwn0jtbg,1Ar2fV2eyio,VK7_w_yYvVc|Hur håller du dig frisk?|How you stay healthy|Jag tränar;Jag äter;Man ska
+a20|A2|riv|20|Nyheter|verb|cT-vASpOx4k,ekiNUKjJ58c,j4IJK-g_49o|Berätta om en nyhet du hörde nyligen.|A recent news story|Jag hörde att;Det hände;Jag tycker att
+b1|B1|b12|1|Fritid|prep|gwp-ve_N2bQ,wdcQjATiPnQ,j4IJK-g_49o,yg3fGvmQJS0|Är du en soffpotatis eller en hurtbulle? Varför?|Couch potato or sporty?|Jag tränar;varje vecka;Ibland
+b2|B1|b12|2|Vänner|bisats|eOu5eAsjGMU,OZWMHqtQo_8,tkitjW_P3gc,SU3ZvV4q0Wk,TFGBGmOVzxc|Vad är en bra vän, tycker du?|What makes a good friend|En bra vän är;Min bästa vän;Vi brukar
 b3|B1|b12|3|Pengar, drömmar och lycka|konj|Ya4zfFJx3d8,ghPtkoGIRbw|Vad skulle du göra med tusen kronor? Spara, köpa eller skänka?|Money: save, spend or give?|Jag skulle;eftersom;Ju mer … desto
-b4|B1|b12|4|Djur|part|3r1PNqTCSPI,KtpbB5-kA_0|Vilket är världens bästa husdjur? Argumentera!|The best pet|Jag tycker att;eftersom;Däremot
-b5|B1|b12|5|Vardag och helg|lurig|5v6vQOJaCnY,VOeKIXc8xuQ|Hur ser fredagsmys ut hemma hos dig?|Friday night at your home|Hemma hos oss;Vi brukar;Fast
+b4|B1|b12|4|Djur|part|ha7axzZhx4Y,3r1PNqTCSPI,KtpbB5-kA_0|Vilket är världens bästa husdjur? Argumentera!|The best pet|Jag tycker att;eftersom;Däremot
+b5|B1|b12|5|Vardag och helg|lurig|bgy-x7U9Tds,kvWJ1usNd1A,5v6vQOJaCnY,VOeKIXc8xuQ|Hur ser fredagsmys ut hemma hos dig?|Friday night at your home|Hemma hos oss;Vi brukar;Fast
 b6|B1|b12|6|Statsskick och politik|kond|HcmXX70VskE,DdhLibwZEus|Om du var statsminister en dag, vad skulle du göra?|If you were prime minister|Om jag vore;skulle jag;Först
 b7|B1|b12|7|Smultronställen och regional mat|rel|g_kQspTpwY4|Berätta om ditt smultronställe.|Your favourite secret spot|Mitt smultronställe är;där;som
-b8|B1|b12|8|Norden – historia och språk|prep|6VK9tx6C3vI|Vilken tid i historien skulle du vilja besöka?|A time in history|Jag skulle vilja;för … sedan;på 1800-talet
+b8|B1|b12|8|Norden – historia och språk|prep|MAzzxV1kQBE,-F7RmNz3pQk,6VK9tx6C3vI|Vilken tid i historien skulle du vilja besöka?|A time in history|Jag skulle vilja;för … sedan;på 1800-talet
 b9|B1|b12|9|Sanning och lögn|tanka|IQ8-8PxlFtk|Är det någon gång okej att ljuga?|Is it ever OK to lie?|Jag tycker att;Jag tror att;Till exempel
 b10|B2|b12|10|Vardagen och mjölkens historia|passiv|QN0uwxtkZzo,KpRWEySwZto|Vilken vardagssyssla tycker du minst om? Har du ett smart knep?|Chores and life hacks|Jag tycker minst om;Mitt knep är att;Det görs
 b11|B2|b12|11|Brott och straff|sin|cNQn6RC4qts,KpRWEySwZto|Skriv en kort nyhetsnotis om en stulen fotboll.|A news item: a stolen football|Igår stals;Bollen hittades;Polisen
-b12|B2|b12|12|Att våga – utmaningar och näthat|satsadv|Xk4ETWLXJ3s,R37XCsjJ_vM|Vad är bra och dåligt med sociala medier?|Social media pros and cons|Det är ju;Å ena sidan;Å andra sidan
+b12|B2|b12|12|Att våga – utmaningar och näthat|satsadv|kvWJ1usNd1A,2uW3HOV7MhI,Xk4ETWLXJ3s,R37XCsjJ_vM|Vad är bra och dåligt med sociala medier?|Social media pros and cons|Det är ju;Å ena sidan;Å andra sidan
 b13|B2|b12|13|Högtider och årstider|kond|rnuQtr7Q7Ow|Vilken högtid gillar du mest? Varför?|Your favourite holiday|Min favorithögtid är;Då brukar vi;Vad roligt
 b14|B2|b12|14|Hur är du? Trasigt och klagomål|utbryt|L7F1kpaYHC4|Du köpte en trasig mobil. Klaga i en kort dialog.|Complain about a broken phone|Jag skulle vilja;Den gick sönder;Kan jag få
 b15|B2|b12|15|Arbete och att söka jobb|rel|1J3Z385_k7k|Ditt första sommarjobb: varför ska de anställa dig?|Your first summer job|Jag är;Jag har erfarenhet av;Dessutom
 b16|B2|b12|16|Ensam, själv och tillsammans|lagga|onMXj8QO2Wk|Beskriv en person i din släkt.|Describe a relative|Hon/han är;Jag är stolt över;Vi brukar
-b17|B2|b12|17|Vikingar och tro|partikel|pYjpgAoxRL4,YJVWuIG_n1s|Hitta på en kort vikingasaga.|Invent a Viking saga|Det var en gång;Plötsligt;Till slut
+b17|B2|b12|17|Vikingar och tro|partikel|HLIEw7TyfvY,pYjpgAoxRL4,YJVWuIG_n1s|Hitta på en kort vikingasaga.|Invent a Viking saga|Det var en gång;Plötsligt;Till slut
 b18|B2|b12|18|Kultur, språk och arbetsliv|samband|v5Pyy3k1kdI,9KwLi1JQfek|Vilka oskrivna regler finns i din skola?|Unwritten rules at school|Man ska;Man får inte;Därför
-c1|B2|c|1|Språk|ordbild|ISFzOif2IoI|Hur lär man sig ett språk bäst?|How to learn a language|För det första;Dessutom;Enligt min erfarenhet
-c2|B2|c|2|Året runt|partikel|MxV0kXGMeIo|Ge tre råd till någon som är trött på vintermörkret.|Advice against winter darkness|Du borde;Försök att;Glöm inte att
+c1|B2|c|1|Språk|ordbild|p7ABE1CbG3o,55mpTsLDNHE,ISFzOif2IoI|Hur lär man sig ett språk bäst?|How to learn a language|För det första;Dessutom;Enligt min erfarenhet
+c2|B2|c|2|Året runt|partikel|HLIEw7TyfvY,MxV0kXGMeIo|Ge tre råd till någon som är trött på vintermörkret.|Advice against winter darkness|Du borde;Försök att;Glöm inte att
 c3|C1|c|3|Kropp och själ|samband|v5Pyy3k1kdI,9KwLi1JQfek|Ska skolan ha mer idrott? Argumentera för och emot.|More PE at school?|Å ena sidan;Å andra sidan;Sammanfattningsvis
-c4|C1|c|4|Samhälle|register|HcmXX70VskE|Ska barn få rösta från 12 år? Vad tycker du?|Should 12-year-olds vote?|Jag anser att;Ett argument för är;Däremot
-c5|C1|c|5|Relationer|prepverb|yg3fGvmQJS0,46KuRwJJI4w|Beskriv steg för steg hur man blir sams efter ett bråk.|How to make up after a fight|Först;Därefter;Till slut
-c6|C1|c|6|Arbete|register|R37XCsjJ_vM|Skriv tre punkter i mötesanteckningar från klassrådet.|Class council meeting notes|Beslutades att;Eleverna önskar;Nästa möte
+c4|C1|c|4|Samhälle|register|6qEHenREREo,Mm1sgfd9Smo,HcmXX70VskE|Ska barn få rösta från 12 år? Vad tycker du?|Should 12-year-olds vote?|Jag anser att;Ett argument för är;Däremot
+c5|C1|c|5|Relationer|prepverb|MAzzxV1kQBE,yg3fGvmQJS0,46KuRwJJI4w|Beskriv steg för steg hur man blir sams efter ett bråk.|How to make up after a fight|Först;Därefter;Till slut
+c6|C1|c|6|Arbete|register|6qEHenREREo,R37XCsjJ_vM|Skriv tre punkter i mötesanteckningar från klassrådet.|Class council meeting notes|Beslutades att;Eleverna önskar;Nästa möte
 c7|C1|c|7|Sverige och världen|rel|pYjpgAoxRL4|Vad har du lärt dig av att leva med två språk?|Living with two languages|Jag har insett att;För min del;Det som
 c8|C1|c|8|Teknik och utveckling|samband|9KwLi1JQfek|Hur mycket skärmtid är lagom? Ge skäl.|How much screen time is OK?|Jag håller med om att;Däremot;Därför
-c9|C1|c|9|Kommunikation|idiom|ISFzOif2IoI|Berätta om ett missförstånd som blev roligt.|A funny misunderstanding|Det var en gång;Jag trodde att;Det visade sig att
+c9|C1|c|9|Kommunikation|idiom|qGo4-gKy1sU,T3VxwF2EC30,ISFzOif2IoI|Berätta om ett missförstånd som blev roligt.|A funny misunderstanding|Det var en gång;Jag trodde att;Det visade sig att
 c10|C1|c|10|Miljö|passiv|pMhWmoOxHzs|Vad kan en elva-åring göra för miljön?|What can a kid do for the climate?|Man kan;Det skulle;Dessutom
 c11|C1|c|11|Stad och land|prepverb|_6szSQxK_Hc|Beskriv en plats i naturen så att man ser den framför sig.|Describe a place in nature|Framför mig;Det luktar;Det enda som hörs
-c12|C1|c|12|Livet|idiom|DdhLibwZEus|Vilken bok eller film har påverkat dig mest?|A book or film that changed you|Berättelsen handlar om;Huvudpersonen;Det som påverkade mig
+c12|C1|c|12|Livet|idiom|T3VxwF2EC30,DdhLibwZEus|Vilken bok eller film har påverkat dig mest?|A book or film that changed you|Berättelsen handlar om;Huvudpersonen;Det som påverkade mig
 `;
 const LEVELS=[['A2','Grund (A1–A2)','🥉'],['B1','Mellan','🥈'],['B2','Avancerad','🥇'],['C1','Expert','🏆']];
 const BOOKS={kid:'Vardag',riv:'Grund',b12:'Mellan',c:'Expert'};
@@ -1782,7 +1804,7 @@ function renderCourses(){const box=$('courses');box.replaceChildren();const IC={
 function renderUnit(){const u=curUnit(),st=ust(u),pt=unitParts(u);const c=$('unitcard');c.replaceChildren();
   c.append(node('div',u.lvl+' · '+BOOKS[u.book]+' · '+u.ch,'label'));const h=node('h2');h.append(sv('span','Station '+(S.unit+1)+': '+u.title));c.append(h);
   const g=GAME_NAMES[u.game]||['🎯',u.game];const m=node('div','','meters');
-  m.append(meter('words',st.checked?(unkOf(u).length-wordsLeft(u))+'/'+unkOf(u).length:'check first',pt.words),meter(g[0]+' '+g[1],st.game?st.game+'/10':'8/10 to pass',pt.game),meter('videos',st.videos.filter(v=>u.videos.includes(v)).length+'/'+u.videos.length,pt.video),meter('speak',st.said?'✓':'—',pt.say));c.append(m)}
+  m.append(meter('words',st.checked?(unkOf(u).length-wordsLeft(u))+'/'+unkOf(u).length:'check first',pt.words),meter(g[0]+' '+g[1],st.game?st.game+'/10':'8/10 to pass',pt.game),meter('videos',(st.videoSkip||st.videos.some(v=>u.videos.includes(v))?'✓':'watch 1'),pt.video),meter('speak',st.said?'✓':'—',pt.say));c.append(m)}
 function chaseBanner(){const w=node('div','','chase');w.setAttribute('aria-hidden','true');if(window.catEl)w.append(catEl('stalk','calico','chasecat'));return w}
 let RIBON=0;
 function drawRibbon(){const box=$('map');if(!box)return;const old=box.querySelector('.ribsvg');if(old)old.remove();const stns=[...box.querySelectorAll('.stn button')];const br=box.getBoundingClientRect();if(stns.length<2||!br.width)return;
