@@ -1819,6 +1819,7 @@ function renderWordList(){const wl=$('wl');wl.replaceChildren();const cs=Object.
   cs.forEach(c=>{const d=node('div');const w=c.kind==='prod'?c.w:c.w;if(c.kind==='prod')d.append(node('div',picOf(w),'p'));d.append(artSpan(w,'b'));d.append(node('div',stars(c),'lv'),sayBtn(w));wl.append(d)})}
 function fillSettings(){$('setNew').value=String(S.set.newWords);$('setCap').value=String(S.set.cap);const su=$('setUnit');if(!su.options.length)UNITS.forEach((u,i)=>{const o=node('option',(i+1)+'. '+u.lvl+' · '+u.title);o.value=i;su.append(o)});su.value=String(S.unit)}
 
+addEventListener('message',e=>{const d=e.data;if(!d||d.src!=='embed-h')return;document.querySelectorAll('iframe.arena').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.max(420,Math.min(4000,d.h))+'px'})});
 /* ---------- session shell ---------- */
 let stepIdx=0;
 function stage(){return $('stage')}
