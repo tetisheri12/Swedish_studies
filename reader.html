@@ -302,7 +302,14 @@ window.catAvatar=function(av){var m=AVRE.exec(av||'');return m?avHTML(m[1]):null
  function start(){if(!document.body)return;run();new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===3){if(AVRE.test(n.nodeValue)&&n.parentNode){var s=document.createElement('span');n.parentNode.insertBefore(s,n);s.appendChild(n);avConv(s);while(s.firstChild)s.parentNode.insertBefore(s.firstChild,s);s.remove()}}else if(n.nodeType===1)avConv(n)})})}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
 })();
-</script></head><body><header>
+</script><style id="ipad">html{-webkit-text-size-adjust:100%}a,button,summary,select,input,label,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse){header nav a{padding:13px 4px;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box;border-bottom:2px solid transparent}header nav{gap:4px 14px}
+summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
+button:not(.stn button):not(.cq){min-height:44px}.cq{min-width:44px;min-height:44px}
+select{font-size:16px;min-height:44px}input[type=checkbox],input[type=radio]{width:24px;height:24px}
+.mhead a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}p a.btn,a.btn{min-height:44px;display:inline-flex;align-items:center}
+.stone:hover,.stn button:hover{transform:none}}
+</style></head><body><header>
   <a class="brandlogo" href="daily.html"><img src="icon-192.png" alt="" width="38" height="38"><strong>RAGNARS SKATT</strong></a>
   <nav aria-label="Main navigation">
     <a href="daily.html">Idag</a>
