@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ragnars skatt · Kemi i mat och hem</title><style>
-:root{--bg:#f7f3e9;--ink:#203536;--muted:#526665;--accent:#a53e23;--line:#c8cec3;--wash:#e7eddf;--good:#2f6b45;--r:14px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Trebuchet MS',Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,label{touch-action:manipulation}button{border:1px solid var(--line);border-radius:var(--r);background:transparent;padding:10px 16px;cursor:pointer}button:hover{background:var(--wash)}button:disabled{opacity:.45;cursor:default}button.primary,button.selected{background:var(--accent);border-color:var(--accent);color:white}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:var(--accent)}
+:root{--bg:#f7f3e9;--ink:#203536;--muted:#526665;--accent:#a53e23;--line:#c8cec3;--wash:#e7eddf;--good:#2f6b45;--r:14px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Trebuchet MS',Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,label{touch-action:manipulation}button{border:1px solid var(--line);border-radius:var(--r);background:transparent;padding:10px 16px;cursor:pointer}@media (hover:hover){button:hover{background:var(--wash)}}button:disabled{opacity:.45;cursor:default}button.primary,button.selected{background:var(--accent);border-color:var(--accent);color:white}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}a{color:var(--accent)}
 header,main,footer{max-width:1060px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 h1{font-size:clamp(40px,7vw,72px);line-height:1.04;letter-spacing:-.05em;margin:16px 0;text-wrap:balance}h2{font-size:30px;line-height:1.15;letter-spacing:-.025em;margin:6px 0 10px}h3{font-size:21px;margin:22px 0 8px}p{max-width:68ch;text-wrap:pretty}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:bold;color:var(--muted)}.muted{color:var(--muted)}[hidden]{display:none!important}
@@ -22,8 +22,8 @@ textarea{width:100%;min-height:150px;background:white;border:2px solid var(--lin
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:var(--r);max-width:min(92vw,520px);z-index:10;font-size:15px}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 /* Main navigation */
-header nav{display:flex;flex-wrap:wrap;gap:8px 18px}header nav a{padding:6px 0;text-decoration:none;font-size:14px;font-weight:normal}header nav a[aria-current="page"]{color:var(--ink);font-weight:bold;border-bottom:2px solid var(--accent)}header nav a:hover{text-decoration:underline}
-.page-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:16px 0;font-size:14px}.page-shortcuts>span{color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}.page-shortcuts a{color:var(--muted);text-underline-offset:4px}.page-shortcuts a:hover{color:var(--accent)}
+header nav{display:flex;flex-wrap:wrap;gap:8px 18px}header nav a{padding:6px 0;text-decoration:none;font-size:14px;font-weight:normal}header nav a[aria-current="page"]{color:var(--ink);font-weight:bold;border-bottom:2px solid var(--accent)}@media (hover:hover){header nav a:hover{text-decoration:underline}}
+.page-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:16px 0;font-size:14px}.page-shortcuts>span{color:var(--muted);font-size:11px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}.page-shortcuts a{color:var(--muted);text-underline-offset:4px}@media (hover:hover){.page-shortcuts a:hover{color:var(--accent)}}
 @media(max-width:700px){.hero,.cards{grid-template-columns:1fr}header,main,footer{padding:18px}header{align-items:flex-start}header nav{width:100%}.page-shortcuts>span{flex-basis:100%}.tf{grid-template-columns:1fr}.grid th,.grid td{padding:6px 2px;font-size:14px}}
 @media print{header,.page-shortcuts,#study,.noprint,footer{display:none!important}.test{border:0}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ h1,h2,.mega,header strong{font-family:'Anton','Bebas Neue','Futura-CondensedExtr
 h1,.mega{font-size:clamp(34px,6vw,48px)!important;line-height:.95;margin:8px 0}h2{font-size:clamp(28px,4vw,36px);line-height:1;letter-spacing:.01em}h3{font-weight:800}
 header{border-bottom:0}header strong{font-size:26px;letter-spacing:.02em}header strong::after{content:' ✱';color:var(--accent)}
 .label{color:var(--accent);letter-spacing:.14em}
-button{border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700}button:hover{background:var(--wash)}
+button{border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700}@media (hover:hover){button:hover{background:var(--wash)}}
 button.primary,button.selected{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 0 #b8380f;transform:translateY(-1px)}button.primary:active{box-shadow:0 1px 0 #b8380f;transform:translateY(2px)}
 button.good{box-shadow:0 4px 0 #2a6239}
 .stage,.unitcard,.board,.tcard,.game,.pl,.prof,.course,.inbox .item,dialog,.demo,.sheet{border-radius:24px}
@@ -81,8 +81,8 @@ header strong{font-size:22px}header strong::after{content:''}
 .cbar{background:var(--wash);border:0}
 .path .st.ok{background:#e9f6ee;border-color:var(--good)}.path .st.next{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,111,30,.15)}
 /* buttons: flat and friendly */
-button{border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600}button:hover{background:var(--wash)}
-button.primary,button.selected{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none;transform:none}button.primary:hover{filter:brightness(1.05)}button.primary:active{transform:translateY(1px)}
+button{border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600}@media (hover:hover){button:hover{background:var(--wash)}}
+button.primary,button.selected{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none;transform:none}@media (hover:hover){button.primary:hover{filter:brightness(1.05)}}button.primary:active{transform:translateY(1px)}
 button.good{box-shadow:none}
 .tabs button{border-radius:10px}.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
 /* dashed peach dividers like the FAQ */
@@ -302,8 +302,12 @@ window.catAvatar=function(av){var m=AVRE.exec(av||'');return m?avHTML(m[1]):null
 summary{min-height:44px;display:flex;align-items:center;box-sizing:border-box}
 button:not(.stn button):not(.cq){min-height:44px}.cq{min-width:44px;min-height:44px}
 select{font-size:16px;min-height:44px}input[type=checkbox],input[type=radio]{width:24px;height:24px}
-.mhead a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}p a.btn,a.btn{min-height:44px;display:inline-flex;align-items:center}
-.stone:hover,.stn button:hover{transform:none}}
+.mhead a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}p a.btn,a.btn{min-height:44px;display:inline-flex;align-items:center}@media (hover:hover){.stone:hover,.stn button:hover{transform:none}}}
+/* motion polish */
+:where(button,.btn){transition:transform .16s cubic-bezier(.23,1,.32,1)}:where(button:not(:disabled),.btn):active{transform:scale(.97)}
+button,.stn,summary{-webkit-user-select:none;user-select:none}
+dialog[open]{animation:dlgin .22s cubic-bezier(.23,1,.32,1)}dialog::backdrop{animation:bdin .22s ease-out}@keyframes dlgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes bdin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body><header>
   <a class="brandlogo" href="daily.html"><img src="icon-192.png" alt="" width="38" height="38"><strong>RAGNARS SKATT</strong></a>
   <nav aria-label="Main navigation">
