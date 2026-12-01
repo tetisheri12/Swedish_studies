@@ -5,6 +5,7 @@
    device had saved before the page started (see START). Does nothing until firebase-config.js is filled in. */
 (function () {
   'use strict';
+  if (window.self !== window.top || /[?&]embed=/.test(location.search)) return;
   var CFG = window.FIREBASE_CONFIG, FAKE = window.__SYNC_FAKE;
   if (!CFG && !FAKE) return;
 
@@ -36,9 +37,18 @@
       var kv = function (uid) { return F.collection(db, 'users', uid, 'kv'); };
       var id = function (k) { return encodeURIComponent(k); };
       var ms = function (t) { return t && t.toMillis ? t.toMillis() : 0; };
+      U.getRedirectResult(auth).catch(function (e) { console.warn('[sync] redirect sign-in', e); });
       return {
         onAuth: function (cb) { U.onAuthStateChanged(auth, function (u) { cb(u ? { uid: u.uid, email: u.email, name: u.displayName } : null); }); },
-        signIn: function () { var p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return U.signInWithPopup(auth, p); },
+        signIn: function () {
+          var p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+          var standalone = !!(window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+          if (standalone) return U.signInWithRedirect(auth, p);
+          return U.signInWithPopup(auth, p).catch(function (e) {
+            if (e && /popup-blocked|operation-not-supported/.test(e.code || '')) return U.signInWithRedirect(auth, p);
+            throw e;
+          });
+        },
         signOut: function () { return U.signOut(auth); },
         remoteUpdated: function (uid) { return F.getDoc(F.doc(db, 'users', uid)).then(function (s) { return s.exists() ? ms(s.data().updated) : 0; }); },
         changedSince: function (uid, since) {
@@ -109,8 +119,12 @@
     return backend.push(user.uid, user.email, sets, dels).then(function () {
       sets.forEach(function (s) { meta.hashes[s.key] = s.h; });
       dels.forEach(function (k) { delete meta.hashes[k]; });
-      saveMeta(); busy = false; lastSync = Date.now(); setState('on');
-      return sets.length + dels.length;
+      return backend.remoteUpdated(user.uid).then(function (at) {
+        if (at && at > (meta.lastPull || 0)) meta.lastPull = at;
+      }, function () {}).then(function () {
+        saveMeta(); busy = false; lastSync = Date.now(); setState('on');
+        return sets.length + dels.length;
+      });
     }, function (e) { busy = false; fail(e); return 0; });
   }
 
