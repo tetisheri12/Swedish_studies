@@ -140,6 +140,57 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+/* Desktop hero & streakcard alignment */
+@media (min-width: 701px) {
+  .hero {
+    align-items: end !important;
+    gap: 32px !important;
+  }
+  .streakcard {
+    margin: 108px 0 16px !important;
+  }
+  .peekcat {
+    width: 144px !important;
+    height: 144px !important;
+    top: -114px !important;
+    left: 20px !important;
+  }
+  .streakcard .sticker {
+    top: -54px !important;
+    right: 14px !important;
+    bottom: auto !important;
+    width: 98px !important;
+    height: 98px !important;
+    font-size: 13px !important;
+  }
+  .streakcard .sticker b {
+    font-size: 12px !important;
+  }
+}
+
+/* Align streakcard stat rows flush-right with crisp baseline */
+.srow {
+  grid-template-columns: 40px 1fr auto !important;
+  gap: 12px !important;
+}
+.srow > b,
+.srow .sval {
+  justify-self: end;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  text-align: right;
+}
+.cal {
+  justify-content: space-between;
+  gap: 4px !important;
+}
+.cal i {
+  flex: 1;
+  max-width: 22px;
+  height: 18px;
+}
+
 /* Mobile hero spacing (<= 700px): tuck peekcat tighter & hide colliding sticker */
 @media (max-width: 700px) {
   .streakcard {
