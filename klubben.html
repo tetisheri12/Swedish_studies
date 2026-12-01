@@ -1,0 +1,63 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><script src="firebase-config.js"></script><script src="sync.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ragnars skatt · Vikingklubben</title><style>
+:root{--bg:#f7f3e9;--ink:#203536;--muted:#526665;--accent:#a53e23;--line:#c8cec3;--wash:#e7eddf;--r:14px;--gold:#f2c230}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Trebuchet MS',Arial,sans-serif}a{color:var(--accent)}
+header,main,footer{max-width:980px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}h1,h2{margin:6px 0 10px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:bold}.muted{color:var(--muted)}
+header nav{display:flex;flex-wrap:wrap;gap:8px 18px}header nav a{padding:6px 0;text-decoration:none;font-size:14px}.brandlogo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.card{background:var(--card,#fffaf0);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;margin:0 0 18px}
+.mcard{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--gold);border:2px solid var(--ink);border-radius:20px;padding:20px 22px;margin:14px 0 22px;position:relative;overflow:hidden}
+.mcard::after{content:'';position:absolute;inset:8px;border:2px dashed rgba(22,20,18,.35);border-radius:14px;pointer-events:none}
+.mcard .av{font-size:54px;line-height:1;width:84px;height:84px;border-radius:50%;background:#fffdf8;border:2px solid var(--ink);display:grid;place-items:center}
+.mcard .nm{font-size:28px;font-weight:800;line-height:1.1}.mcard .rk{font-size:19px;font-weight:700;margin-top:2px}.mcard .since{font-size:14px}
+.mcard .stamp{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.08em;text-align:center;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;transform:rotate(-4deg);background:#fffdf8}
+.bar{height:10px;border-radius:99px;background:#f7efe8;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.ladder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.ladder li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.ladder li.done{opacity:.8}.ladder li.now{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}.ladder li.lock{opacity:.55}.ladder .n{font-size:22px}.ladder b{display:block}.ladder small{color:var(--muted)}.ladder .req{font-size:14px;font-weight:700;color:var(--accent)}
+.dots{display:flex;gap:8px;margin:10px 0}.dots i{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;background:#fff}.dots i.full{background:var(--accent);color:#fff;border-color:var(--accent)}.dots i.today{box-shadow:0 0 0 3px var(--gold)}
+.flames{display:flex;flex-wrap:wrap;gap:10px}.flames span{padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700}.flames span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pledge{font-family:'Lora',Georgia,serif;font-size:19px;line-height:1.6}.pledge li{margin:4px 0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:none}
+@media(max-width:700px){.mcard{grid-template-columns:auto 1fr}.mcard .stamp{grid-column:1/-1;justify-self:start}.tabbar{display:flex}main{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Caveat:wght@600;700&family=Manrope:wght@400;600;700;800&family=Anton&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ragnars skatt"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="polish.css"><script src="icons.js" defer></script></head><body><header><a class="brandlogo" href="daily.html"><img src="icon-192.png" alt="" width="38" height="38"><strong>RAGNARS SKATT</strong></a><nav aria-label="Main navigation">
+<a href="daily.html">Idag</a><a href="uppdrag.html">Uppdrag</a><a href="arena.html">Arena</a><a href="reader.html">Läsa</a><a href="ordbank.html">Ord</a><a href="resurser.html">Resurser</a></nav></header>
+<main id="app"></main>
+<nav class="tabbar" aria-label="App"><a href="daily.html"><i>🏠</i>Idag</a><a href="uppdrag.html"><i>🗺️</i>Uppdrag</a><a href="arena.html"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html"><i>🎧</i>Resurser</a></nav>
+<script>
+const PKEY='swedish-profiles-v1',BASEKEY='swedish-daily-v1';
+const RANKS=[[0,'Skeppspojke','⚓','Du har gått ombord. Resan har börjat!'],[3,'Roddare','🚣','Tre stationer klara – nu rodd­er du med de andra.'],[8,'Styrman','🧭','Du hittar vägen genom språket.'],[15,'Hirdman','🛡️','Du hör till jarlens närmaste krigare.'],[25,'Jarl','⚔️','Du leder din egen besättning av ord.'],[38,'Hövding','👑','Alla i hamnen känner dig.'],[50,'Kung av Birka','🏰','Du har byggt hela riket av svenska.']];
+const FLAMES=[3,7,14,30];
+function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function el(t,x,c){const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}
+const dayNum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const KEYS=['new','lesson','game','ear','review','watch','mission','say'],MIN=5;
+function render(){
+ const app=document.getElementById('app');app.replaceChildren();
+ let P=rd(PKEY);const p=P&&P.list&&P.list.find(x=>x.id===P.cur);
+ if(!p){const c=el('div','','card');c.append(el('h1','Vikingklubben'),el('p','Pick who is practising first, then come back here.','muted'));const a=el('a','Go to Idag →');a.href='daily.html';c.append(a);app.append(c);return}
+ if(!p.joined){p.joined=new Date().toISOString().slice(0,10);try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
+ const S=rd(p.id==='p1'?BASEKEY:BASEKEY+':'+p.id)||{};const units=S.units||{},days=S.days||{};
+ const done=Object.values(units).filter(u=>u&&u.done).length;
+ const T=dayNum(),ok=d=>{const r=days[d];return !!r&&KEYS.filter(k=>r[k]).length>=MIN};
+ let streak=0,d=T;if(!ok(d))d--;while(ok(d)){streak++;d--}
+ let ri=0;RANKS.forEach((r,i)=>{if(done>=r[0])ri=i});const rk=RANKS[ri],nx=RANKS[ri+1];
+ const since=new Date(p.joined+'T12:00:00').toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'});
+ const lab=el('div','VIKINGKLUBBEN · THE VIKING CLUB','label');
+ const h=el('h1','Välkommen i klubben');
+ const mc=el('div','','mcard');const av=el('div',p.av&&!/^cat:/.test(p.av)?p.av:'🐱','av');
+ const mid=el('div');mid.append(el('div',p.name,'nm'),el('div',rk[2]+' '+rk[1],'rk'),el('div','Medlem sedan '+since,'since'));
+ mc.append(av,mid,el('div','Medlemskort','stamp'));
+ const c1=el('section','','card');c1.append(el('h2','Din rang'));
+ c1.append(el('p',rk[3]));
+ if(nx){const need=nx[0]-done;c1.append(el('p','Next rank: '+nx[2]+' '+nx[1]+' — finish '+need+' more station'+(need===1?'':'s')+'.','muted'));const b=el('div','','bar');const i=el('i');i.style.width=Math.max(4,Math.round(100*(done-rk[0])/(nx[0]-rk[0])))+'%';b.append(i);c1.append(b)}
+ else c1.append(el('p','You reached the top. Skål! 🍺','muted'));
+ const ul=el('ul','','ladder');RANKS.forEach((r,i)=>{const li=el('li','',i<ri?'done':i===ri?'now':'lock');li.append(el('span',r[2],'n'));const t=el('div');t.append(el('b',r[1]),el('small',r[3]));li.append(t,el('span',i<=ri?'✓':r[0]+' stations','req'));ul.append(li)});c1.append(ul);
+ c1.append(el('p','Your rank comes from finished stations only, so it cannot be rushed with quick answers. It shows as your title on Idag.','muted'));
+ const goal=S.goal||5;let wk=0;const dots=el('div','','dots');for(let x=T-6;x<=T;x++){const f=ok(x);if(f)wk++;const i=el('i',f?'✓':'',f?'full':'');if(x===T)i.classList.add('today');dots.append(i)}
+ const c2=el('section','','card');c2.append(el('h2','Klubbuppdrag den här veckan'),el('p','Practise on '+goal+' days this week. A full day means all the steps on Idag.'),dots,el('p',wk>=goal?'Klart! Veckans uppdrag är avklarat. 🎉':wk+' of '+goal+' days done.',wk>=goal?'':'muted'));
+ const c3=el('section','','card');c3.append(el('h2','Eldtecken'),el('p','Light a flame by practising in a row.','muted'));const fl=el('div','','flames');FLAMES.forEach(n=>fl.append(el('span','🔥 '+n+' dagar',streak>=n?'on':'')));c3.append(fl,el('p','Your streak now: '+streak+' day'+(streak===1?'':'s')+'.','muted'));
+ const c4=el('section','','card');c4.append(el('h2','Klubbens löfte'));const pl=el('ol','','pledge');['Vi tränar lite varje dag.','Vi säger orden högt, även när det är svårt.','Vi hjälper den som kör fast.','Vi fuskar inte – skatten är kunskapen.'].forEach(t=>pl.append(el('li',t)));c4.append(pl);
+ app.append(lab,h,mc,c1,c2,c3,c4);
+}
+render();
+</script></body></html>
