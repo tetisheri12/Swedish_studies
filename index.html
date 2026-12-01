@@ -47,15 +47,28 @@ section{padding:44px 0}h2{font:700 clamp(28px,4vw,38px)/1.1 'Lora',serif;margin:
 .band{background:#fff4e8;border-block:1.5px solid var(--line)}
 .levels{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}.levels li{padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;font-weight:700;background:#fff}
 details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}summary{cursor:pointer;font-weight:700;list-style-position:outside}details p{margin:10px 0 0;color:var(--muted)}
-form{display:grid;gap:14px;max-width:640px}label{font-weight:700;font-size:15px;display:grid;gap:6px}
-input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}textarea{min-height:140px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.cwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.cside .cimg{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6);transform:rotate(-4deg)}
+.cbox{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:7px 7px 0 var(--gold)}
+form{display:grid;gap:18px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:800;font-size:15px;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips legend{width:100%}
+.chip{position:relative;display:inline-flex;cursor:pointer}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:10px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px;line-height:1.2;transition:background .15s,border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}.chip:active span{transform:scale(.97)}
+@media(hover:hover){.chip:hover span{border-color:var(--ink)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px;font-weight:800;font-size:15px}.fld small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
+input:not([type=radio]):not([type=checkbox]),textarea{font:inherit;font-weight:500;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfa;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+input:not([type=radio]):not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+::placeholder{color:#b3a496}textarea{min-height:130px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--muted);line-height:1.45}.check input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--accent)}
+.send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.send .msg{flex:1;min-width:200px;padding:10px 14px}
+.done{text-align:center;padding:18px 6px}.done img{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6)}.done h3{font:700 30px/1.1 'Lora',serif;margin:16px 0 6px}.done p{color:var(--muted);margin:0 0 18px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{padding:14px 16px;border-radius:12px;font-weight:600}.msg.ok{background:#e2efdc;border:1.5px solid #8cbf7e}.msg.err{background:#fde8e4;border:1.5px solid #e0583f}
 footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.heroimg{order:-1}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
-@media(max-width:480px){.g4{grid-template-columns:1fr}.wrap{padding:0 18px}nav a.hide{display:none}}
+@media(max-width:860px){.cwrap{grid-template-columns:1fr}.cside .cimg{display:none}.hero{grid-template-columns:1fr}.heroimg{order:-1}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.cbox{padding:18px;box-shadow:5px 5px 0 var(--gold)}.g4{grid-template-columns:1fr}.wrap{padding:0 18px}nav a.hide{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head>
 <body>
@@ -116,18 +129,34 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1.5px so
 </div></section>
 
 <section id="contact" class="band"><div class="wrap">
- <h2>Say hello</h2>
- <p class="sub">Trying this with your family? Want sync access, or have an idea or a bug to report? Write to us. We read every message.</p>
- <form id="cf" novalidate>
-  <label><span>Your name <small class="note" style="font-weight:400">(optional)</small></span><input name="name" autocomplete="name" maxlength="100"></label>
-  <label><span>Email <small class="note" style="font-weight:400">(only if you want a reply)</small></span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="200"></label>
-  <label>What is this about?<select name="kind"><option value="trying">We are trying it with our family</option><option value="sync">I would like sync access</option><option value="idea">I have an idea</option><option value="bug">Something is not working</option><option value="other">Something else</option></select></label>
-  <label>Message<textarea name="message" required minlength="10" maxlength="2000"></textarea></label>
-  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label class="check"><input type="checkbox" name="consent" required><span>I agree that my message and email (if given) are stored so you can read and answer it. They are not shared with anyone else and can be deleted on request.</span></label>
-  <div><button class="btn" type="submit" id="cfBtn">Send message</button></div>
-  <div id="cfOut" role="status" aria-live="polite"></div>
- </form>
+ <div class="cwrap">
+  <div class="cside">
+   <span class="kicker">Skriv till oss</span>
+   <h2>Say hello</h2>
+   <p class="sub" style="margin-bottom:18px">Trying this with your family? Want sync access, or have an idea or a bug to report? Tell us. We read every message.</p>
+   <img src="icon-192.png" alt="" width="96" height="96" class="cimg">
+  </div>
+  <div class="cbox">
+   <form id="cf" novalidate>
+    <fieldset class="chips"><legend>What is this about?</legend>
+     <label class="chip"><input type="radio" name="kind" value="trying" checked><span>👨‍👩‍👧 Trying it with my family</span></label>
+     <label class="chip"><input type="radio" name="kind" value="sync"><span>🔑 Sync access</span></label>
+     <label class="chip"><input type="radio" name="kind" value="idea"><span>💡 An idea</span></label>
+     <label class="chip"><input type="radio" name="kind" value="bug"><span>🐞 Something is broken</span></label>
+     <label class="chip"><input type="radio" name="kind" value="other"><span>💬 Something else</span></label>
+    </fieldset>
+    <div class="two">
+     <label class="fld"><span>Name <small>optional</small></span><input name="name" autocomplete="name" maxlength="100" placeholder="Anna"></label>
+     <label class="fld"><span>Email <small>if you want a reply</small></span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="anna@example.com"></label>
+    </div>
+    <label class="fld"><span>Message</span><textarea name="message" required minlength="10" maxlength="2000" placeholder="Tell us a little about you and what you would like to do with Ragnars skatt…"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" name="consent" required><span>I agree that my message and email (if given) are stored so you can read and answer it. Nothing is shared, and it can be deleted on request.</span></label>
+    <div class="send"><button class="btn" type="submit" id="cfBtn">Send message →</button><div id="cfOut" role="status" aria-live="polite"></div></div>
+   </form>
+   <div id="cfDone" class="done" hidden><img src="icon-192.png" alt="" width="84" height="84"><h3>Tack! Thank you.</h3><p>Your message has been sent. If you left an email address, we will write back.</p><button class="btn ghost" type="button" id="cfAgain">Send another</button></div>
+  </div>
+ </div>
 </div></section>
 </main>
 
@@ -147,6 +176,7 @@ try{var P=JSON.parse(localStorage.getItem('swedish-profiles-v1'));if(P&&P.list&&
    var app=m[0].initializeApp(cfg,'contact');return {db:m[1].getFirestore(app),fs:m[1]}});
   return sdk;
  }
+ document.getElementById('cfAgain').addEventListener('click',function(){document.getElementById('cfDone').hidden=true;form.hidden=false;t0=Date.now()});
  form.addEventListener('focusin',function(){load().catch(function(){})},{once:true});
  form.addEventListener('submit',function(e){
   e.preventDefault();var f=new FormData(form);
@@ -159,7 +189,7 @@ try{var P=JSON.parse(localStorage.getItem('swedish-profiles-v1'));if(P&&P.list&&
   btn.disabled=true;say('ok','Sending…');
   load().then(function(s){
    return s.fs.addDoc(s.fs.collection(s.db,'contact'),{name:name,email:email,kind:kind,message:msg,lang:(navigator.language||'').slice(0,12),createdAt:s.fs.serverTimestamp()})
-  }).then(function(){say('ok','Thank you! Your message has been sent.');form.reset()})
+  }).then(function(){form.reset();out.className='';out.textContent='';form.hidden=true;document.getElementById('cfDone').hidden=false})
   .catch(function(){say('err','Sorry, that did not work. Please try again in a little while.')})
   .then(function(){btn.disabled=false});
  });
