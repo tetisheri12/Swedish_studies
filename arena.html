@@ -254,7 +254,7 @@ function svg(kind,col){col=col||'grey';var id='c'+(++n),b='',k=K(col),w=k.w,w2=k
   if(kind==='wave')b+=wash('M136 152 C158 136 166 110 162 88 C160 78 146 78 146 90 C146 108 138 124 124 136Z',w2,id,.8)+pen('M136 152 C158 136 166 110 162 88 C160 78 146 78 146 90 C146 108 138 124 124 136',id,3)+pen('M150 86 v8 M156 85 v8',id,2,.8);
   if(kind==='viking')b+=HELMET;
  }
- return '<svg viewBox="'+(kind==='stalk'?'0 0 300 120':kind==='onbooks'?'0 0 300 200':'0 0 200 '+(kind==='peek'?170:200))+'"'+(kind==='peek'?' preserveAspectRatio="xMidYMax meet"':'')+' xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs>'+defs(id)+'</defs>'+b+'</svg>'}
+ var lite=!!(window.matchMedia&&(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches));return '<svg viewBox="'+(kind==='stalk'?'0 0 300 120':kind==='onbooks'?'0 0 300 200':'0 0 200 '+(kind==='peek'?170:200))+'"'+(kind==='peek'?' preserveAspectRatio="xMidYMax meet"':'')+' xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+(lite?b.replace(/ filter="url\([^)]+\)"/g,''):'<defs>'+defs(id)+'</defs>'+b)+'</svg>'}
 window.catSVG=svg;
 window.catEl=function(kind,col,cls){var s=document.createElement('span');s.className='cat '+(cls||'');s.innerHTML=svg(kind,col);return s};
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-cat]').forEach(function(e){e.innerHTML=svg(e.getAttribute('data-cat'),e.getAttribute('data-col'))})});
@@ -1375,7 +1375,7 @@ function answer(p,q,ok,given,secs,fb){
   if(ok&&secs<1){R.combo[p.id]=0;fb.textContent='⏱ Too quick — read it first. This one does not count.';fb.className='fb no';beep(false)}
   else if(ok){R.combo[p.id]++;R.right[p.id]++;const speed=secs<4?5:secs<8?2:0;const pts=10+speed+Math.min(R.combo[p.id]-1,5)*2;R.score[p.id]+=pts;fb.textContent='Rätt! +'+pts+(speed?' ⚡':'');fb.className='fb ok';beep(true);
     if(R.practise){const i=list.indexOf(k);if(i>=0)list.splice(i,1)}}
-  else{try{const k='swedish-arena-miss-v1';const all=JSON.parse(localStorage.getItem(k)||'{}');const nm=String(p.name).toLowerCase();const blank=q.kind==='tiles'?q.tiles[1]:q.kind==='gap'?'inte':String(q.answer);(all[nm]=all[nm]||[]).push({full:q.say,blank,game:gm.id});all[nm]=all[nm].slice(-60);localStorage.setItem(k,JSON.stringify(all))}catch(e){}R.combo[p.id]=0;fb.textContent='✗ Inte riktigt';fb.className='fb no';beep(false);if(!list.includes(k))list.push(k);if(list.length>60)list.shift();R.missed.push({p,q,given})}
+  else{try{const k='swedish-arena-miss-v1';const all=JSON.parse(localStorage.getItem(k)||'{}');const mk=p.pid||String(p.name).toLowerCase();const blank=q.kind==='tiles'?q.tiles[1]:q.kind==='gap'?'inte':String(q.answer);(all[mk]=all[mk]||[]).push({full:q.say,blank,game:gm.id});all[mk]=all[mk].slice(-60);localStorage.setItem(k,JSON.stringify(all))}catch(e){}R.combo[p.id]=0;fb.textContent='✗ Inte riktigt';fb.className='fb no';beep(false);if(!list.includes(k))list.push(k);if(list.length>60)list.shift();R.missed.push({p,q,given})}
   const ex=sv('div',q.explain,'hint');ex.style.fontSize='19px';ex.style.color='var(--ink)';ex.append(' ',sayBtn(q.say));
   const s=$('stage');s.append(ex);if($('speakans').checked)say(q.say);save();
   const r=node('div','','row center');const nb=button(R.t+1>=R.turns.length?'See result 🏁':'Next →',()=>{R.t++;nextTurn()},'primary');r.append(nb);s.append(r);setTimeout(()=>nb.focus(),50);
@@ -1405,12 +1405,15 @@ const QS=new URLSearchParams(location.search);const EMBED=QS.get('embed')?QS:nul
 function post(m){try{(window.parent||window).postMessage(Object.assign({src:'arena'},m),'*')}catch(e){}}
 if(S.players.length)picked=[S.players[0].id];
 if(EMBED){
-  document.body.classList.add('embed');const gid=QS.get('game');const name=(QS.get('name')||'').trim();
-  let p=S.players.find(x=>x.name.toLowerCase()===name.toLowerCase());
-  if(!p){p={id:'emb',name:name||'Du',av:QS.get('av')||'⚽',lv:QS.get('lv')==='pro'?'pro':'junior',xp:0,best:{},miss:{}}}
+  document.body.classList.add('embed');const gid=QS.get('game');const name=(QS.get('name')||'').trim();const pid=(QS.get('pid')||'').trim();
+  let p=(pid&&S.players.find(x=>x.pid===pid||x.id==='pf-'+pid))||S.players.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!p){p={id:pid?'pf-'+pid:'emb',pid:pid||undefined,name:name||'Du',av:QS.get('av')||'⚽',lv:QS.get('lv')==='pro'?'pro':'junior',xp:0,best:{},miss:{}}}
+  else{if(pid&&!p.pid)p.pid=pid;if(name&&p.name!==name)p.name=name}
   if(QS.get('lv'))p.lv=QS.get('lv')==='pro'?'pro':'junior';
   picked=[p.id];window.pl=id=>id===p.id?p:S.players.find(x=>x.id===id);
   const gm=GAMES.find(g=>g.id===gid);if(!gm){post({type:'arena-close'})}else{$('home').hidden=true;$('play').hidden=false;const s=$('stage');s.replaceChildren();const h=node('h2',gm.e+' '+gm.name);h.lang='sv';s.append(node('div',(gm.lvl||'')+' · '+gm.en,'label'),h);const dp=demoPlayer(gm.id);if(dp)s.append(dp);const d=node('div','','sheet');d.innerHTML=gm.sheet;d.lang='sv';s.append(d);const r=node('div','','row center');const go=button('Start ▶  (10 questions)',()=>start([gid]),'primary');go.style.fontSize='20px';r.append(go);s.append(r)}
-}else{(function(){const pr=window.SV&&SV.cur();if(!pr)return;const nm=String(pr.name).toLowerCase();let me=S.players.find(x=>String(x.name).toLowerCase()===nm);
-  if(!me){me={id:'pf-'+pr.id,name:pr.name,av:pr.av||AVATARS[S.players.length%AVATARS.length],lv:pr.lv==='pro'?'pro':'junior',xp:0,best:{},miss:{}};S.players.push(me);save()}picked=[me.id]})();renderHome();{const g0=QS.get('game');if(g0&&GAMES.some(g=>g.id===g0)&&picked.length)setTimeout(()=>start([g0]),0)}}
+}else{(function(){const pr=window.SV&&SV.cur();if(!pr)return;const nm=String(pr.name).toLowerCase();let me=S.players.find(x=>x.pid===pr.id||x.id==='pf-'+pr.id)||S.players.find(x=>String(x.name).toLowerCase()===nm);
+  if(!me){me={id:'pf-'+pr.id,pid:pr.id,name:pr.name,av:pr.av||AVATARS[S.players.length%AVATARS.length],lv:pr.lv==='pro'?'pro':'junior',xp:0,best:{},miss:{}};S.players.push(me);save()}
+  else if(me.pid!==pr.id||me.name!==pr.name||me.av!==pr.av){me.pid=pr.id;me.name=pr.name;if(pr.av)me.av=pr.av;save()}
+  picked=[me.id]})();renderHome();{const g0=QS.get('game');if(g0&&GAMES.some(g=>g.id===g0)&&picked.length)setTimeout(()=>start([g0]),0)}}
 </script><nav class="tabbar" aria-label="App"><a href="daily.html"><i>🏠</i>Idag</a><a href="uppdrag.html"><i>🗺️</i>Uppdrag</a><a href="arena.html" aria-current="page"><i>🎯</i>Arena</a><a href="reader.html"><i>📖</i>Läsa</a><a href="ordbank.html"><i>📚</i>Ord</a><a href="resurser.html"><i>🎧</i>Resurser</a></nav><script>initCatSay()</script><script>(function(){if(!/[?&]embed=/.test(location.search))return;var last=0;function send(){var m=document.querySelector('main')||document.body;var h=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY+12);if(Math.abs(h-last)<4)return;last=h;try{parent.postMessage({src:'embed-h',h:h},'*')}catch(e){}}if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);addEventListener('load',send);setInterval(send,700)})()</script></body></html>
