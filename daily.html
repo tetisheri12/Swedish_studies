@@ -756,24 +756,30 @@ function stationDone(u){if(window.catDance)setTimeout(()=>catDance('Station klar
 
 /* ---------- step 1: ear ---------- */
 function earStats(id){return S.ear[id]||(S.ear[id]=[])}
-function earPassed(id){const a=(S.ear[id]||[]).slice(-20);return a.length>=20&&a.filter(Boolean).length>=18}
-function runEar(){
-  const all=EAR.every(e=>earPassed(e.id));const focus=EAR.find(e=>!earPassed(e.id))||pickOne(EAR);
-  let n=0,ok=0;const TOTAL=all?6:10;
+function earPassed(id){const a=(S.ear[id]||[]).slice(-15);return a.length>=15&&a.filter(Boolean).length>=12}
+function runEar(pickId){
+  const all=EAR.every(e=>earPassed(e.id));
+  let focus=(pickId&&EAR.find(e=>e.id===pickId))||EAR.find(e=>!earPassed(e.id))||pickOne(EAR);
+  let n=0,ok=0;const TOTAL=all?6:8;
   function trial(){
-    if(n>=TOTAL){const s=shell('Ljud: klart!','');s.append(node('p','You heard '+ok+' of '+TOTAL+' right.','fb ok'),chips(),node('p',all?'All sounds mastered — this was a quick warm-up.':earPassed(focus.id)?'You have mastered “'+focus.name+'”! Tomorrow: the next sound.':'Mastered means 18 of your last 20 right.','muted'));const r=node('div',undefined,'row');r.append(button('Next step →',finishStep,'primary'),exitBtn());s.append(r);return}
-    const c=all?pickOne(EAR):(Math.random()<.75||!EAR.some(e=>e!==focus&&(S.ear[e.id]||[]).length)?focus:pickOne(EAR.filter(e=>e!==focus&&(S.ear[e.id]||[]).length)));
+    if(n>=TOTAL){const s=shell('Ljud: klart!','');s.append(node('p','You heard '+ok+' of '+TOTAL+' right.','fb ok'),chips(id=>runEar(id)),node('p',all?'All sounds mastered — this was a quick warm-up.':earPassed(focus.id)?'You have mastered “'+focus.name+'”! Tomorrow: the next sound.':'Mastered means 12 of your last 15 right. Tap any sound chip above to practise another sound.','muted'));const r=node('div',undefined,'row');r.append(button('Next step →',finishStep,'primary'),exitBtn());s.append(r);return}
+    const c=all?pickOne(EAR):focus;
     const pair=pickOne(c.pairs);const k=Math.random()<.5?0:1;const target=pair[k];window.__t=k;
     const s=shell('Vilket ord hör du?','Sound '+(n+1)+' of '+TOTAL+' · '+c.name+' ('+c.en+')');s.append(node('p',c.tip,'muted'));
-    const r0=node('div',undefined,'row center');r0.append(button('🔊 Lyssna igen',()=>say(target)));s.append(r0);
+    const r0=node('div',undefined,'row center');r0.append(button('🔊 Lyssna igen',()=>say(target,.78)),button('🐢 Långsamt',()=>say(target,.62)),button('💬 I en mening',()=>say('Ordet är '+target+'.',.82)));s.append(r0);
     const pr=node('div',undefined,'pair');const fb=node('div','','fb');let done=false;
     pair.forEach((w,i)=>{const b=sv('button',w);b.type='button';b.onclick=()=>{if(done)return;done=true;const right=i===k;earStats(c.id).push(right?1:0);if(S.ear[c.id].length>40)S.ear[c.id]=S.ear[c.id].slice(-40);save();n++;if(right)ok++;b.className=right?'right':'wrong';pr.children[k].className='right';fb.textContent=right?'Rätt! ✓':'Det var “'+target+'”.';fb.className='fb '+(right?'ok':'no');
-      const cmp=node('div',undefined,'row center');cmp.append(node('span','Compare:','muted'),button('🔊 '+pair[0],()=>say(pair[0])),button('🔊 '+pair[1],()=>say(pair[1])));s.append(cmp);const nx=node('div',undefined,'row center');const nb=button('Nästa →',trial,'primary');nx.append(nb);s.append(nx);setTimeout(()=>nb.focus(),50)};pr.append(b)});
-    s.append(pr,fb);say(target);
+      const cmp=node('div',undefined,'row center');cmp.append(node('span','Compare:','muted'),button('🔊 '+pair[0],()=>say(pair[0],.75)),button('🔊 '+pair[1],()=>say(pair[1],.75)));s.append(cmp);const nx=node('div',undefined,'row center');const nb=button('Nästa →',trial,'primary');nx.append(nb);s.append(nx);setTimeout(()=>nb.focus(),50)};pr.append(b)});
+    s.append(pr,fb);
+    const alt=node('div',undefined,'row center');
+    const nextIdx=(EAR.indexOf(focus)+1)%EAR.length;
+    alt.append(button('⇄ Byt ljud ('+EAR[nextIdx].name+')',()=>runEar(EAR[nextIdx].id),'ghost'),button('Skip today',finishStep,'ghost'));
+    s.append(alt);
+    say(target,.78);
   }
   trial();
 }
-function chips(){const c=node('div',undefined,'chips');const f=EAR.find(e=>!earPassed(e.id));EAR.forEach(e=>{const a=(S.ear[e.id]||[]).slice(-20);c.append(node('span',(earPassed(e.id)?'✓ ':'')+e.name+(a.length?' '+a.filter(Boolean).length+'/'+a.length:''),earPassed(e.id)?'pass':e===f?'cur':''))});return c}
+function chips(onPick){const c=node('div',undefined,'chips');const f=EAR.find(e=>!earPassed(e.id));EAR.forEach(e=>{const a=(S.ear[e.id]||[]).slice(-15);const txt=(earPassed(e.id)?'✓ ':'')+e.name+(a.length?' '+a.filter(Boolean).length+'/'+a.length:'');const cls=earPassed(e.id)?'pass':e===f?'cur':'';if(onPick){const b=button(txt,()=>onPick(e.id),cls);c.append(b)}else c.append(node('span',txt,cls))});return c}
 
 /* ---------- card renderers ---------- */
 function think(btn){btn.disabled=true;setTimeout(()=>btn.disabled=false,1800)}
