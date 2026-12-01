@@ -134,11 +134,12 @@ dialog::backdrop {
 /* Desktop hero & streakcard alignment */
 @media (min-width: 701px) {
   .hero {
+    margin-bottom: 76px !important;
     align-items: end !important;
     gap: 32px !important;
   }
   .streakcard {
-    margin: 120px 0 84px !important;
+    margin: 120px 0 0 !important;
   }
   .peekcat {
     width: 144px !important;
@@ -239,3 +240,6 @@ dialog::backdrop {
 .tabs::-webkit-scrollbar { display: none; }
 .tabs button { flex: 0 0 auto; white-space: nowrap; }
 @media (max-width: 900px) { .tabs { gap: 6px !important; } .tabs button { padding-left: 14px; padding-right: 14px; } }
+
+/* Step tiles end flush with the bottom of the stats card */
+.herotxt > .path { margin-bottom: 0 !important; }
