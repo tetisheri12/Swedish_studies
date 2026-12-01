@@ -146,17 +146,6 @@ dialog::backdrop {
     top: -140px !important;
     left: 20px !important;
   }
-  .streakcard .sticker {
-    top: -112px !important;
-    right: 14px !important;
-    bottom: auto !important;
-    width: 98px !important;
-    height: 98px !important;
-    font-size: 13px !important;
-  }
-  .streakcard .sticker b {
-    font-size: 12px !important;
-  }
 }
 
 /* Align streakcard stat rows flush-right with crisp baseline */
@@ -182,7 +171,7 @@ dialog::backdrop {
   height: 18px;
 }
 
-/* Mobile hero spacing (<= 700px): tuck peekcat tighter & hide colliding sticker */
+/* Mobile hero spacing (<= 700px): tuck peekcat tighter */
 @media (max-width: 700px) {
   .streakcard {
     margin: 54px 0 32px !important;
@@ -191,9 +180,6 @@ dialog::backdrop {
     width: 84px !important;
     height: 84px !important;
     top: -64px !important;
-  }
-  .streakcard .sticker {
-    display: none !important;
   }
 }
 
@@ -223,11 +209,6 @@ dialog::backdrop {
 .srow .ic .rk-ico {
   width: 24px;
   height: 24px;
-  vertical-align: middle;
-}
-.cic .rk-ico {
-  width: 26px;
-  height: 26px;
   vertical-align: middle;
 }
 .profchip .pav .rk-ico {
