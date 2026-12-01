@@ -197,6 +197,45 @@ dialog::backdrop {
   }
 }
 
+/* Watercolour-and-ink SVG icons (icons.js) */
+.rk-ico {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.22em;
+  flex: none;
+}
+.rk-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+}
+.path .st i .rk-ico {
+  width: 34px;
+  height: 34px;
+  vertical-align: middle;
+}
+.tabbar a i .rk-ico {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+.srow .ic .rk-ico {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+.cic .rk-ico {
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+}
+.profchip .pav .rk-ico {
+  width: 20px;
+  height: 20px;
+  vertical-align: -0.2em;
+}
+
 /* Reduced motion contract: downgrade transform motion to gentle opacity fades */
 @media (prefers-reduced-motion: reduce) {
   button, .btn, .filebtn, .profchip, .tabbar a, .path .st, .stn button, .gtile, .prof, .topts button, .grid4 button, .pair button, .tabs button {

@@ -267,7 +267,7 @@ window.catAvatar=function(av){var m=AVRE.exec(av||'');return m?avHTML(m[1]):null
  function start(){if(!document.body)return;run();new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===3){if(AVRE.test(n.nodeValue)&&n.parentNode){var s=document.createElement('span');n.parentNode.insertBefore(s,n);s.appendChild(n);avConv(s);while(s.firstChild)s.parentNode.insertBefore(s.firstChild,s);s.remove()}}else if(n.nodeType===1)avConv(n)})})}finally{busy=false}}).observe(document.body,{childList:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
 })();
-</script><link rel="stylesheet" href="polish.css"></head><body><main>
+</script><link rel="stylesheet" href="polish.css"><script src="icons.js" defer></script></head><body><main>
 <div class="hero"><img src="apple-touch-icon.png" alt=""><div><h1>Ragnars skatt</h1><div class="muted">Ragnars skatt as an app on the iPad</div></div></div>
 <div class="box"><b>Install on the iPad (once)</b><ol>
 <li>Open this page in <b>Safari</b> (or Chrome on iPadOS 16.4+).</li>
