@@ -138,16 +138,16 @@ dialog::backdrop {
     gap: 32px !important;
   }
   .streakcard {
-    margin: 108px 0 16px !important;
+    margin: 132px 0 16px !important;
   }
   .peekcat {
     width: 144px !important;
     height: 144px !important;
-    top: -114px !important;
+    top: -140px !important;
     left: 20px !important;
   }
   .streakcard .sticker {
-    top: -54px !important;
+    top: -112px !important;
     right: 14px !important;
     bottom: auto !important;
     width: 98px !important;
@@ -252,3 +252,9 @@ dialog::backdrop {
     display: none !important;
   }
 }
+
+/* Tabs: one row, scroll sideways instead of wrapping */
+.tabs { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 900px) { .tabs { gap: 6px !important; } .tabs button { padding-left: 14px; padding-right: 14px; } }
