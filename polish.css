@@ -4,15 +4,6 @@
   --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Remove visual noise (notebook lines & margin rule) inside active exercise stages */
-.stage {
-  background-image: none !important;
-}
-.stage::before {
-  content: none !important;
-  display: none !important;
-}
-
 /* Restore text selection in PWA standalone mode so learners can look up Swedish words */
 html.app body {
   -webkit-user-select: text !important;
