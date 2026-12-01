@@ -17,5 +17,19 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if allowed() && request.auth.uid == uid;
     }
+    // Contact form on the home page: anyone may add one message, nobody can read, change or
+    // delete it from the site. Read messages in Firebase console → Firestore → Data → "contact".
+    match /contact/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','kind','message','lang','createdAt'])
+        && request.resource.data.keys().hasAll(['message','kind','createdAt'])
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 2000
+        && request.resource.data.get('name','') is string && request.resource.data.get('name','').size() <= 100
+        && request.resource.data.get('email','') is string && request.resource.data.get('email','').size() <= 200
+        && request.resource.data.get('lang','') is string && request.resource.data.get('lang','').size() <= 12
+        && request.resource.data.kind in ['trying','sync','idea','bug','other']
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
   }
 }

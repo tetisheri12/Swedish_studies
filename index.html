@@ -1,2 +1,169 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ragnars skatt</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f7f3e9"><meta http-equiv="refresh" content="0;url=daily.html">
-<script>location.replace((/^#m=/.test(location.hash)?'uppdrag.html':'daily.html')+location.search+location.hash)</script></head><body><p><a href="daily.html">Ragnars skatt → Idag</a></p></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ragnars skatt – learn Swedish together, a little every day</title>
+<meta name="description" content="Ragnars skatt is a free daily Swedish practice app for families: words, grammar games, short videos and speaking practice for kids and grown-ups, from beginner to advanced.">
+<link rel="canonical" href="https://ragnarskatt.com/">
+<meta name="theme-color" content="#fcfaf8">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ragnars skatt">
+<meta property="og:title" content="Ragnars skatt – learn Swedish together, a little every day">
+<meta property="og:description" content="A free daily Swedish practice app for the whole family. Follow Ragnar the Viking cat across more than 50 stations, from beginner to advanced.">
+<meta property="og:url" content="https://ragnarskatt.com/"><meta property="og:image" content="https://ragnarskatt.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ragnarskatt.com/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="fonts-display.css">
+<script>if(/^#m=/.test(location.hash))location.replace('uppdrag.html'+location.search+location.hash)</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Ragnars skatt","url":"https://ragnarskatt.com/","description":"A daily Swedish practice app for families: words, grammar games, short videos and speaking practice, from beginner (A1–A2) to advanced (C1).","applicationCategory":"EducationalApplication","operatingSystem":"Any (web, works on iPad, phone and computer)","inLanguage":["en","sv"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Ragnars skatt free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can start straight away with no account and no ads."}},
+{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Your progress is saved on your own device. Optional sign-in to sync between devices is invite-only for now."}},
+{"@type":"Question","name":"Is it suitable for children?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each person gets their own profile, and the kids' profile uses child-friendly words and topics."}},
+{"@type":"Question","name":"Which devices does it work on?","acceptedAnswer":{"@type":"Answer","text":"Any modern browser on iPad, phone or computer. You can add it to your home screen to use it like an app."}}]}]}</script>
+<style>
+:root{--bg:#fcfaf8;--ink:#2b1a0d;--muted:#6b5a4c;--accent:#ff6f1e;--gold:#f2c230;--line:#eadbcc;--card:#fff;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Manrope',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}img{max-width:100%}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+header{padding:18px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px/1 'Lora',serif;letter-spacing:.01em}.brand img{border-radius:10px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 2px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:700 18px/1 'Manrope',sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+@media(hover:hover){.btn:hover{filter:brightness(1.05)}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:36px 0 56px}
+.kicker{font:700 24px/1 'Caveat',cursive;color:var(--accent);transform:rotate(-2deg);display:inline-block}
+h1{font:700 clamp(38px,6.4vw,64px)/1.05 'Lora',serif;margin:10px 0 16px;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--muted);max-width:34em}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}.note{font-size:14px;color:var(--muted)}
+.heroimg{position:relative;justify-self:center}.heroimg img{width:min(320px,70vw);border-radius:28%;box-shadow:0 24px 50px -24px rgba(90,60,20,.6)}
+.stamp{position:absolute;right:-18px;bottom:-22px;width:112px;height:112px;border-radius:50%;background:var(--gold);border:2px dashed rgba(22,20,18,.55);outline:5px solid var(--gold);display:grid;place-content:center;text-align:center;font:700 16px/1.1 'Caveat',cursive;transform:rotate(12deg)}
+.stamp b{font:400 15px/1.1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+section{padding:44px 0}h2{font:700 clamp(28px,4vw,38px)/1.1 'Lora',serif;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 26px;max-width:40em}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px}.card h3{margin:6px 0 4px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:16px}
+.step{border-color:var(--ink)}.ico{font-size:34px;line-height:1}
+.band{background:#fff4e8;border-block:1.5px solid var(--line)}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}.levels li{padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;font-weight:700;background:#fff}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}summary{cursor:pointer;font-weight:700;list-style-position:outside}details p{margin:10px 0 0;color:var(--muted)}
+form{display:grid;gap:14px;max-width:640px}label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}textarea{min-height:140px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{padding:14px 16px;border-radius:12px;font-weight:600}.msg.ok{background:#e2efdc;border:1.5px solid #8cbf7e}.msg.err{background:#fde8e4;border:1.5px solid #e0583f}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.heroimg{order:-1}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:480px){.g4{grid-template-columns:1fr}.wrap{padding:0 18px}nav a.hide{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="icon-192.png" alt="" width="40" height="40">RAGNARS SKATT</a>
+<nav aria-label="Main"><a href="#how" class="hide">How it works</a><a href="#families" class="hide">For families</a><a href="#faq" class="hide">FAQ</a><a href="#contact">Contact</a><a class="btn" id="navStart" href="daily.html" style="padding:10px 16px;font-size:15px">Open the app</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <span class="kicker">Hej och välkommen!</span>
+  <h1>Learn Swedish together, a little every day.</h1>
+  <p class="lead">Ragnars skatt is a free daily practice app for the whole family. Words, grammar games, short videos and speaking practice, with Ragnar the Viking cat as your guide, from beginner to advanced.</p>
+  <div class="cta"><a class="btn" id="heroStart" href="daily.html">▶ Start today</a><a class="btn ghost" href="#contact">Say hello</a></div>
+  <p class="note">No account, no ads. Works on iPad, phone and computer.</p>
+ </div>
+ <div class="heroimg"><img src="icon-512.png" alt="Ragnar, a cat wearing a Viking helmet" width="320" height="320"><div class="stamp" aria-hidden="true">Medlem i<br><b>Viking&shy;klubben</b></div></div>
+</div>
+
+<section id="how" class="band"><div class="wrap">
+ <h2>One short session a day</h2>
+ <p class="sub">Each day follows the same four steps, so it never takes long to get started and kids know what comes next.</p>
+ <div class="grid g4">
+  <div class="card step"><div class="ico" aria-hidden="true">📚</div><h3>Lär · Learn</h3><p>New words and a short grammar lesson, with sound.</p></div>
+  <div class="card step"><div class="ico" aria-hidden="true">🔁</div><h3>Repetera · Review</h3><p>Words come back just before you forget them.</p></div>
+  <div class="card step"><div class="ico" aria-hidden="true">📺</div><h3>Titta · Watch</h3><p>A short video picked for each station.</p></div>
+  <div class="card step"><div class="ico" aria-hidden="true">🎤</div><h3>Säg · Speak</h3><p>Say it out loud and check yourself.</p></div>
+ </div>
+</div></section>
+
+<section id="families"><div class="wrap">
+ <h2>Made for families</h2>
+ <p class="sub">Everyone gets their own profile, level and streak on the same device.</p>
+ <div class="grid g3">
+  <div class="card"><div class="ico" aria-hidden="true">🧒</div><h3>Kids' profile</h3><p>Child-friendly words and topics, a friendly cat, and quick wins that build a daily habit.</p></div>
+  <div class="card"><div class="ico" aria-hidden="true">🧑</div><h3>Grown-ups' profile</h3><p>Grammar explained in plain English, longer videos and a faster pace.</p></div>
+  <div class="card"><div class="ico" aria-hidden="true">🛡️</div><h3>Vikingklubben</h3><p>Finish stations to earn ranks from Skeppspojke to Kung av Birka, and keep up the weekly club quest together.</p></div>
+ </div>
+ <h3 style="margin:34px 0 10px">Beginner to advanced</h3>
+ <ul class="levels" aria-label="Levels"><li>A1–A2 Grund</li><li>B1 Mellan</li><li>B2 Avancerad</li><li>C1 Expert</li></ul>
+ <p class="sub" style="margin-top:14px">More than 50 stations. Each has words, a grammar lesson and game, a video, a mission and a speaking task. The app also offers level tests, a word bank and a reader for short Swedish texts.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Private by design</h2>
+ <div class="grid g2">
+  <div class="card"><h3>Your progress stays with you</h3><p>It is saved on your own device. Signing in to sync between devices is optional and invite-only for now.</p></div>
+  <div class="card"><h3>No ads, no tracking</h3><p>No advertising and no analytics scripts. Videos use YouTube's privacy-enhanced mode or open on the broadcaster's own site.</p></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <h2>Questions</h2>
+ <details><summary>Is it really free?</summary><p>Yes. Open the app and start. There are no accounts to create and no ads.</p></details>
+ <details><summary>Do I need to sign in?</summary><p>No. Everything works on your device without signing in. Syncing progress between devices needs an invitation for now. Use the form below to ask.</p></details>
+ <details><summary>Which devices does it work on?</summary><p>Any modern browser on iPad, phone or computer. On an iPad or phone, use “Add to Home Screen” to open it like an app.</p></details>
+ <details><summary>Is this a textbook course?</summary><p>No. It is an independent practice app with its own words, lessons and games, and it is not connected to any publisher or school course.</p></details>
+ <details><summary>My child is brand new to Swedish. Where do we start?</summary><p>Create a kids' profile on the first screen. Ragnar will take you through the first station step by step.</p></details>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap">
+ <h2>Say hello</h2>
+ <p class="sub">Trying this with your family? Want sync access, or have an idea or a bug to report? Write to us. We read every message.</p>
+ <form id="cf" novalidate>
+  <label><span>Your name <small class="note" style="font-weight:400">(optional)</small></span><input name="name" autocomplete="name" maxlength="100"></label>
+  <label><span>Email <small class="note" style="font-weight:400">(only if you want a reply)</small></span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="200"></label>
+  <label>What is this about?<select name="kind"><option value="trying">We are trying it with our family</option><option value="sync">I would like sync access</option><option value="idea">I have an idea</option><option value="bug">Something is not working</option><option value="other">Something else</option></select></label>
+  <label>Message<textarea name="message" required minlength="10" maxlength="2000"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="check"><input type="checkbox" name="consent" required><span>I agree that my message and email (if given) are stored so you can read and answer it. They are not shared with anyone else and can be deleted on request.</span></label>
+  <div><button class="btn" type="submit" id="cfBtn">Send message</button></div>
+  <div id="cfOut" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Ragnars skatt · made by a family who learn Swedish together</span><span><a href="daily.html">Open the app</a></span></div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+try{var P=JSON.parse(localStorage.getItem('swedish-profiles-v1'));if(P&&P.list&&P.list.length){document.getElementById('heroStart').textContent='▶ Continue practising';document.getElementById('navStart').textContent='Continue'}}catch(e){}
+(function(){
+ var form=document.getElementById('cf'),out=document.getElementById('cfOut'),btn=document.getElementById('cfBtn'),t0=Date.now(),sdk=null;
+ function say(cls,txt){out.className='msg '+cls;out.textContent=txt}
+ function load(){
+  if(sdk)return sdk;
+  var cfg=window.FIREBASE_CONFIG;if(!cfg)return Promise.reject(new Error('nocfg'));
+  var base='https://www.gstatic.com/firebasejs/10.12.2/';
+  sdk=Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore.js')]).then(function(m){
+   var app=m[0].initializeApp(cfg,'contact');return {db:m[1].getFirestore(app),fs:m[1]}});
+  return sdk;
+ }
+ form.addEventListener('focusin',function(){load().catch(function(){})},{once:true});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();var f=new FormData(form);
+  var name=String(f.get('name')||'').trim(),email=String(f.get('email')||'').trim(),msg=String(f.get('message')||'').trim(),kind=String(f.get('kind')||'other');
+  if(f.get('website')){say('ok','Thank you!');form.reset();return}
+  if(msg.length<10){say('err','Please write a little more (at least 10 characters).');return}
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('err','That email address does not look right.');return}
+  if(!f.get('consent')){say('err','Please tick the box so we may store your message.');return}
+  if(Date.now()-t0<3000){say('err','One moment, then try again.');return}
+  btn.disabled=true;say('ok','Sending…');
+  load().then(function(s){
+   return s.fs.addDoc(s.fs.collection(s.db,'contact'),{name:name,email:email,kind:kind,message:msg,lang:(navigator.language||'').slice(0,12),createdAt:s.fs.serverTimestamp()})
+  }).then(function(){say('ok','Thank you! Your message has been sent.');form.reset()})
+  .catch(function(){say('err','Sorry, that did not work. Please try again in a little while.')})
+  .then(function(){btn.disabled=false});
+ });
+})();
+</script>
+<script src="firebase-config.js"></script>
+</body></html>
