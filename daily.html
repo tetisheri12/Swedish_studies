@@ -829,11 +829,11 @@ function mnemonic(c){if(!c||(c.lapses||0)<2)return null;const m=String(c.w||'').
 function hintBtn(text,host){const b=button('💡 English hint',()=>{b.replaceWith(node('p',text,'center muted'))},'hintbtn');return b}
 function imgBtn(w){const a=node('a','🔍 Bilder');a.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(bare(w).replace(/ …/g,''))+'&hl=sv';a.target='_blank';a.rel='noopener';a.className='say';a.style.textDecoration='none';a.style.border='1px solid var(--line)';a.style.borderRadius='14px';return a}
 function vocabCard(s,c,done){
-  s.append(node('p','What does it mean? Type the English meaning, then check.'+(c.src?' · '+c.src:''),'label'));const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);
+  const lbl=node('p','What does it mean? Type the English meaning, then check.'+(c.src?' · '+c.src:''),'label');s.append(lbl);const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);
   if(c.ex){s.append(exNode(c.ex,false));const r0=node('div','','row center');r0.append(sayBtn(exFull(c.ex),'🔊 Hear sentence'));s.append(r0)}
   if(c.note)s.append(node('div','💭 My memory hook: '+c.note,'note'));const mn=mnemonic(c);if(mn)s.append(mn);
   const reveal=()=>{const e=node('div',c.en,'word');e.style.fontSize='28px';e.style.fontWeight='normal';s.append(e);if(c.f)s.append(sv('p',c.f.join(' · '),'center muted'));else if(c.raw)s.append(sv('p',c.raw,'center muted'));const og=originOf(c.w);if(og)s.append(node('div','📜 '+og,'origin'))};
-  const pj=curProf();if(pj&&pj.lv==='junior'){s.firstChild.textContent='What does it mean? Tap the right answer.'+(c.src?' · '+c.src:'');const enOf=a=>[...new Set(a.map(v=>v.en).filter(e=>e&&e!==c.en))];const near=shuffle(enOf(unitWords(curUnit())));const pool=near.length>=3?near:near.concat(shuffle(enOf([...VOCAB.values()].flat())));const opts=shuffle([c.en].concat(pool.slice(0,3)));const o=node('div','','topts');const fb=node('div','','fb');let fin=false;
+  const pj=curProf();if(pj&&pj.lv==='junior'){lbl.textContent='What does it mean? Tap the right answer.'+(c.src?' · '+c.src:'');const enOf=a=>[...new Set(a.map(v=>v.en).filter(e=>e&&e!==c.en))];const near=shuffle(enOf(unitWords(curUnit())));const pool=near.length>=3?near:near.concat(shuffle(enOf([...VOCAB.values()].flat())));const opts=shuffle([c.en].concat(pool.slice(0,3)));const o=node('div','','topts');const fb=node('div','','fb');let fin=false;
     opts.forEach(op=>{const b=button(op,()=>{if(fin)return;fin=true;const ok=op===c.en;b.classList.add(ok?'right':'wrong');Array.from(o.children).forEach(x=>{if(x.textContent===c.en)x.classList.add('right')});fb.textContent=ok?'Rätt! ✓':'Nästan! It means: '+c.en;fb.className='fb '+(ok?'ok':'no');s.append(nextRow(done,ok))});o.append(b)});s.append(o,fb);say(c.w);return}
   typeIn(s,{ph:'English meaning',lang:'en',en:true,accept:engAlts(c.en),lenient:true,skip:'Visa svaret',done,reveal,noFocus:true});say(c.w)}
 function vprodCard(s,c,done){
@@ -944,7 +944,7 @@ function runNew(){
     if(v.f){const f=sv('p',v.f.join(' · '),'center muted');f.append(' ',sayBtn(v.f.join(', ')));s.append(f)}else if(v.raw)s.append(sv('p',v.raw,'center muted'));
     const og=originOf(v.sv);if(og)s.append(node('div','📜 Ordets ursprung: '+og,'origin'));
     s.append(node('p',(v.ex?'Guess the meaning from the sentence first (English only if you need it). ':'')+'Say it out loud'+(v.f?' with its forms':'')+', look at 🔍 pictures, then write your own memory hook.','muted center'));say(w);
-    const nr=node('div',undefined,'row center');const ni=node('input');ni.type='text';ni.maxLength=60;ni.placeholder='💭 My memory hook (optional)';ni.setAttribute('aria-label','Memory hook');nr.append(ni);s.append(nr);
+    const nr=node('div',undefined,'row center');const ni=node('input');ni.type='text';ni.maxLength=60;ni.style.width='min(100%, 340px)';ni.placeholder='💭 My memory hook (optional)';ni.setAttribute('aria-label','Memory hook');nr.append(ni);s.append(nr);
     const card={id:v.id,kind:'vocab',w,en:v.en,f:v.f,raw:v.raw,src:u.title,ex:v.ex||null};
     const addProd=hook=>{const exw=v.ex?(v.ex.match(/\[([^\]]+)\]/)||[])[1]:null;const pc=addCard({id:v.id+':p',kind:'vprod',w,en:v.en,ex:v.ex||null,exw,note:hook||''});pc.box=1;pc.due=T+1};
     const addForms=()=>{if(v.f&&v.pos){const fc=addCard({id:v.id+':f',kind:'forms',w,en:v.en,f:v.f,pos:v.pos});fc.box=1;fc.due=T+2}};

@@ -121,6 +121,25 @@ dialog[open],
   animation: rkFade 160ms var(--ease-out) both;
 }
 
+/* Keep toast clear of top nav and crisp scrims on modals/celebration overlays */
+#toast {
+  top: auto !important;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 90 !important;
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.35);
+}
+html.app #toast {
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+}
+dialog::backdrop {
+  background: rgba(24, 18, 12, 0.5) !important;
+  backdrop-filter: blur(2px);
+}
+.catparty {
+  background: rgba(24, 18, 12, 0.62) !important;
+  backdrop-filter: blur(4px);
+}
+
 /* Mobile hero spacing (<= 700px): tuck peekcat tighter & hide colliding sticker */
 @media (max-width: 700px) {
   .streakcard {
