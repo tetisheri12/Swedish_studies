@@ -27,9 +27,9 @@ button, .btn, .stn, summary, .tabbar a, .profchip, .filebtn {
 /* Accessible focus ring for profile chip & file button */
 .profchip:focus-visible,
 .filebtn:focus-within {
-  outline: 3px solid var(--accent, #c94600) !important;
+  outline: 3px solid var(--accent, #ff6f1e) !important;
   outline-offset: 2px;
-  border-color: var(--accent, #c94600);
+  border-color: var(--accent, #ff6f1e);
 }
 
 /* Styled button label for file inputs (Parent Corner Restore) */
@@ -89,7 +89,7 @@ button:not(:disabled):active,
   .path .st:hover,
   .prof:hover,
   .gtile:hover {
-    border-color: var(--accent, #c94600);
+    border-color: var(--accent, #ff6f1e);
   }
   .filebtn:hover {
     background: var(--wash, #f7efe8);
