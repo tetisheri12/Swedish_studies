@@ -263,11 +263,204 @@
       '<rect x="5" y="8" width="22" height="19" rx="3" fill="none" stroke="' + P + '" stroke-width="2"/>' +
       '<path d="M11 5v5M21 5v5M5 13.5h22" stroke="' + P + '" stroke-width="2" stroke-linecap="round"/>',
       'cal'
+    ),
+    // ---------- NEW WATERCOLOUR ICONS (Batch 2) ----------
+    // 🎉 Party popper
+    '🎉': wrap(
+      '<path d="M6 26l5-14 9 9z" fill="' + O + '" opacity=".85" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M17 11c2-3 4-4 7-4M20 15c3-1 5 0 7 2M14 7c0-2 1-3 2-4" fill="none" stroke="' + G + '" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="11" r="1.6" fill="' + S + '"/><circle cx="19" cy="6" r="1.5" fill="' + R + '"/><circle cx="25" cy="19" r="1.5" fill="' + L + '"/>',
+      'party'
+    ),
+    // 🏁 Checkered flag
+    '🏁': wrap(
+      '<path d="M8 27V7" stroke="' + P + '" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M8 7c5-2 10 2 16 0v11c-6 2-11-2-16 0z" fill="' + W + '" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M8 7h5v5H8zM18 8h6v5h-6zM13 12h5v5h-5z" fill="' + P + '" opacity=".82"/>',
+      'flag'
+    ),
+    // 💪 Strong arm
+    '💪': wrap(
+      '<path d="M7 24c1-6 4-9 8-9 2 0 3.5 1 4.5 2.5C21 15 24 14 25 11c.5-1.5-.5-3-2-3.5l-2 1.5" fill="' + T + '" opacity=".75"/>' +
+      '<path d="M7 24c1-6 4-9 8-9 2 0 3.5 1 4.5 2.5M7 24h14c3 0 5-2 5-5 0-3-2-6-5-7.5-1.5-.7-2.5-2-2-3.5.5-1 2-1 3-.3" fill="none" stroke="' + P + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+      'strong'
+    ),
+    // 📜 Viking parchment scroll
+    '📜': wrap(
+      '<path d="M9 7h15a3 3 0 0 1 0 6h-2v12a3 3 0 0 1-3 3H7a3 3 0 0 1 0-6h2V7z" fill="' + T + '" opacity=".55"/>' +
+      '<path d="M9 7h15a3 3 0 0 1 0 6h-2v12a3 3 0 0 1-3 3H7a3 3 0 0 1 0-6h2V7z" fill="none" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M12 12h6M12 16h6M12 20h4" stroke="' + O + '" stroke-width="1.8" stroke-linecap="round"/>',
+      'scroll'
+    ),
+    // 🔍 Magnifying glass
+    '🔍': wrap(
+      '<circle cx="14" cy="14" r="8" fill="' + S + '" opacity=".32" stroke="' + P + '" stroke-width="2.2"/>' +
+      '<path d="M20 20l6.5 6.5" stroke="' + O + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M20 20l6.5 6.5" stroke="' + P + '" stroke-width="1.6" stroke-linecap="round"/>',
+      'search'
+    ),
+    // 💭 Thought bubble
+    '💭': wrap(
+      '<path d="M10 21h12a5 5 0 0 0 1-9.9 6.5 6.5 0 0 0-12.5-1.6A4.5 4.5 0 0 0 10 21z" fill="' + V + '" opacity=".35" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="9" cy="25" r="2" fill="' + V + '" opacity=".45" stroke="' + P + '" stroke-width="1.7"/>' +
+      '<circle cx="5.5" cy="28" r="1.2" fill="' + P + '"/>',
+      'thought'
+    ),
+    // 🧩 Puzzle piece
+    '🧩': wrap(
+      '<path d="M7 11h5a2.5 2.5 0 1 1 5 0h5v5a2.5 2.5 0 1 1 0 5v5H7v-5a2.5 2.5 0 1 0 0-5z" fill="' + L + '" opacity=".82" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>',
+      'puzzle'
+    ),
+    // ⚖️ Balance scales
+    '⚖': wrap(
+      '<path d="M16 6v20M10 26h12M6 11h20" stroke="' + P + '" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M6 11l-3 7h6zM26 11l-3 7h6z" fill="' + G + '" opacity=".85" stroke="' + P + '" stroke-width="1.8" stroke-linejoin="round"/>',
+      'scales'
+    ),
+    // 🎈 Balloon
+    '🎈': wrap(
+      '<ellipse cx="16" cy="13" rx="7.5" ry="9" fill="' + R + '" opacity=".88" stroke="' + P + '" stroke-width="2"/>' +
+      '<path d="M13 9c1-1.5 2.5-2 4-2" stroke="' + W + '" stroke-width="1.8" stroke-linecap="round" fill="none"/>' +
+      '<path d="M16 22c-1 2 1.5 3.5 0 6" fill="none" stroke="' + P + '" stroke-width="1.9" stroke-linecap="round"/>',
+      'balloon'
+    ),
+    // 🎨 Palette
+    '🎨': wrap(
+      '<path d="M16 5C9.5 5 5 9.5 5 15.5S9.5 26 15 26c2 0 3-1 3-2.5 0-1-.5-1.5-.5-2.5 0-1 1-2 2.5-2h2.5c2.8 0 4.5-2 4.5-4.5C27 9 22 5 16 5z" fill="' + T + '" opacity=".65" stroke="' + P + '" stroke-width="2"/>' +
+      '<circle cx="11" cy="13" r="1.8" fill="' + R + '"/><circle cx="16" cy="10" r="1.8" fill="' + G + '"/><circle cx="21" cy="12" r="1.8" fill="' + S + '"/><circle cx="10.5" cy="18.5" r="1.8" fill="' + L + '"/>',
+      'palette'
+    ),
+    // 🧱 Brick wall
+    '🧱': wrap(
+      '<rect x="5" y="8" width="22" height="16" rx="2" fill="' + O + '" opacity=".8" stroke="' + P + '" stroke-width="2"/>' +
+      '<path d="M5 13.5h22M5 19h22M12 8v5.5M20 8v5.5M16 13.5V19M11 19v5M21 19v5" stroke="' + P + '" stroke-width="1.7"/>',
+      'brick'
+    ),
+    // 🚫 Prohibition circle
+    '🚫': wrap(
+      '<circle cx="16" cy="16" r="10.5" fill="' + R + '" opacity=".25" stroke="' + R + '" stroke-width="2.6"/>' +
+      '<path d="M9 9l14 14" stroke="' + P + '" stroke-width="2.4" stroke-linecap="round"/>',
+      'no'
+    ),
+    // 💬 Speech bubble
+    '💬': wrap(
+      '<path d="M6 9h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H13l-5 4v-4H6a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" fill="' + S + '" opacity=".35" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="11.5" cy="16" r="1.3" fill="' + P + '"/><circle cx="16" cy="16" r="1.3" fill="' + P + '"/><circle cx="20.5" cy="16" r="1.3" fill="' + P + '"/>',
+      'chat'
+    ),
+    // ⏪ Rewind
+    '⏪': wrap(
+      '<path d="M16 9l-9 7 9 7zM25 9l-9 7 9 7z" fill="' + S + '" opacity=".8" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>',
+      'rewind'
+    ),
+    // 🗑 Trash
+    '🗑': wrap(
+      '<path d="M9 10h14l-1.5 16h-11z" fill="' + T + '" opacity=".45" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M7 10h18M13 10V7h6v3M13.5 14v8M18.5 14v8" stroke="' + P + '" stroke-width="2" stroke-linecap="round"/>',
+      'trash'
+    ),
+    // ⚽ Soccer ball
+    '⚽': wrap(
+      '<circle cx="16" cy="16" r="11" fill="' + W + '" stroke="' + P + '" stroke-width="2.1"/>' +
+      '<path d="M16 11l4.5 3.2-1.7 5.3h-5.6l-1.7-5.3z" fill="' + P + '" opacity=".85"/>' +
+      '<path d="M16 5v6M26.5 13l-6 1.2M22.5 24.5l-3.7-5M9.5 24.5l3.7-5M5.5 13l6 1.2" stroke="' + P + '" stroke-width="1.6"/>',
+      'soccer'
+    ),
+    // 👑 Crown
+    '👑': wrap(
+      '<path d="M5 23L7 10l6 5 3-7 3 7 6-5 2 13z" fill="' + G + '" opacity=".92" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="16" cy="17.5" r="1.6" fill="' + O + '"/>',
+      'crown'
+    ),
+    // 🚀 Rocket
+    '🚀': wrap(
+      '<path d="M16 4c4 3 6 8 6 14l-6 4-6-4c0-6 2-11 6-14z" fill="' + W + '" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M10 15l-4 4 4 1M22 15l4 4-4 1" fill="' + O + '" opacity=".88" stroke="' + P + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<circle cx="16" cy="12.5" r="2.6" fill="' + S + '" opacity=".85" stroke="' + P + '" stroke-width="1.6"/>' +
+      '<path d="M14 23l2 5 2-5" fill="' + G + '" stroke="' + O + '" stroke-width="1.6" stroke-linejoin="round"/>',
+      'rocket'
+    ),
+    // 🎮 Gamepad
+    '🎮': wrap(
+      '<rect x="4" y="10" width="24" height="13" rx="6.5" fill="' + V + '" opacity=".75" stroke="' + P + '" stroke-width="2"/>' +
+      '<path d="M10.5 14v5M8 16.5h5" stroke="' + W + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="21" cy="15" r="1.4" fill="' + G + '"/><circle cx="23.5" cy="17.5" r="1.4" fill="' + O + '"/>',
+      'gamepad'
+    ),
+    // ☕ Swedish fika cup
+    '☕': wrap(
+      '<path d="M6 13h15v8a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z" fill="' + O + '" opacity=".82" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M21 15h3a2.5 2.5 0 0 1 0 5h-3" fill="none" stroke="' + P + '" stroke-width="2"/>' +
+      '<path d="M11 9.5c0-1.5 1.5-2 1.5-3.5M16 9.5c0-1.5 1.5-2 1.5-3.5" fill="none" stroke="' + T + '" stroke-width="2" stroke-linecap="round"/>',
+      'coffee'
+    ),
+    // 🇸🇪 Swedish flag
+    '🇸🇪': wrap(
+      '<rect x="4" y="7" width="24" height="18" rx="3" fill="' + S + '" opacity=".9"/>' +
+      '<path d="M12 7v18M4 16h24" stroke="' + G + '" stroke-width="3.6"/>' +
+      '<rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="' + P + '" stroke-width="2"/>',
+      'flag-se'
+    ),
+    // 🇬🇧 UK flag
+    '🇬🇧': wrap(
+      '<rect x="4" y="7" width="24" height="18" rx="3" fill="' + S + '" opacity=".85"/>' +
+      '<path d="M4 7l24 18M28 7L4 25" stroke="' + W + '" stroke-width="2.6"/>' +
+      '<path d="M16 7v18M4 16h24" stroke="' + W + '" stroke-width="4.2"/>' +
+      '<path d="M16 7v18M4 16h24" stroke="' + R + '" stroke-width="2.4"/>' +
+      '<rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="' + P + '" stroke-width="2"/>',
+      'flag-uk'
+    ),
+    // 🦊 Cute watercolour fox
+    '🦊': wrap(
+      '<path d="M6 7l6 5h8l6-5-2 14-8 6-8-6z" fill="' + O + '" opacity=".88" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M8 21l8 6 8-6-4-2h-8z" fill="' + W + '" opacity=".92"/>' +
+      '<circle cx="12.5" cy="16.5" r="1.4" fill="' + P + '"/><circle cx="19.5" cy="16.5" r="1.4" fill="' + P + '"/><circle cx="16" cy="21.5" r="1.7" fill="' + P + '"/>',
+      'fox'
+    ),
+    // 🦁 Cute watercolour lion
+    '🦁': wrap(
+      '<circle cx="16" cy="16" r="11" fill="' + O + '" opacity=".78" stroke="' + P + '" stroke-width="2" stroke-dasharray="4 1.5"/>' +
+      '<circle cx="16" cy="16.5" r="7.5" fill="' + G + '" opacity=".92" stroke="' + P + '" stroke-width="1.9"/>' +
+      '<circle cx="13.5" cy="15.5" r="1.3" fill="' + P + '"/><circle cx="18.5" cy="15.5" r="1.3" fill="' + P + '"/>' +
+      '<path d="M14.5 18.5h3l-1.5 1.8z" fill="' + P + '"/>',
+      'lion'
+    ),
+    // 🐉 Friendly Viking dragon
+    '🐉': wrap(
+      '<path d="M7 22c0-7 4-13 10-13 5 0 8 3 8 7 0 3-2 5-5 5h-5l-2 5z" fill="' + L + '" opacity=".88" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M13 9l-2-4M18 9l1-4" stroke="' + O + '" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="19.5" cy="14" r="1.5" fill="' + P + '"/><path d="M23 17l3-1" stroke="' + O + '" stroke-width="2" stroke-linecap="round"/>',
+      'dragon'
+    ),
+    // 🐼 Cute panda
+    '🐼': wrap(
+      '<circle cx="9" cy="9" r="3.5" fill="' + P + '"/><circle cx="23" cy="9" r="3.5" fill="' + P + '"/>' +
+      '<circle cx="16" cy="17" r="9.5" fill="' + W + '" stroke="' + P + '" stroke-width="2"/>' +
+      '<ellipse cx="12.5" cy="16" rx="2.6" ry="3.2" fill="' + P + '"/><ellipse cx="19.5" cy="16" rx="2.6" ry="3.2" fill="' + P + '"/>' +
+      '<circle cx="12.5" cy="15.5" r=".9" fill="' + W + '"/><circle cx="19.5" cy="15.5" r=".9" fill="' + W + '"/>' +
+      '<ellipse cx="16" cy="20" rx="2" ry="1.3" fill="' + P + '"/>',
+      'panda'
+    ),
+    // 🐺 Nordic wolf
+    '🐺': wrap(
+      '<path d="M7 7l5 5h8l5-5-1 14-8 6-8-6z" fill="#8e8a8c" opacity=".85" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M10 20l6 6 6-6-3-2h-6z" fill="' + W + '" opacity=".85"/>' +
+      '<circle cx="12.5" cy="16" r="1.4" fill="' + G + '" stroke="' + P + '" stroke-width="1"/><circle cx="19.5" cy="16" r="1.4" fill="' + G + '" stroke="' + P + '" stroke-width="1"/>' +
+      '<circle cx="16" cy="21" r="1.6" fill="' + P + '"/>',
+      'wolf'
+    ),
+    // 🦈 Friendly shark
+    '🦈': wrap(
+      '<path d="M5 19c4-7 10-9 18-7l4 4-4 4c-6 2-12 1-18-1z" fill="' + S + '" opacity=".8" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M14 11l3-5 2 6" fill="' + S + '" opacity=".85" stroke="' + P + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="21" cy="15.5" r="1.3" fill="' + P + '"/>',
+      'shark'
     )
   };
   // Aliases
   ICONS['🎤'] = ICONS['🎙'];
   ICONS['★'] = ICONS['⭐'];
+  ICONS['🌟'] = ICONS['⭐'];
 
   // Strip variation selector FE0F when looking up
   function lookup(raw) {
