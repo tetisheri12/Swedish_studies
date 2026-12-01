@@ -37,13 +37,20 @@
       var kv = function (uid) { return F.collection(db, 'users', uid, 'kv'); };
       var id = function (k) { return encodeURIComponent(k); };
       var ms = function (t) { return t && t.toMillis ? t.toMillis() : 0; };
-      U.getRedirectResult(auth).catch(function (e) { console.warn('[sync] redirect sign-in', e); });
+      var PEND = 'swedish-signin-pending', pend = false;
+      try { pend = !!localStorage.getItem(PEND); localStorage.removeItem(PEND); } catch (e) {}
+      U.getRedirectResult(auth).then(function (r) {
+        if (pend && !r && !auth.currentUser) ready.then(function () { dialog('Sign-in did not finish', 'Google sent you back, but this home-screen app did not receive the sign-in. This sometimes happens on iPad. Try “Sign in” once more. If it repeats, sign in once in Safari or Chrome first, or check Settings › Safari that “Prevent Cross-Site Tracking” is not blocking sign-in. Your progress on this device is safe.', [['Try again', function () { try { backend.signIn(); } catch (e) {} }, true], ['Close', function () {}]]); });
+      }).catch(function (e) {
+        console.warn('[sync] redirect sign-in', e);
+        if (pend) ready.then(function () { toast('Sign-in did not work: ' + (e && e.code || e)); });
+      });
       return {
         onAuth: function (cb) { U.onAuthStateChanged(auth, function (u) { cb(u ? { uid: u.uid, email: u.email, name: u.displayName } : null); }); },
         signIn: function () {
           var p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
           var standalone = !!(window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
-          if (standalone) return U.signInWithRedirect(auth, p);
+          if (standalone) { try { localStorage.setItem(PEND, '1'); } catch (e) {} return U.signInWithRedirect(auth, p); }
           return U.signInWithPopup(auth, p).catch(function (e) {
             if (e && /popup-blocked|operation-not-supported/.test(e.code || '')) return U.signInWithRedirect(auth, p);
             throw e;
