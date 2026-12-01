@@ -685,7 +685,7 @@ function renderCourses(){const box=$('courses');if(!box)return;box.replaceChildr
 function renderUnit(){const u=curUnit(),st=ust(u),pt=unitParts(u);const c=$('unitcard');c.replaceChildren();
   c.append(node('div',u.lvl+' · '+BOOKS[u.book]+' · '+u.ch,'label'));const h=node('h2');h.append(sv('span','Station '+(S.unit+1)+': '+u.title));c.append(h);
   const g=GAME_NAMES[u.game]||['🎯',u.game];const m=node('div','','meters');
-  m.append(meter('words',st.checked?(unkOf(u).length-wordsLeft(u))+'/'+unkOf(u).length:'check first',pt.words),meter(g[0]+' '+g[1],st.game?st.game+'/10':'8/10 to pass',pt.game),meter('videos',(st.videoSkip||st.videos.some(v=>u.videos.includes(v))?'✓':'watch 1'),pt.video),meter('speak',st.said?'✓':'—',pt.say));c.append(m)}
+  m.append(meter('🆕 Ord',st.checked?(unkOf(u).length-wordsLeft(u))+'/'+unkOf(u).length:'check first',pt.words),meter(g[0]+' '+g[1],st.game?st.game+'/10':'8/10 to pass',pt.game),meter('📺 Titta',(st.videoSkip||st.videos.some(v=>u.videos.includes(v))?'✓':'0/1'),pt.video),meter('🎤 Säg',st.said?'✓':'0/1',pt.say));c.append(m)}
 function chaseBanner(){const w=node('div','','chase');w.setAttribute('aria-hidden','true');if(window.catEl)w.append(catEl('stalk','calico','chasecat'));return w}
 let RIBON=0;
 let RIBANIM=0;function drawRibbon(){const box=$('map');if(!box)return;const old=box.querySelector('.ribsvg');if(old)old.remove();const stns=[...box.querySelectorAll('.stn button')];const br=box.getBoundingClientRect();if(stns.length<2||!br.width)return;
