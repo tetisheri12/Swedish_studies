@@ -1,5 +1,5 @@
 /* Ragnars skatt offline cache: network first, cache as backup. */
-const CACHE='svenska-v70';
+const CACHE='svenska-v71';
 const CORE=['daily.html','daily-data.js','polish.css','fonts.css','fonts-display.css','fonts/lora-latin-wght-normal.woff2','fonts/lora-latin-wght-italic.woff2','fonts/manrope-latin-wght-normal.woff2','fonts/caveat-latin-wght-normal.woff2','fonts/anton-latin-400-normal.woff2','icons.js','sync.js','firebase-config.js','arena.html','index.html','uppdrag.html','reader.html','app.html','resurser.html','klubben.html','ordbank.html','grammatik.html','kemi.html','kemi-data.js','lessons.js','reader-data.js','reader-bank.js','manifest.webmanifest','favicon.svg','favicon.ico','favicon-32.png','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>null)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

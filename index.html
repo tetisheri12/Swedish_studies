@@ -288,17 +288,16 @@
     /* ── HERO INTERACTIVE CARD + REAL PEEKING CAT ────── */
     .hero-stage {
       position: relative;
-      padding-top: 86px;
+      padding-top: 150px;
       perspective: 900px;
     }
 
     .peeking-cat-wrap {
       position: absolute;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 126px;
-      height: 108px;
+      left: 24px;
+      width: 158px;
+      height: 158px;
       z-index: 4;
       pointer-events: none;
       will-change: transform;
@@ -768,9 +767,7 @@
 
     /* ── QUOTE BAND + SLEEPING CAT ───────────────────── */
     .quote-band {
-      background: var(--bg-warm);
-      border-top: 1.5px solid var(--line);
-      border-bottom: 1.5px solid var(--line);
+      background: transparent;
     }
 
     .editorial-quote {
@@ -857,9 +854,12 @@
     .cta-box p { color: var(--ink-soft); max-width: 490px; margin: 0 auto 24px; }
 
     .cta-viking-cat {
-      width: 102px;
-      height: 102px;
-      margin: -88px auto 8px;
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      top: -116px;
+      left: calc(50% - 61px);
+      pointer-events: none;
       animation: catBob 3.8s ease-in-out infinite;
     }
     .cta-viking-cat svg { width: 100%; height: 100%; display: block; }
@@ -1012,6 +1012,7 @@ header .btn,header .btn-outline{white-space:nowrap}
 .goal-week span{display:grid;place-items:center;aspect-ratio:1;max-width:44px;border-radius:10px;background:#E8E0D4;color:var(--muted);font-weight:800;font-size:.8rem;transition:background .2s,color .2s,transform .2s}
 .goal-week span.on{background:var(--green);color:#fff}
 @media(min-width:861px){.showcase-card{min-height:346px}}@media(max-width:860px){.showcase-card{min-height:522px}}@media(max-width:600px){.showcase-card{min-height:622px}}
+@media(max-width:600px){.hero-stage{padding-top:118px}.peeking-cat-wrap{width:124px;height:124px;left:16px}.cta-viking-cat{width:104px;height:104px;top:-98px;left:calc(50% - 52px)}}
 .preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0}
 @media(max-width:860px){#contact .cwrap{grid-template-columns:1fr}#contact .cimg{display:none}}
 @media(max-width:480px){#contact .two{grid-template-columns:1fr}#contact .cbox{padding:18px;box-shadow:5px 5px 0 var(--gold)}}
@@ -1068,7 +1069,7 @@ header .btn,header .btn-outline{white-space:nowrap}
 
       <!-- Hero Interactive App Preview Card + Real Peeking Cat -->
       <div class="hero-stage reveal in-view delay-1" id="heroStage">
-        <div class="peeking-cat-wrap" data-parallax="-0.08" id="heroPeekCat"></div>
+        <div class="peeking-cat-wrap" id="heroPeekCat"></div>
 
         <div class="card hero-card" id="heroCard">
           <div class="stat-list">
