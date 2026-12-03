@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ragnarskatt.com/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="fonts-display.css">
+<link rel="stylesheet" href="fonts.css"><script src="icons.js" defer></script><link rel="stylesheet" href="fonts-display.css">
 <script>if(/^#m=/.test(location.hash))location.replace('uppdrag.html'+location.search+location.hash)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"Ragnars skatt","url":"https://ragnarskatt.com/","description":"A daily Swedish practice app for families: words, grammar games, short videos and speaking practice, from beginner (A1–A2) to advanced (C1).","applicationCategory":"EducationalApplication","operatingSystem":"Any (web, works on iPad, phone and computer)","inLanguage":["en","sv"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}},
@@ -43,7 +43,7 @@ h1{font:700 clamp(38px,6.4vw,64px)/1.05 'Lora',serif;margin:10px 0 16px;letter-s
 section{padding:44px 0}h2{font:700 clamp(28px,4vw,38px)/1.1 'Lora',serif;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 26px;max-width:40em}
 .grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px}.card h3{margin:6px 0 4px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:16px}
-.step{border-color:var(--ink)}.ico{font-size:34px;line-height:1}
+.step{border-color:var(--ink)}.ico{font-size:34px;line-height:1}.ico .rk-ico{width:48px;height:48px;display:block}.chip .rk-ico{width:24px;height:24px;vertical-align:-6px;margin-right:4px}.chip input:checked+span .rk-ico{background:#fffdf8;border-radius:50%;padding:2px}
 .band{background:#fff4e8;border-block:1.5px solid var(--line)}
 .levels{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}.levels li{padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;font-weight:700;background:#fff}
 details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}summary{cursor:pointer;font-weight:700;list-style-position:outside}details p{margin:10px 0 0;color:var(--muted)}
@@ -194,6 +194,14 @@ try{var P=JSON.parse(localStorage.getItem('swedish-profiles-v1'));if(P&&P.list&&
   .then(function(){btn.disabled=false});
  });
 })();
+</script>
+<script>
+addEventListener('DOMContentLoaded',function(){
+ function up(){if(!window.rkIcon)return;
+  document.querySelectorAll('.ico').forEach(function(e){var s=rkIcon(e.textContent.trim());if(s)e.innerHTML=s});
+  document.querySelectorAll('.chip span').forEach(function(e){var t=e.firstChild;if(!t||t.nodeType!==3)return;var m=t.nodeValue.match(/^(\S+)\s+/);if(!m)return;var s=rkIcon(m[1]);if(!s)return;var w=document.createElement('span');w.innerHTML=s;t.nodeValue=t.nodeValue.slice(m[0].length);e.insertBefore(w.firstChild,t)});}
+ setTimeout(up,0);addEventListener('load',up);
+});
 </script>
 <script src="firebase-config.js"></script>
 </body></html>

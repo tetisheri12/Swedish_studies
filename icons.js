@@ -264,6 +264,50 @@
       '<path d="M11 5v5M21 5v5M5 13.5h22" stroke="' + P + '" stroke-width="2" stroke-linecap="round"/>',
       'cal'
     ),
+    // 🔑 Key
+    '🔑': wrap(
+      '<circle cx="11" cy="13" r="6" fill="' + G + '" opacity=".9"/>' +
+      '<circle cx="11" cy="13" r="6" fill="none" stroke="' + P + '" stroke-width="2.1"/><circle cx="11" cy="13" r="1.8" fill="' + W + '" stroke="' + P + '" stroke-width="1.5"/>' +
+      '<path d="M15.5 17.5L27 29M22 24l3-3M25 27l2.5-2.5" fill="none" stroke="' + P + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+      'key'
+    ),
+    // 🐞 Ladybird
+    '🐞': wrap(
+      '<ellipse cx="16" cy="18" rx="9.5" ry="10" fill="' + R + '" opacity=".9"/>' +
+      '<circle cx="16" cy="8" r="4.2" fill="' + P + '"/>' +
+      '<path d="M16 9v18" stroke="' + P + '" stroke-width="1.8"/>' +
+      '<circle cx="11.5" cy="16" r="1.8" fill="' + P + '"/><circle cx="20.5" cy="16" r="1.8" fill="' + P + '"/><circle cx="12" cy="22" r="1.6" fill="' + P + '"/><circle cx="20" cy="22" r="1.6" fill="' + P + '"/>' +
+      '<ellipse cx="16" cy="18" rx="9.5" ry="10" fill="none" stroke="' + P + '" stroke-width="2.1"/>' +
+      '<path d="M12.5 5L10 2.5M19.5 5L22 2.5" stroke="' + P + '" stroke-width="1.8" stroke-linecap="round"/>',
+      'bug'
+    ),
+    // 🧒 Kid
+    '🧒': wrap(
+      '<circle cx="16" cy="12" r="6" fill="' + G + '" opacity=".75"/>' +
+      '<path d="M7 28c1-6 4.5-9 9-9s8 3 9 9z" fill="' + O + '" opacity=".8"/>' +
+      '<circle cx="16" cy="12" r="6" fill="none" stroke="' + P + '" stroke-width="2.1"/>' +
+      '<path d="M10.5 10c2-4 9-4 11 0" fill="none" stroke="' + P + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M7 28c1-6 4.5-9 9-9s8 3 9 9" fill="none" stroke="' + P + '" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<circle cx="13.7" cy="13" r="1" fill="' + P + '"/><circle cx="18.3" cy="13" r="1" fill="' + P + '"/>',
+      'kid'
+    ),
+    // 🧑 Grown-up
+    '🧑': wrap(
+      '<circle cx="16" cy="11" r="6" fill="' + T + '" opacity=".75"/>' +
+      '<path d="M5 28c1-7 5.5-10 11-10s10 3 11 10z" fill="' + S + '" opacity=".75"/>' +
+      '<circle cx="16" cy="11" r="6" fill="none" stroke="' + P + '" stroke-width="2.1"/>' +
+      '<path d="M5 28c1-7 5.5-10 11-10s10 3 11 10" fill="none" stroke="' + P + '" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<circle cx="13.7" cy="11.5" r="1" fill="' + P + '"/><circle cx="18.3" cy="11.5" r="1" fill="' + P + '"/>',
+      'adult'
+    ),
+    // 👨‍👩‍👧 Family
+    '👨‍👩‍👧': wrap(
+      '<circle cx="10" cy="10" r="4" fill="' + S + '" opacity=".8"/><circle cx="22" cy="10" r="4" fill="' + R + '" opacity=".8"/><circle cx="16" cy="17" r="3.2" fill="' + G + '" opacity=".9"/>' +
+      '<path d="M3 26c.6-5 3.2-7.5 7-7.5S16 21 17 26zM15 26c.6-5 3.2-7.5 7-7.5S28 21 29 26z" fill="' + O + '" opacity=".35"/>' +
+      '<circle cx="10" cy="10" r="4" fill="none" stroke="' + P + '" stroke-width="1.9"/><circle cx="22" cy="10" r="4" fill="none" stroke="' + P + '" stroke-width="1.9"/><circle cx="16" cy="17" r="3.2" fill="none" stroke="' + P + '" stroke-width="1.9"/>' +
+      '<path d="M3 27c.6-5 3.2-7.5 7-7.5M29 27c-.6-5-3.2-7.5-7-7.5M10.5 28c.5-4 2-6 5.5-6s5 2 5.5 6" fill="none" stroke="' + P + '" stroke-width="1.9" stroke-linecap="round"/>',
+      'family'
+    ),
     // ---------- NEW WATERCOLOUR ICONS (Batch 2) ----------
     // 🎉 Party popper
     '🎉': wrap(
