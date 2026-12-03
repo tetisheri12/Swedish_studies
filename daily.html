@@ -696,20 +696,22 @@ function renderChest(){const box=$('chest');box.replaceChildren();let n=0,lastL=
     if(got){d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>sagaDialog(u)}box.append(d)});$('chestcount').textContent=n+' / '+UNITS.length}
 function sagaBox(u,onDone){const g=SAGA.get(u.id);const b=node('div','','saga');const r=node('div','','rag');const t=node('div');t.append(node('small','Ragnars saga · station '+(UIDX.get(u.id)+1)),node('b','Ragnar Ordsmed, vikingakatten, berättar'));r.append(window.catEl?catEl('viking','orange','ragcat'):node('span','🧔'),t);b.append(r);
   b.append(node('div',g.e,'big'));const tx=sv('div',g.sv,'txt');b.append(tx);const en=node('div',g.en,'en');en.hidden=true;b.append(en);
-  const c=node('div','','row');c.append(button('🔊 Lyssna',()=>say(g.sv)),button('🐢 Långsamt',()=>say(g.sv,.7)),button('🇬🇧 English',()=>{en.hidden=!en.hidden}));if(onDone)c.append(button(onDone[0],onDone[1],'primary'));b.append(c);return b}
+  const c=node('div','','row');c.append(button('🔊 Lyssna',()=>say(g.sv)),button('🇬🇧 English',()=>{en.hidden=!en.hidden}));if(onDone)c.append(button(onDone[0],onDone[1],'primary'));b.append(c);return b}
 function sagaDialog(u){const b=$('dlgbody');b.replaceChildren(sagaBox(u));$('dlgclose').onclick=()=>{$('dlg').close();if(synth)synth.cancel()};$('dlg').showModal()}
 function runSaga(u,after){const s=shell('Ny station: '+u.title);s.append(node('p','Before the words — Ragnar has a story for you. Read it out loud, or listen first.','muted'));s.append(sagaBox(u,['Till ordkollen →',()=>{if(synth)synth.cancel();ust(u).saga=true;addXP(5);save();after()}]))}
 function stars(c){const b=c?c.box:0;return '★'.repeat(Math.min(b,5))+'☆'.repeat(Math.max(0,5-Math.min(b,5)))}
 function renderWordList(){const wl=$('wl');wl.replaceChildren();const cs=Object.values(S.cards).filter(c=>c.kind==='vocab'||c.kind==='prod').sort((a,b)=>b.added-a.added).slice(0,60);
   if(!cs.length){wl.append(node('p','No words yet — they start in today’s session.','muted'));return}
-  cs.forEach(c=>{const d=node('div');const w=c.kind==='prod'?c.w:c.w;if(c.kind==='prod')d.append(node('div',picOf(w),'p'));d.append(artSpan(w,'b'));d.append(node('div',stars(c),'lv'),sayBtn(w));wl.append(d)})}
+  cs.forEach(c=>{const d=node('div','','wl-card');const w=c.w;if(c.kind==='prod')d.append(node('div',picOf(w),'p'));d.append(artSpan(w,'b'));
+    if(c.en){const en=node('div',c.en,'wl-en');en.hidden=true;d.append(en);d.style.cursor='pointer';d.title='Tap to show English meaning';d.onclick=e=>{if(e.target.closest('button'))return;en.hidden=!en.hidden}}
+    d.append(node('div',stars(c),'lv'),sayBtn(w));wl.append(d)})}
 function fillSettings(){$('setNew').value=String(S.set.newWords);$('setCap').value=String(S.set.cap);const su=$('setUnit');if(!su.options.length)UNITS.forEach((u,i)=>{const o=node('option',(i+1)+'. '+u.lvl+' · '+u.title);o.value=i;su.append(o)});su.value=String(S.unit)}
 
 addEventListener('message',e=>{if(location.origin!=='null'&&e.origin!==location.origin)return;const d=e.data;if(!d||d.src!=='embed-h')return;document.querySelectorAll('iframe.arena').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.max(420,Math.min(4000,d.h))+'px'})});
 /* ---------- session shell ---------- */
 let stepIdx=0;
 function stage(){return $('stage')}
-function shell(title,sub){const s=stage();s.replaceChildren();const bar=node('div',undefined,'steps');const curK=STEPS[stepIdx]&&STEPS[stepIdx][0];GROUPS4.forEach(g=>{const done=g[2].every(k=>D()[k]);const sp=node('span',(done?'✓ ':g[1]+' ')+g[0],done?'ok':'');if(g[2].includes(curK))sp.className='on';bar.append(sp)});s.append(bar);if(title){const h=node('h2');h.append(sv('span',title));s.append(h)}if(sub)s.append(node('p',sub,'muted'));return s}
+function shell(title,sub){const s=stage();s.replaceChildren();const top=node('div',undefined,'shellbar');const bar=node('div',undefined,'steps');const curK=STEPS[stepIdx]&&STEPS[stepIdx][0];GROUPS4.forEach(g=>{const done=g[2].every(k=>D()[k]);const sp=node('span',(done?'✓ ':g[1]+' ')+g[0],done?'ok':'');if(g[2].includes(curK))sp.className='on';bar.append(sp)});const xbtn=button('✕ Paus',backHome,'pausetop');xbtn.setAttribute('aria-label','Pause and return to start');top.append(bar,xbtn);s.append(top);if(title){const h=node('h2');h.append(sv('span',title));s.append(h)}if(sub)s.append(node('p',sub,'muted'));return s}
 function openSession(){const cp=curProf();if(cp&&cp.askPlace&&!S.placement&&!S.skipPlace){S.skipPlace=true;save();$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);runLevelCheck();return}const ns=nextStep();$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);if(ns<0){stepIdx=STEPS.findIndex(x=>x[0]==='review');runReview(true);return}stepIdx=ns;runStep()}
 function finishStep(){if(!D()[STEPS[stepIdx][0]]){D()[STEPS[stepIdx][0]]=true;S.xp=(S.xp||0)+10}S.lastActive=T;save();
   const u=curUnit(),st=ust(u);if(!st.done&&unitComplete(u)){stationDone(u);return}
@@ -749,7 +751,7 @@ function runEar(pickId){
     const c=all?pickOne(EAR):focus;
     const pair=pickOne(c.pairs);const k=Math.random()<.5?0:1;const target=pair[k];window.__t=k;
     const s=shell('Vilket ord hör du?','Sound '+(n+1)+' of '+TOTAL+' · '+c.name+' ('+c.en+')');s.append(node('p',c.tip,'muted'));
-    const r0=node('div',undefined,'row center');r0.append(button('🔊 Lyssna igen',()=>say(target,.78)),button('🐢 Långsamt',()=>say(target,.62)),button('💬 I en mening',()=>say('Ordet är '+target+'.',.82)));s.append(r0);
+    const r0=node('div',undefined,'row center');r0.append(button('🔊 Lyssna igen',()=>say(target,.78)),button('💬 I en mening',()=>say('Ordet är '+target+'.',.82)));s.append(r0);
     const pr=node('div',undefined,'pair');const fb=node('div','','fb');let done=false;
     pair.forEach((w,i)=>{const b=sv('button',w);b.type='button';b.onclick=()=>{if(done)return;done=true;const right=i===k;earStats(c.id).push(right?1:0);if(S.ear[c.id].length>40)S.ear[c.id]=S.ear[c.id].slice(-40);save();n++;if(right)ok++;b.className=right?'right':'wrong';pr.children[k].className='right';fb.textContent=right?'Rätt! ✓':'Det var “'+target+'”.';fb.className='fb '+(right?'ok':'no');
       const cmp=node('div',undefined,'row center');cmp.append(node('span','Compare:','muted'),button('🔊 '+pair[0],()=>say(pair[0],.75)),button('🔊 '+pair[1],()=>say(pair[1],.75)));s.append(cmp);const nx=node('div',undefined,'row center');const nb=button('Nästa →',trial,'primary');nx.append(nb);s.append(nx);setTimeout(()=>nb.focus(),50)};pr.append(b)});
@@ -765,7 +767,7 @@ function runEar(pickId){
 function chips(onPick){const c=node('div',undefined,'chips');const f=EAR.find(e=>!earPassed(e.id));EAR.forEach(e=>{const a=(S.ear[e.id]||[]).slice(-15);const txt=(earPassed(e.id)?'✓ ':'')+e.name+(a.length?' '+a.filter(Boolean).length+'/'+a.length:'');const cls=earPassed(e.id)?'pass':e===f?'cur':'';if(onPick){const b=button(txt,()=>onPick(e.id),cls);c.append(b)}else c.append(node('span',txt,cls))});return c}
 
 /* ---------- card renderers ---------- */
-function think(btn){btn.disabled=true;setTimeout(()=>btn.disabled=false,1800)}
+function think(btn){btn.disabled=true;setTimeout(()=>btn.disabled=false,300)}
 function showCard(c,done){const s=stage();
   if(c.kind==='def')return defCard(s,c,done);if(c.kind==='vocab')return vocabCard(s,c,done);if(c.kind==='vprod')return vprodCard(s,c,done);if(c.kind==='forms')return formsCard(s,c,done);
   if(c.kind==='comp')return compCard(s,c,done);if(c.kind==='prod')return prodCard(s,c,done);if(c.kind==='spell')return spellCard(s,c,done);if(c.kind==='cloze')return clozeCard(s,c,done);return echoCard(s,c,done)}
@@ -781,7 +783,7 @@ function prodCard(s,c,done){
   const w=c.w,lx=LEXI.get(w);s.append(node('p','What is this in Swedish? Type it — with en or ett if you can.','label'),node('div',picOf(w),'pic'));
   if(S.words[w]&&S.words[w].tag)s.append(node('div',S.words[w].tag,'tag'));if(lx&&lx.clue)s.append(sv('div',lx.clue,'clue'));
   typeIn(s,{ph:'svenska ord',accept:[w,bare(w)],skip:'I’ll say it · Visa svaret',done,reveal:()=>{const h=node('div',undefined,'word');h.append(sv('span',w),sayBtn(w));s.append(h);say(w)}})}
-function selfGrade(s,done){const r=node('div',undefined,'row center');const b1=button('✗ Inte än',()=>done(false)),b2=button('✓ Jag kunde det',()=>done(true),'good');b1.disabled=b2.disabled=true;setTimeout(()=>{b1.disabled=b2.disabled=false},1000);r.append(b1,b2);s.append(node('p','Did you remember it?','muted center'),r)}
+function selfGrade(s,done){const r=node('div',undefined,'row center');const b1=button('✗ Inte än',()=>done(false)),b2=button('✓ Jag kunde det',()=>done(true),'good');b1.disabled=b2.disabled=true;setTimeout(()=>{b1.disabled=b2.disabled=false},300);r.append(b1,b2);s.append(node('p','Did you remember it?','muted center'),r)}
 function spellCard(s,c,done){
   const w=c.w;s.append(node('p','Listen and write the word','label'),node('div',picOf(w),'pic'));const r0=node('div',undefined,'row center');r0.append(button('🔊 Lyssna',()=>say(w)));s.append(r0);
   const inp=node('input',undefined,'spell');inp.lang='sv';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.spellcheck=false;inp.setAttribute('aria-label','Write the word');
@@ -817,29 +819,29 @@ function mnemonic(c){if(!c||(c.lapses||0)<2)return null;const m=String(c.w||'').
 function hintBtn(text,host){const b=button('💡 English hint',()=>{b.replaceWith(node('p',text,'center muted'))},'hintbtn');return b}
 function imgBtn(w){const a=node('a','🔍 Bilder');a.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(bare(w).replace(/ …/g,''))+'&hl=sv';a.target='_blank';a.rel='noopener';a.className='say';a.style.textDecoration='none';a.style.border='1px solid var(--line)';a.style.borderRadius='14px';return a}
 function vocabCard(s,c,done){
-  const lbl=node('p','What does it mean? Type the English meaning, then check.'+(c.src?' · '+c.src:''),'label');s.append(lbl);const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);
-  if(c.ex){s.append(exNode(c.ex,false));const r0=node('div','','row center');r0.append(sayBtn(exFull(c.ex),'🔊 Hear sentence'));s.append(r0)}
+  const lbl=node('p','What does it mean? Type the English meaning, then check.'+(c.src?' · '+c.src:''),'card-prompt');s.append(lbl);const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);
+  if(c.ex){s.append(exNode(c.ex,false));const r0=node('div','','row center card-tools');r0.append(sayBtn(exFull(c.ex),'🔊 Hear sentence'));s.append(r0)}
   if(c.note)s.append(node('div','💭 My memory hook: '+c.note,'note'));const mn=mnemonic(c);if(mn)s.append(mn);
   const reveal=()=>{const e=node('div',c.en,'word');e.style.fontSize='28px';e.style.fontWeight='normal';s.append(e);if(c.f)s.append(sv('p',c.f.join(' · '),'center muted'));else if(c.raw)s.append(sv('p',c.raw,'center muted'));const og=originOf(c.w);if(og)s.append(node('div','📜 '+og,'origin'))};
   const pj=curProf();if(pj&&pj.lv==='junior'){lbl.textContent='What does it mean? Tap the right answer.'+(c.src?' · '+c.src:'');const enOf=a=>[...new Set(a.map(v=>v.en).filter(e=>e&&e!==c.en))];const near=shuffle(enOf(unitWords(curUnit())));const pool=near.length>=3?near:near.concat(shuffle(enOf([...VOCAB.values()].flat())));const opts=shuffle([c.en].concat(pool.slice(0,3)));const o=node('div','','topts');const fb=node('div','','fb');let fin=false;
     opts.forEach(op=>{const b=button(op,()=>{if(fin)return;fin=true;const ok=op===c.en;b.classList.add(ok?'right':'wrong');Array.from(o.children).forEach(x=>{if(x.textContent===c.en)x.classList.add('right')});fb.textContent=ok?'Rätt! ✓':'Nästan! It means: '+c.en;fb.className='fb '+(ok?'ok':'no');s.append(nextRow(done,ok))});o.append(b)});s.append(o,fb);say(c.w);return}
   typeIn(s,{ph:'English meaning',lang:'en',en:true,accept:engAlts(c.en),lenient:true,skip:'Visa svaret',done,reveal,noFocus:true});say(c.w)}
 function vprodCard(s,c,done){
-  s.append(node('p','Fill the gap: type the missing Swedish word (en/ett optional).','label'));
+  s.append(node('p','Fill the gap: type the missing Swedish word (en/ett optional).','card-prompt'));
   if(c.ex)s.append(exNode(c.ex,true));else s.append(node('div','🧩','pic'));
   if(c.note)s.append(node('div','💭 My memory hook: '+c.note,'note'));const mn=mnemonic(c);if(mn)s.append(mn);
-  const hr=node('div','','row center');hr.append(hintBtn(c.en));if(c.ex)hr.append(button('🔊 Hear the sentence',()=>say(exFull(c.ex).replace(c.exw||'','…'))));s.append(hr);
+  const hr=node('div','','row center card-tools');hr.append(hintBtn(c.en));if(c.ex)hr.append(button('🔊 Hear sentence',()=>say(exFull(c.ex).replace(c.exw||'','…'))));s.append(hr);
   const acc=[c.w,bare(c.w)];if(c.exw)acc.push(c.exw);if(c.ex)(c.ex.match(/\[([^\]]+)\]/g)||[]).forEach(x=>acc.push(x.slice(1,-1)));
-  typeIn(s,{ph:'missing word',accept:acc,skip:'I’ll say it · Visa svaret',done,reveal:()=>{hr.remove();const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);if(c.ex){s.append(exNode(c.ex,false))}say(c.ex?exFull(c.ex):c.w)}})}
+  typeIn(s,{ph:'missing word',accept:acc,skip:'Visa svaret',done,reveal:()=>{hr.remove();const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);if(c.en)s.append(node('p','= '+c.en,'center muted'));if(c.ex){s.append(exNode(c.ex,false))}say(c.ex?exFull(c.ex):c.w)}})}
 function formsCard(s,c,done){
   const q={noun:'Say the forms: the …, many …, all the …',verb:'Say the forms: now, yesterday, has …',adj:'Say the forms: ett …, många …'}[c.pos]||'Say the forms';
-  s.append(node('p',q,'label'));const h=node('div',undefined,'word');h.append(sv('span',c.w),sayBtn(c.w));s.append(h,node('p',c.en,'center muted'));
+  s.append(node('p',q,'card-prompt'));const h=node('div',undefined,'word');h.append(sv('span',c.w),sayBtn(c.w));s.append(h,node('p',c.en,'center muted'));
   const r=node('div',undefined,'row center');const show=button('Visa svaret',()=>{r.remove();s.append(sv('div',c.f.join(' · '),'cloze'));const r2=node('div',undefined,'row center');r2.append(sayBtn(c.f.join(', '),'🔊 Lyssna'));s.append(r2);say(c.f.join(', '));selfGrade(s,done)},'primary');think(show);r.append(show);s.append(r)}
 function defCard(s,c,done){
-  s.append(node('p','Which concept is it? Say it, then check.'+(c.src?' · '+c.src:''),'label'));const d=sv('div',c.def,'cloze');d.style.fontSize='24px';s.append(d);
+  s.append(node('p','Which concept is it? Say it, then check.'+(c.src?' · '+c.src:''),'card-prompt'));const d=sv('div',c.def,'cloze');d.style.fontSize='24px';s.append(d);
   const r=node('div',undefined,'row center');r.append(button('🔊 Lyssna',()=>say(c.def)));const show=button('Visa svaret',()=>{r.remove();const h=node('div',undefined,'word');h.append(sv('span',c.term),sayBtn(c.term));s.append(h);say(c.term);selfGrade(s,done)},'primary');think(show);r.append(show);s.append(r)}
 function echoCard(s,c,done){
-  s.append(node('p','Listen, then say the sentence yourself.'+(c.src?' · '+c.src:''),'label'));const r=node('div',undefined,'row center');r.append(button('🔊 Lyssna',()=>say(c.full)),button('🐢 Långsamt',()=>say(c.full,.65)));s.append(r);
+  s.append(node('p','Listen, then say the sentence yourself.'+(c.src?' · '+c.src:''),'card-prompt'));const r=node('div',undefined,'row center');r.append(button('🔊 Lyssna',()=>say(c.full)));s.append(r);
   const r2=node('div',undefined,'row center');const show=button('Visa meningen',()=>{r2.remove();s.append(sv('div',c.full,'cloze'));selfGrade(s,done)},'primary');think(show);r2.append(show);s.append(r2);say(c.full)}
 
 /* ---------- step 2: review ---------- */
@@ -877,14 +879,16 @@ function runUnitCheck(u,after){
     const talk=node('div','','oktalk');if(window.catEl)talk.append(catEl(['peek','smug','shock','happy','face'][pos%5],['tabby','orange','tuxedo','calico','grey'][Math.floor(pos/5)%5],'okcat'));
     talk.append(node('div',!v.ex?'Känner du igen det här ordet?':pos===(st.cpos||0)?'Hej! Läs meningen och lyssna. Förstår du det gula ordet?':['Förstår du det här?','Och det här ordet?','Vad sägs om det här?','Nästa! Känner du igen det?'][pos%4],'okbubble'));s.append(talk);
     const card=node('div','','okcard');const h=node('div',undefined,'word');h.append(artSpan(vWord(v)),sayBtn(vWord(v)));card.append(h);
-    if(v.ex){card.append(exNode(v.ex,false));const r0=node('div','','row center');r0.append(sayBtn(exFull(v.ex),'🔊 Hear sentence'),button('🐢',()=>say(exFull(v.ex),.65)));card.append(r0)}
-    const hr=node('div','','row center');hr.append(hintBtn(v.en));card.append(hr);s.append(card);
-    let going=false;const t0=Date.now();const go=(known,cls)=>{if(going)return;if(Date.now()-t0<900){toast('Read the word first 🙂');return}going=true;if(!known){if(!unk.has(v.id))fresh++;unk.add(v.id)}else unk.delete(v.id);document.onkeydown=null;
-      if(!known){hr.replaceChildren(node('p','= '+v.en,'center'));card.classList.add('okshow');setTimeout(()=>{card.classList.add(cls);setTimeout(()=>{pos++;draw()},230)},1500)}else{card.classList.add(cls);setTimeout(()=>{pos++;draw()},230)}};
+    if(v.ex)card.append(exNode(v.ex,false));
+    const hr=node('div','','row center card-tools');
+    if(v.ex)hr.append(sayBtn(exFull(v.ex),'🔊 Hear sentence'));
+    hr.append(hintBtn(v.en));card.append(hr);s.append(card);
+    let going=false;const t0=Date.now();const go=(known,cls)=>{if(going)return;if(Date.now()-t0<600){toast('Read the word first 🙂');return}going=true;if(!known){if(!unk.has(v.id))fresh++;unk.add(v.id)}else unk.delete(v.id);document.onkeydown=null;
+      if(!known){hr.replaceChildren(node('p','= '+v.en,'center'));card.classList.add('okshow');setTimeout(()=>{card.classList.add(cls);setTimeout(()=>{pos++;draw()},230)},1400)}else{card.classList.add(cls);setTimeout(()=>{pos++;draw()},230)}};
     const r=node('div','','row center okbtns');
-    r.append(button('✗ Nytt för mig',()=>go(false,'okleft'),'oknew'),button('🤔 Osäker',()=>go(false,'okleft'),'okmaybe'),button('✓ Jag förstår',()=>go(true,'okright'),'primary okyes'));s.append(r);
-    const r2=node('div','','row center');
-    r2.append(button('⏸ Paus – resten i morgon',()=>finish(false),'ghost'),button('Jag kan resten ✓',()=>{if(confirm('Kan du verkligen alla '+(words.length-pos)+' ord som är kvar?'))finish(true)},'ghost'));s.append(r2);
+    r.append(button('✗ Nytt för mig',()=>go(false,'okleft'),'oknew'),button('🤔 Osäker',()=>go(false,'okleft'),'okmaybe'),button('✓ Jag förstår',()=>go(true,'okright'),'okyes'));s.append(r);
+    const r2=node('div','','row center okfoot');
+    r2.append(button('⏸ Spara & pausa',()=>finish(false),'ghost-link'),button('Jag kan resten ✓',()=>{if(confirm('Kan du verkligen alla '+(words.length-pos)+' ord som är kvar?'))finish(true)},'ghost-link'));s.append(r2);
     s.append(node('p','Var ärlig: 🤔 och ✗ blir kort som du övar på. ✓ hoppar vi över.','muted small okhint'));
     document.onkeydown=e=>{if(!card.isConnected){document.onkeydown=null;return}if(e.key==='1')go(false,'okleft');else if(e.key==='2')go(false,'okleft');else if(e.key==='3')go(true,'okright')};
     if(v.ex)setTimeout(()=>say(exFull(v.ex)),250);else say(vWord(v));window.scrollTo(0,0);
@@ -912,7 +916,7 @@ function runNew(){
     if(i>=items.length){const c=retry.shift();shell('Nya ord: en gång till','Try this one again.');showCard(c,res=>{if(!res)push(c);next()});return}
     const it=items[i++];if(it.core)introWord(it.core);else if(it.voc)introVoc(it.voc,it.u);else introItem(it);
   }
-  function knownBtn(onKnown){return button('Jag kan det redan ✓',onKnown)}
+  function knownBtn(onKnown){return button('Jag kan det redan ✓',onKnown,'ghost-link')}
   function practise(c){shell('Kommer du ihåg?',i+' / '+total);showCard(c,res=>{c.box=1;c.due=T+1;S.log.push([T,res?1:0]);save();if(!res)push(c);next()})}
   function introWord(w){
     const s=shell('Nytt ord',i+' / '+total);const h=node('div',undefined,'word');h.append(sv('span',w.sv),sayBtn(w.sv));s.append(h);if(w.clue)s.append(sv('div',w.clue,'clue'));
@@ -927,23 +931,32 @@ function runNew(){
     if(pick)step2()}
   function introVoc(v,u){
     const w=vWord(v);const s=shell('Nytt ord',i+' / '+total+' · '+u.title);
-    const h=node('div',undefined,'word');h.append(artSpan(w),sayBtn(w),imgBtn(w));s.append(h);
-    if(v.ex){s.append(exNode(v.ex,false));const r0=node('div','','row center');r0.append(sayBtn(exFull(v.ex),'🔊 Hear sentence'),button('🐢',()=>say(exFull(v.ex),.65)));s.append(r0)}
-    const hr=node('div','','row center');hr.append(hintBtn(v.en));s.append(hr);
-    if(v.f){const f=sv('p',v.f.join(' · '),'center muted');f.append(' ',sayBtn(v.f.join(', ')));s.append(f)}else if(v.raw)s.append(sv('p',v.raw,'center muted'));
-    const og=originOf(v.sv);if(og)s.append(node('div','📜 Ordets ursprung: '+og,'origin'));
-    s.append(node('p',(v.ex?'Guess the meaning from the sentence first (English only if you need it). ':'')+'Say it out loud'+(v.f?' with its forms':'')+', look at 🔍 pictures, then write your own memory hook.','muted center'));say(w);
-    const nr=node('div',undefined,'row center');const ni=node('input');ni.type='text';ni.maxLength=60;ni.style.width='min(100%, 340px)';ni.placeholder='💭 My memory hook (optional)';ni.setAttribute('aria-label','Memory hook');nr.append(ni);s.append(nr);
+    const h=node('div',undefined,'word');h.append(artSpan(w),sayBtn(w));s.append(h);
+    if(v.ex)s.append(exNode(v.ex,false));
+    const tools=node('div','','row center card-tools');
+    if(v.ex)tools.append(sayBtn(exFull(v.ex),'🔊 Hear sentence'));
+    tools.append(hintBtn(v.en));s.append(tools);
+    const more=node('details','','moretools');
+    const sum=node('summary','More tools · Bilder, forms & memory hook');more.append(sum);
+    const mb=node('div','','moretools-body');
+    const imgRow=node('div','','row center');imgRow.append(imgBtn(w));mb.append(imgRow);
+    if(v.f){const f=sv('p',v.f.join(' · '),'center muted');f.append(' ',sayBtn(v.f.join(', ')));mb.append(f)}else if(v.raw)mb.append(sv('p',v.raw,'center muted'));
+    const og=originOf(v.sv);if(og)mb.append(node('div','📜 Ordets ursprung: '+og,'origin'));
+    const nr=node('div',undefined,'row center');const ni=node('input');ni.type='text';ni.maxLength=60;ni.style.width='min(100%, 340px)';ni.placeholder='💭 My memory hook (optional)';ni.setAttribute('aria-label','Memory hook');nr.append(ni);mb.append(nr);
+    more.append(mb);s.append(more);
+    say(w);
     const card={id:v.id,kind:'vocab',w,en:v.en,f:v.f,raw:v.raw,src:u.title,ex:v.ex||null};
     const addProd=hook=>{const exw=v.ex?(v.ex.match(/\[([^\]]+)\]/)||[])[1]:null;const pc=addCard({id:v.id+':p',kind:'vprod',w,en:v.en,ex:v.ex||null,exw,note:hook||''});pc.box=1;pc.due=T+1};
     const addForms=()=>{if(v.f&&v.pos){const fc=addCard({id:v.id+':f',kind:'forms',w,en:v.en,f:v.f,pos:v.pos});fc.box=1;fc.due=T+2}};
-    const r2=node('div',undefined,'row center');r2.append(knownBtn(()=>{const c=addCard(card);c.box=3;c.due=T+9;save();next()}),button('Practise it →',()=>{const c=addCard(card);if(ni.value.trim())c.note=ni.value.trim();addForms();addProd(ni.value.trim());practise(c)},'primary'));s.append(r2)}
+    const r2=node('div',undefined,'row center card-cta');r2.append(button('Practise it →',()=>{const c=addCard(card);if(ni.value.trim())c.note=ni.value.trim();addForms();addProd(ni.value.trim());practise(c)},'primary'));s.append(r2);
+    const r3=node('div',undefined,'row center card-skip');r3.append(knownBtn(()=>{const c=addCard(card);c.box=3;c.due=T+9;save();next()}));s.append(r3)}
   function introItem(x){
     const label=x.kind==='def'?'Nytt begrepp':'Ny mening';const s=shell(label,i+' / '+total+(x.src?' · '+x.src:''));
     const body=x.kind==='def'?x.def:x.full;const t=sv('div',undefined,'cloze');if(x.kind==='cloze'){const i0=x.full.indexOf(x.blank);t.append(document.createTextNode(x.full.slice(0,i0)),node('mark',x.blank),document.createTextNode(x.full.slice(i0+x.blank.length)))}else t.textContent=body;s.append(t);
-    const r=node('div',undefined,'row center');r.append(button('🔊 Lyssna',()=>say(body)),button('🐢 Långsamt',()=>say(body,.65)));s.append(r);say(body);
+    const r=node('div',undefined,'row center');r.append(button('🔊 Lyssna',()=>say(body)));s.append(r);say(body);
     s.append(node('p','Read it out loud after the voice. Then you will practise it.','muted center'));
-    const r2=node('div',undefined,'row center');r2.append(knownBtn(()=>{const c=addCard(x);c.box=3;c.due=T+9;save();next()}),button('Practise it →',()=>practise(addCard(x)),'primary'));s.append(r2)}
+    const r2=node('div',undefined,'row center card-cta');r2.append(button('Practise it →',()=>practise(addCard(x)),'primary'));s.append(r2);
+    const r3=node('div',undefined,'row center card-skip');r3.append(knownBtn(()=>{const c=addCard(x);c.box=3;c.due=T+9;save();next()}));s.append(r3)}
   next();
 }
 
@@ -1055,7 +1068,7 @@ function results(L,qs,res){const by={};qs.forEach((q,k)=>{const b=by[q.skill]||(
   s.append(node('h2',pass?(first?'🎓 Godkänt! You passed '+(/^CP/.test(L)?tlab(L):L)+'!':'Godkänt igen — great repetition!'):'Bra försök! Here is what to work on.'));
   if(window.catEl)s.append(catEl(pass?'viking':'peek',pass?'orange':'grey','midcat'));s.append(node('p','🐱 Ragnar: '+(pass?'”En riktig ordsmed! Dina runor står starka.”':'”Även Tor missade ibland med hammaren. Vi tränar de svaga punkterna — sedan försöker du igen.”'),'muted'));
   const sk=node('div');Object.entries(by).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).forEach(([k,v])=>{const p=Math.round(100*v.ok/v.n);const nm=skillName(k);const r=node('div','','skill');r.append(node('span',nm[0]+' '+nm[1]));const sb=node('div','','sb '+(p>=70?'ok':'weak'));const i=node('i');i.style.width='0';sb.append(i);setTimeout(()=>i.style.width=p+'%',100);r.append(sb,node('b',(p>=70?'':'⚠ ')+p+'%'));sk.append(r)});s.append(sk);
-  const todo=[];if(weakGames.length)todo.push('⚠ Weak grammar ('+weakGames.map(k=>skillName(k)[1]).join(', ')+') now comes first in your daily Grammatik step until you get 8/10.');if(rev)todo.push('📚 '+rev+' word'+(rev>1?'s':'')+' you missed '+(rev>1?'are':'is')+' back in today’s reviews.');if(weak.includes('listen'))todo.push('👂 Listening: watch the station videos with Swedish subtitles and use 🐢 slow on cards.');if(!todo.length)todo.push('No weak spots — everything is 70% or more. 💪');
+  const todo=[];if(weakGames.length)todo.push('⚠ Weak grammar ('+weakGames.map(k=>skillName(k)[1]).join(', ')+') now comes first in your daily Grammatik step until you get 8/10.');if(rev)todo.push('📚 '+rev+' word'+(rev>1?'s':'')+' you missed '+(rev>1?'are':'is')+' back in today’s reviews.');if(weak.includes('listen'))todo.push('👂 Listening: watch the station videos with Swedish subtitles and replay the audio on cards.');if(!todo.length)todo.push('No weak spots — everything is 70% or more. 💪');
   todo.forEach(x=>s.append(node('p',x)));
   if(weakGames.length){const r=node('div','','row');const a=node('a','🎯 Extra practice in the Arena →');a.href='arena.html';r.append(a);s.append(r)}
   const r=node('div','','row');r.append(button('Back to start',backHome,'primary'),button('Try again',()=>runTest(L)));s.append(r);if(pass)confetti(s,first?44:20)}
@@ -1085,7 +1098,7 @@ function runShadow(done){
     const t=list[i];const s=shell('Säg efter Ragnar','Mening '+(i+1)+' av '+list.length+' · listen, then say it out loud.');
     if(window.catEl)s.append(catEl('happy',['orange','grey','tabby'][i%3],'midcat'));
     const line=node('div','','shw');const spans=toks(t).map(w=>{const x=node('span',w);line.append(x,' ');return x});s.append(line);
-    const r0=node('div','','row center');r0.append(sayBtn(t,'🔊 Lyssna'),button('🐢 Långsamt',()=>say(t,.65)));s.append(r0);
+    const r0=node('div','','row center');r0.append(sayBtn(t,'🔊 Lyssna'));s.append(r0);
     const fb=node('div','','fb');const box=node('div','','rec');const nextRow=node('div','','row center');let got=false;
     const next=()=>{stopRec(true);stopListen();i++;go()};
     const finish=(q)=>{if(!got){got=true;addXP(q,s);S.shadow=(S.shadow||0)+1;save()}nextRow.replaceChildren(button(i+1<list.length?'Nästa →':'Klart ✓',next,'primary'))};
