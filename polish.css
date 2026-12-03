@@ -34,10 +34,7 @@ html {
 
 body {
   background-color: var(--bg) !important;
-  background-image:
-    radial-gradient(ellipse 680px 360px at 92% -4%, rgba(255, 224, 194, 0.55), transparent 70%),
-    radial-gradient(ellipse 520px 320px at 6% 36%, rgba(252, 236, 194, 0.38), transparent 72%) !important;
-  background-attachment: fixed;
+  background-image: none !important;
   color: var(--ink) !important;
   font-family: var(--sans) !important;
   -webkit-font-smoothing: antialiased;
@@ -218,15 +215,58 @@ dialog {
 
 /* Turn Uppdrag mission list rows into tactile cards */
 .missions {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 14px !important;
+}
+@media (max-width: 760px) {
+  .missions {
+    grid-template-columns: 1fr !important;
+  }
 }
 .missions .mission {
   background: var(--card) !important;
   border: 1.5px solid var(--line) !important;
   border-radius: var(--r) !important;
   padding: 18px 20px !important;
+  min-width: 0;
+  white-space: normal !important;
   box-shadow: var(--shadow-soft);
   transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+/* Arena game cards: compact ? button + aligned bottom action row */
+.game {
+  display: flex;
+  flex-direction: column;
+}
+.game .row {
+  margin-top: auto !important;
+  padding-top: 10px;
+  gap: 8px !important;
+  flex-wrap: wrap;
+}
+.game .row button,
+.game .row a.btn {
+  padding: 8px 12px !important;
+  font-size: 0.86rem !important;
+}
+.game button[aria-label^="How it works"],
+button.cq {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-grid !important;
+  place-items: center;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+}
+
+/* Daily journey map: give the little cat marker breathing room below level headings */
+.lvl {
+  margin-bottom: 16px !important;
 }
 
 /* Interactive card hover lift */
@@ -273,6 +313,10 @@ button,
   background: var(--card);
   color: var(--ink);
   font-weight: 700 !important;
+}
+header .btn,
+header .btnlike,
+.profchip {
   white-space: nowrap;
 }
 
