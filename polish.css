@@ -1,7 +1,55 @@
-/* Ragnars skatt — shared P1 polish, WCAG AA contrast & Emil Kowalski motion craft */
+/* Ragnars skatt — shared P1 polish, WCAG AA contrast, unified Warm Editorial theme & motion craft */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Unified Warm Editorial palette (matches Homepage & Idag) */
+  --bg: #fcfaf8;
+  --bg-warm: #fff4e8;
+  --card: #ffffff;
+  --ink: #2b1a0d;
+  --ink-soft: #5a4a3e;
+  --muted: #6b5a4c;
+  --line: #eadbcc;
+  --wash: #fff4e8;
+  --accent: #ff6f1e;
+  --accent-hover: #e55a0e;
+  --good: #1d9a5a;
+  --good-soft: #e6f4ea;
+  --gold: #f2c230;
+  --gold-soft: #fef7dc;
+  --sky: #2f62a8;
+  --r: 18px;
+  --serif: 'Lora', Georgia, serif;
+  --hand: 'Caveat', cursive;
+  --sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --shadow-soft: 0 12px 30px rgba(43, 26, 13, 0.05);
+  --shadow-hover: 0 16px 36px rgba(43, 26, 13, 0.09);
+}
+
+/* ── GLOBAL BASE & AMBIENT WARMTH ────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(ellipse 680px 360px at 92% -4%, rgba(255, 224, 194, 0.55), transparent 70%),
+    radial-gradient(ellipse 520px 320px at 6% 36%, rgba(252, 236, 194, 0.38), transparent 72%) !important;
+  background-attachment: fixed;
+  color: var(--ink) !important;
+  font-family: var(--sans) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ffe3c9;
+  color: var(--ink);
+}
+
+section[id], [id="foraldrar"] {
+  scroll-margin-top: 88px;
 }
 
 /* Restore text selection in PWA standalone mode so learners can look up Swedish words */
@@ -15,12 +63,254 @@ button, .btn, .stn, summary, .tabbar a, .profchip, .filebtn {
   touch-action: manipulation;
 }
 
-/* Accessible focus ring for profile chip & file button */
+/* ── UNIFIED EDITORIAL TYPOGRAPHY ────────────────────────────────── */
+h1, h2, h3, .mega, .brandlogo strong {
+  font-family: var(--serif) !important;
+  text-transform: none !important;
+  font-stretch: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink);
+}
+
+h1, .mega {
+  font-size: clamp(34px, 5.2vw, 54px) !important;
+  line-height: 1.08 !important;
+}
+
+h2 {
+  font-size: clamp(24px, 3.4vw, 34px) !important;
+  line-height: 1.15 !important;
+}
+
+h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.label, .hand, .script {
+  font-family: var(--hand) !important;
+  color: var(--accent) !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  display: inline-block;
+  transform: rotate(-2deg);
+  margin-bottom: 4px;
+  text-shadow: none !important;
+}
+.script::after {
+  display: none !important;
+}
+
+/* ── UNIFIED FROSTED STICKY HEADER ───────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  max-width: 100% !important;
+  padding: 12px max(24px, calc((100vw - 1020px) / 2)) !important;
+  background: rgba(252, 250, 248, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--line) !important;
+  gap: 14px 20px !important;
+}
+
+header strong::after {
+  content: '' !important;
+}
+
+.brandlogo {
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+}
+.brandlogo img {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(43, 26, 13, 0.12);
+  transition: transform 220ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .brandlogo:hover img {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+header nav a {
+  text-decoration: none;
+  color: var(--ink-soft) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+header nav a[aria-current="page"] {
+  color: var(--accent) !important;
+  background: var(--wash);
+}
+@media (hover: hover) and (pointer: fine) {
+  header nav a:hover {
+    color: var(--ink) !important;
+    background: var(--wash);
+  }
+}
+
+/* Profile chip in header */
+.profchip {
+  border: 1.5px solid var(--ink) !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 0 rgba(43, 26, 13, 0.08);
+  white-space: nowrap;
+}
 .profchip:focus-visible,
 .filebtn:focus-within {
   outline: 3px solid var(--accent, #ff6f1e) !important;
   outline-offset: 2px;
   border-color: var(--accent, #ff6f1e);
+}
+
+/* ── UNIFIED TACTILE CARDS & SURFACES (NO CLASHING NOTEBOOK LINES) ─ */
+.card,
+.board,
+.stage,
+.unitcard,
+.tcard,
+.game,
+.pl,
+.prof,
+.course,
+.sheet,
+.gl,
+.wl > div,
+.ladder li,
+dialog {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.stage::before {
+  display: none !important;
+}
+
+/* Softer border for nested/secondary items */
+.wl > div,
+.ladder li,
+.inbox .item {
+  border-color: var(--line) !important;
+}
+.ladder li.now {
+  border-color: var(--ink) !important;
+  box-shadow: 0 0 0 3px var(--gold) !important;
+}
+
+/* Turn Uppdrag mission list rows into tactile cards */
+.missions {
+  gap: 14px !important;
+}
+.missions .mission {
+  background: var(--card) !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: var(--r) !important;
+  padding: 18px 20px !important;
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+/* Interactive card hover lift */
+@media (hover: hover) and (pointer: fine) {
+  .game:hover,
+  .pl:hover,
+  .prof:hover,
+  .course:hover,
+  .missions .mission:hover,
+  .wl > div:hover,
+  .ladder li:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink) !important;
+    box-shadow: var(--shadow-hover) !important;
+  }
+}
+
+.pl.sel,
+.course.cur {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(255, 111, 30, 0.2) !important;
+}
+
+/* Warm bands / callout boxes */
+.scene,
+.hint,
+.meter {
+  background: var(--wash) !important;
+  border: 1px solid var(--line);
+  border-radius: 14px !important;
+}
+.meter.ok {
+  background: var(--good-soft) !important;
+  border-color: rgba(29, 154, 90, 0.25);
+  color: var(--good) !important;
+}
+
+/* ── UNIFIED BUTTONS (MATCHES HOMEPAGE TACTILE LIP) ──────────────── */
+button,
+.btn,
+.btnlike {
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 12px !important;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+
+button.primary,
+button.selected,
+.btn.primary {
+  background: var(--accent) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 var(--ink) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover,
+  .btn:hover {
+    background: var(--wash);
+  }
+  button.primary:not(:disabled):hover,
+  button.selected:not(:disabled):hover,
+  .btn.primary:hover {
+    background: var(--accent-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 var(--ink) !important;
+  }
+}
+
+button.primary:not(:disabled):active,
+button.selected:not(:disabled):active,
+.btn.primary:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 1px 0 var(--ink) !important;
+}
+
+button.good {
+  background: var(--good) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 var(--ink) !important;
 }
 
 /* Styled button label for file inputs (Parent Corner Restore) */
@@ -29,13 +319,13 @@ button, .btn, .stn, summary, .tabbar a, .profchip, .filebtn {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  border: 1.5px solid var(--line, #c8cec3);
-  background: var(--card, #fff);
-  color: var(--ink, #2b1a0d);
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
   border-radius: 12px;
   padding: 9px 14px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
 }
 .filebtn input[type="file"] {
   position: absolute;
@@ -49,14 +339,86 @@ button, .btn, .stn, summary, .tabbar a, .profchip, .filebtn {
   border: 0;
 }
 
+/* ── INPUTS, SELECTS & TEXTAREAS ─────────────────────────────────── */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+select,
+textarea {
+  background: #fffdfa !important;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 12px !important;
+  color: var(--ink) !important;
+  padding: 10px 14px;
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--ink) !important;
+  box-shadow: 0 0 0 3px var(--gold) !important;
+}
+
+/* ── TABS & PILLS ────────────────────────────────────────────────── */
+.tabs {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 8px !important;
+  padding-bottom: 4px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  color: var(--ink-soft) !important;
+}
+.tabs button.on,
+.tabs button[aria-selected="true"] {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
+}
+@media (max-width: 900px) {
+  .tabs { gap: 6px !important; }
+  .tabs button { padding-left: 14px; padding-right: 14px; }
+}
+
+/* ── GENTLE CAT MOTION & POLISH ──────────────────────────────────── */
+@keyframes rkCatBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+.peekcat,
+.herocat,
+.readcat,
+.cat[data-cat="sleep"],
+.cat[data-cat="onbooks"] {
+  animation: rkCatBob 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.catsay {
+  background: var(--wash);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+
 /* Tabular numbers on counters, streaks, timers, and percentages */
 .srow b, .pc, .gscore, .ring, .qbar, #sWords, #sDue, #sStreak, #sXP, #chestcount {
   font-variant-numeric: tabular-nums;
 }
 
-/* Emil Kowalski design-engineering craft: tactile press feedback & crisp ease-out curves */
+/* Tactile press feedback & crisp ease-out curves */
 button, .btn, .filebtn, .profchip, .tabbar a, .path .st, .stn button, .gtile, .prof, .topts button, .grid4 button, .pair button, .tabs button {
-  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), opacity 160ms var(--ease-out);
 }
 button:not(:disabled):active,
 .btn:active,
@@ -73,30 +435,22 @@ button:not(:disabled):active,
   transform: scale(0.97);
 }
 
-/* Touch-safe hover states: only apply on fine-pointer hover-capable devices */
 @media (hover: hover) and (pointer: fine) {
   .profchip:hover,
   .filebtn:hover,
   .path .st:hover,
-  .prof:hover,
   .gtile:hover {
-    border-color: var(--accent, #ff6f1e);
+    border-color: var(--accent, #ff6f1e) !important;
   }
   .filebtn:hover {
-    background: var(--wash, #f7efe8);
+    background: var(--wash);
   }
 }
 
-/* Natural entrance animations (scale 0.96 -> 1, never scale 0) */
+/* Natural entrance animations */
 @keyframes rkEnter {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes rkFade {
   from { opacity: 0; }
@@ -112,7 +466,7 @@ dialog[open],
   animation: rkFade 160ms var(--ease-out) both;
 }
 
-/* Keep toast clear of top nav and crisp scrims on modals/celebration overlays */
+/* Toast & modal scrims */
 #toast {
   top: auto !important;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
@@ -127,14 +481,14 @@ dialog::backdrop {
   backdrop-filter: blur(2px);
 }
 .catparty {
-  background: rgba(24, 18, 12, 0.62) !important;
+  background: rgba(255, 248, 236, 0.88) !important;
   backdrop-filter: blur(4px);
 }
 
-/* Desktop hero & streakcard alignment */
+/* ── DAILY / IDAG PRESERVED ALIGNMENT ────────────────────────────── */
 @media (min-width: 701px) {
   .hero {
-    margin-bottom: 76px !important;
+    margin-bottom: 56px !important;
     align-items: end !important;
     gap: 32px !important;
   }
@@ -149,7 +503,6 @@ dialog::backdrop {
   }
 }
 
-/* Align streakcard stat rows flush-right with crisp baseline */
 .srow {
   grid-template-columns: 40px 1fr auto !important;
   gap: 12px !important;
@@ -171,9 +524,14 @@ dialog::backdrop {
   max-width: 22px;
   height: 18px;
 }
+.herotxt > .path {
+  margin-bottom: 0 !important;
+}
 
-/* Mobile hero spacing (<= 700px): tuck peekcat tighter */
 @media (max-width: 700px) {
+  header {
+    padding: 10px 16px !important;
+  }
   .streakcard {
     margin: 54px 0 32px !important;
   }
@@ -184,7 +542,7 @@ dialog::backdrop {
   }
 }
 
-/* Watercolour-and-ink SVG icons (icons.js) */
+/* ── WATERCOLOUR-AND-INK SVG ICONS (icons.js) ────────────────────── */
 .rk-ico {
   display: inline-block;
   width: 1.25em;
@@ -218,13 +576,23 @@ dialog::backdrop {
   vertical-align: -0.2em;
 }
 
-/* Reduced motion contract: downgrade transform motion to gentle opacity fades */
+/* ── FOOTER ALIGNMENT ────────────────────────────────────────────── */
+footer {
+  border-top: 1.5px solid var(--line) !important;
+  color: var(--muted);
+}
+
+/* ── REDUCED MOTION CONTRACT ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   button, .btn, .filebtn, .profchip, .tabbar a, .path .st, .stn button, .gtile, .prof, .topts button, .grid4 button, .pair button, .tabs button {
     transition: opacity 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out !important;
   }
   button:active, .btn:active, .filebtn:active, .profchip:active, .tabbar a:active, .path .st:active, .stn button:active, .gtile:active, .prof:active {
     transform: none !important;
+  }
+  .peekcat, .herocat, .readcat, .cat[data-cat="sleep"], .cat[data-cat="onbooks"] {
+    animation: none !important;
   }
   dialog[open], .profpop .card, .gcard, .syncban, #toast:not([hidden]) {
     animation: rkFade 120ms ease-out both !important;
@@ -234,12 +602,3 @@ dialog::backdrop {
     display: none !important;
   }
 }
-
-/* Tabs: one row, scroll sideways instead of wrapping */
-.tabs { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs button { flex: 0 0 auto; white-space: nowrap; }
-@media (max-width: 900px) { .tabs { gap: 6px !important; } .tabs button { padding-left: 14px; padding-right: 14px; } }
-
-/* Step tiles end flush with the bottom of the stats card */
-.herotxt > .path { margin-bottom: 0 !important; }
