@@ -13,127 +13,1241 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ragnarskatt.com/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css"><script src="icons.js" defer></script><link rel="stylesheet" href="fonts-display.css">
 <script>if(/^#m=/.test(location.hash))location.replace('uppdrag.html'+location.search+location.hash)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Ragnars skatt","url":"https://ragnarskatt.com/","description":"A daily Swedish practice app for families: words, grammar games, short videos and speaking practice, from beginner (A1–A2) to advanced (C1).","applicationCategory":"EducationalApplication","operatingSystem":"Any (web, works on iPad, phone and computer)","inLanguage":["en","sv"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is Ragnars skatt free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can start straight away with no account and no ads."}},
-{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Your progress is saved on your own device. Optional sign-in to sync between devices is invite-only for now."}},
-{"@type":"Question","name":"Is it suitable for children?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each person gets their own profile, and the kids' profile uses child-friendly words and topics."}},
-{"@type":"Question","name":"Which devices does it work on?","acceptedAnswer":{"@type":"Answer","text":"Any modern browser on iPad, phone or computer. You can add it to your home screen to use it like an app."}}]}]}</script>
+{"@type":"WebApplication","name":"Ragnars skatt","url":"https://ragnarskatt.com/","description":"A daily Swedish practice app for families: words, grammar games, short videos and speaking practice, from beginner (A1–A2) to advanced (C1).","applicationCategory":"EducationalApplication","operatingSystem":"Any (web, works on iPad, phone and computer)","inLanguage":["en","sv"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}
+]}</script>
+
 <style>
-:root{--bg:#fcfaf8;--ink:#2b1a0d;--muted:#6b5a4c;--accent:#ff6f1e;--gold:#f2c230;--line:#eadbcc;--card:#fff;--r:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Manrope',system-ui,sans-serif;-webkit-text-size-adjust:100%}
-a{color:var(--accent)}img{max-width:100%}
-.wrap{max-width:1040px;margin:auto;padding:0 24px}
-header{padding:18px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px/1 'Lora',serif;letter-spacing:.01em}.brand img{border-radius:10px}
-nav{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 2px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:700 18px/1 'Manrope',sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .16s cubic-bezier(.23,1,.32,1)}
-.btn:active{transform:scale(.97)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-@media(hover:hover){.btn:hover{filter:brightness(1.05)}}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:36px 0 56px}
-.kicker{font:700 24px/1 'Caveat',cursive;color:var(--accent);transform:rotate(-2deg);display:inline-block}
-h1{font:700 clamp(38px,6.4vw,64px)/1.05 'Lora',serif;margin:10px 0 16px;letter-spacing:-.01em}
-.lead{font-size:19px;color:var(--muted);max-width:34em}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}.note{font-size:14px;color:var(--muted)}
-.heroimg{position:relative;justify-self:center}.heroimg img{width:min(320px,70vw);border-radius:28%;box-shadow:0 24px 50px -24px rgba(90,60,20,.6)}
-.stamp{position:absolute;right:-18px;bottom:-22px;width:112px;height:112px;border-radius:50%;background:var(--gold);border:2px dashed rgba(22,20,18,.55);outline:5px solid var(--gold);display:grid;place-content:center;text-align:center;font:700 16px/1.1 'Caveat',cursive;transform:rotate(12deg)}
-.stamp b{font:400 15px/1.1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
-section{padding:44px 0}h2{font:700 clamp(28px,4vw,38px)/1.1 'Lora',serif;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 26px;max-width:40em}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px}.card h3{margin:6px 0 4px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:16px}
-.step{border-color:var(--ink)}.ico{font-size:34px;line-height:1}.ico .rk-ico{width:48px;height:48px;display:block}.chip .rk-ico{width:24px;height:24px;vertical-align:-6px;margin-right:4px}.chip input:checked+span .rk-ico{background:#fffdf8;border-radius:50%;padding:2px}
-.band{background:#fff4e8;border-block:1.5px solid var(--line)}
-.levels{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}.levels li{padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;font-weight:700;background:#fff}
-details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}summary{cursor:pointer;font-weight:700;list-style-position:outside}details p{margin:10px 0 0;color:var(--muted)}
-.cwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
-.cside .cimg{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6);transform:rotate(-4deg)}
-.cbox{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:7px 7px 0 var(--gold)}
-form{display:grid;gap:18px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:800;font-size:15px;margin-bottom:10px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips legend{width:100%}
-.chip{position:relative;display:inline-flex;cursor:pointer}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip span{display:inline-block;padding:10px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px;line-height:1.2;transition:background .15s,border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
-.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}.chip:active span{transform:scale(.97)}
-@media(hover:hover){.chip:hover span{border-color:var(--ink)}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fld{display:grid;gap:6px;font-weight:800;font-size:15px}.fld small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
-input:not([type=radio]):not([type=checkbox]),textarea{font:inherit;font-weight:500;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfa;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
-input:not([type=radio]):not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
-::placeholder{color:#b3a496}textarea{min-height:130px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--muted);line-height:1.45}.check input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--accent)}
-.send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.send .msg{flex:1;min-width:200px;padding:10px 14px}
-.done{text-align:center;padding:18px 6px}.done img{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6)}.done h3{font:700 30px/1.1 'Lora',serif;margin:16px 0 6px}.done p{color:var(--muted);margin:0 0 18px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.msg{padding:14px 16px;border-radius:12px;font-weight:600}.msg.ok{background:#e2efdc;border:1.5px solid #8cbf7e}.msg.err{background:#fde8e4;border:1.5px solid #e0583f}
-footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:860px){.cwrap{grid-template-columns:1fr}.cside .cimg{display:none}.hero{grid-template-columns:1fr}.heroimg{order:-1}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
-@media(max-width:480px){.two{grid-template-columns:1fr}.cbox{padding:18px;box-shadow:5px 5px 0 var(--gold)}.g4{grid-template-columns:1fr}.wrap{padding:0 18px}nav a.hide{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head>
+    :root {
+      --bg: #FCFAF8;
+      --bg-warm: #FFF4E8;
+      --surface: #FFFFFF;
+      --ink: #2B1A0D;
+      --ink-soft: #5A4A3E;
+      --muted: #7B6A5C;
+      --border: #2B1A0D;
+      --line: #EADBCC;
+      --orange: #FF6F1E;
+      --orange-hover: #E55A0E;
+      --orange-soft: #FFF1E6;
+      --gold: #F2C230;
+      --gold-soft: #FEF7DC;
+      --green: #1D9A5A;
+      --green-soft: #E6F4EA;
+      --blue-soft: #EAF1FD;
+      --coral: #E05A47;
+      --espresso: #2B1D14;
+      --radius-md: 18px;
+      --radius-lg: 22px;
+      --shadow-soft: 0 14px 36px rgba(43, 26, 13, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+      color: var(--orange);
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── SUBTLE PARALLAX WATERCOLOUR BLOBS ────────────── */
+    .bg-wash {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(60px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+    .wash-1 {
+      width: 420px; height: 420px;
+      background: #FFE5CC;
+      top: -90px; right: -80px;
+    }
+    .wash-2 {
+      width: 360px; height: 360px;
+      background: #FCECC2;
+      top: 42vh; left: -120px;
+    }
+    .wash-3 {
+      width: 340px; height: 340px;
+      background: #E2F1E6;
+      bottom: 8vh; right: -90px;
+    }
+
+    /* ── SIDE-PEEKING SCROLL CAT ──────────────────────── */
+    .side-peeker {
+      position: fixed;
+      right: -12px;
+      top: 56%;
+      width: 96px;
+      height: 96px;
+      z-index: 20;
+      pointer-events: none;
+      transform: translateX(92px);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .side-peeker.visible {
+      transform: translateX(10px);
+    }
+    .side-peeker svg { width: 100%; height: 100%; display: block; }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(252, 250, 248, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(43, 26, 13, 0.12);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand:hover img { transform: rotate(-6deg) scale(1.06); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* ── BUTTONS ─────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border-radius: 12px;
+      padding: 12px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.16s ease, background 0.15s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--ink);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.87rem;
+    }
+    .btn-outline:hover {
+      background: var(--bg-warm);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+    .btn-ghost:hover { color: var(--ink); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      padding: 64px 0 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      transform: rotate(-2deg);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.8vw, 3.7rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 .asterisk { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--ink-soft);
+      max-width: 470px;
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── HERO INTERACTIVE CARD + REAL PEEKING CAT ────── */
+    .hero-stage {
+      position: relative;
+      padding-top: 86px;
+      perspective: 900px;
+    }
+
+    .peeking-cat-wrap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 108px;
+      z-index: 4;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .peeking-cat-inner {
+      width: 100%;
+      height: 100%;
+      animation: catBob 4.2s ease-in-out infinite;
+    }
+    .peeking-cat-inner svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .hero-card {
+      padding: 24px 22px 22px;
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .stat-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+    .stat-dot .rk-ico { width: 18px; height: 18px; }
+
+    .stat-value {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-value small {
+      color: var(--orange);
+      font-family: 'Caveat', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    .week-dots {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .week-dots-row { display: flex; gap: 5px; }
+    .day-sq {
+      width: 14px; height: 14px;
+      border-radius: 4px;
+      background: #E8E0D4;
+      transition: transform 0.2s;
+    }
+    .day-sq.done { background: var(--green); }
+    .day-sq.today { background: #fff; border: 1.5px solid var(--ink); }
+
+    .rank-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+      display: block;
+    }
+    .rank-name {
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 11px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background 0.14s, transform 0.14s, border-color 0.14s;
+    }
+    .quick-btn .rk-ico { width: 22px; height: 22px; }
+    .quick-btn:hover,
+    .quick-btn.active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .quick-preview {
+      background: var(--bg);
+      border: 1.5px dashed #D8C9B8;
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Vikingklubben Stamp (interactive — click for cat party!) */
+    .stamp {
+      position: absolute;
+      right: -20px;
+      bottom: -26px;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px dashed rgba(43, 26, 13, 0.55);
+      outline: 5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(43, 26, 13, 0.16);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      font: 700 15px/1.1 'Caveat', cursive;
+      color: var(--ink);
+      transform: rotate(11deg);
+      z-index: 5;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+    .stamp b {
+      font: 400 13.5px/1.1 'Anton', Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: block;
+      margin: 2px 0;
+    }
+    .stamp:hover { transform: rotate(4deg) scale(1.08); }
+
+    /* ── SECTIONS ────────────────────────────────────── */
+    section { padding: 72px 0; position: relative; }
+
+    .section-head {
+      max-width: 630px;
+      margin-bottom: 36px;
+    }
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-head .handwritten {
+      font-size: 1.55rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.95rem, 3.4vw, 2.55rem);
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    /* ── TABBED SHOWCASE ─────────────────────────────── */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-pill .rk-ico { width: 19px; height: 19px; }
+    .tab-pill:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
+    .tab-pill.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+
+    .showcase-card {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 280px;
+    }
+    .showcase-card.switching { opacity: 0.4; transform: translateY(4px); }
+
+    .showcase-copy .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange-hover);
+      margin-bottom: 12px;
+    }
+    .showcase-copy h3 { font-size: 1.6rem; margin-bottom: 10px; }
+    .showcase-copy p { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 18px; }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .check-list li::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      width: 19px; height: 19px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    .showcase-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .station-banner {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mini-tile {
+      background: #FBF4EE;
+      border-radius: 9px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--ink-soft);
+    }
+    .mini-tile strong { display: block; font-size: 0.94rem; color: var(--ink); margin-bottom: 2px; }
+    .mini-tile.done { background: var(--green-soft); color: var(--green); }
+    .mini-tile.done strong { color: var(--green); }
+
+    /* ── BENTO GRID + REAL CATS ──────────────────────── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: visible;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(43, 26, 13, 0.08);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .bento-card h3 { font-size: 1.35rem; margin-bottom: 6px; }
+    .bento-card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+    .path-wrap {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      position: relative;
+    }
+
+    .stalk-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .stalk-cat-box {
+      width: 170px;
+      height: 68px;
+      margin-left: -6px;
+      margin-bottom: -4px;
+      will-change: transform;
+    }
+    .stalk-cat-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .yarn-svg {
+      width: 100%;
+      height: 22px;
+      margin: -6px 0 6px;
+      display: block;
+    }
+    .yarn-path {
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .in-view .yarn-path {
+      stroke-dashoffset: 0;
+    }
+
+    .nodes-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .node {
+      width: 35px; height: 35px;
+      border-radius: 999px;
+      border: 1.5px solid #D9CFC2;
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.14s;
+    }
+    .node:hover { transform: scale(1.12); border-color: var(--ink); color: var(--ink); }
+    .node.done { background: var(--green); border-color: var(--green); color: #fff; }
+    .node.current {
+      background: var(--orange);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .node-caption { margin-top: 10px; font-size: 0.82rem; color: var(--ink-soft); }
+
+    .goal-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .goal-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink-soft);
+      transition: all 0.15s;
+    }
+    .goal-pill.active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--orange-hover);
+    }
+
+    /* ── CAT ON BOOKS FLOATING ABOVE STEPS ───────────── */
+    .books-cat-stage {
+      display: flex;
+      justify-content: center;
+      margin-bottom: -14px;
+    }
+    .books-cat-wrap {
+      width: 195px;
+      height: 130px;
+      will-change: transform;
+    }
+    .books-cat-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .step-card { padding: 26px; }
+    .step-card:hover { transform: translateY(-3px); }
+    .step-num {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step-card h3 { font-size: 1.24rem; margin-bottom: 8px; }
+    .step-card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* ── QUOTE BAND + SLEEPING CAT ───────────────────── */
+    .quote-band {
+      background: var(--bg-warm);
+      border-top: 1.5px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .editorial-quote {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+    .sleep-cat-wrap {
+      width: 106px;
+      height: 92px;
+      margin: 0 auto 8px;
+      animation: catBob 5s ease-in-out infinite;
+    }
+    .sleep-cat-wrap svg { width: 100%; height: 100%; display: block; }
+    .editorial-quote blockquote {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .editorial-quote cite {
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ── FAQ ACCORDION ───────────────────────────────── */
+    .faq-list {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .faq-item.open {
+      border-color: var(--ink);
+      box-shadow: 0 6px 20px rgba(43, 26, 13, 0.05);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .faq-icon { font-size: 1.25rem; color: var(--muted); transition: transform 0.22s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--orange); }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── BOTTOM CTA + REAL CAT PARADE ────────────────── */
+    .cta-box {
+      padding: 50px 32px;
+      text-align: center;
+      background: var(--surface);
+      position: relative;
+    }
+    .cta-box h2 { font-size: clamp(1.95rem, 3.4vw, 2.55rem); margin: 8px 0 12px; }
+    .cta-box p { color: var(--ink-soft); max-width: 490px; margin: 0 auto 24px; }
+
+    .cta-viking-cat {
+      width: 102px;
+      height: 102px;
+      margin: -88px auto 8px;
+      animation: catBob 3.8s ease-in-out infinite;
+    }
+    .cta-viking-cat svg { width: 100%; height: 100%; display: block; }
+
+    .cat-parade {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 56px;
+      margin-bottom: -8px;
+      height: 76px;
+      pointer-events: none;
+    }
+    .cat-parade span {
+      width: 74px;
+      height: 74px;
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cat-parade.in-view span { opacity: 1; transform: translateY(0); }
+    .cat-parade.in-view span:nth-child(odd) { transform: translateY(5px); }
+    .cat-parade span:nth-child(1) { transition-delay: 0.04s; }
+    .cat-parade span:nth-child(2) { transition-delay: 0.11s; }
+    .cat-parade span:nth-child(3) { transition-delay: 0.18s; }
+    .cat-parade span:nth-child(4) { transition-delay: 0.25s; }
+    .cat-parade span:nth-child(5) { transition-delay: 0.32s; }
+    .cat-parade svg { width: 100%; height: 100%; display: block; }
+
+    footer {
+      border-top: 1.5px solid var(--line);
+      padding: 28px 0 44px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--bg);
+      position: relative;
+      z-index: 2;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ── SCROLL REVEAL & KEYFRAMES ───────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+
+    /* ── CAT PARTY OVERLAY (FROM YOUR REPO!) ─────────── */
+    .catparty {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 248, 236, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      cursor: pointer;
+      animation: cpIn 0.28s ease-out;
+    }
+    .catparty .row { display: flex; gap: 1vw; align-items: flex-end; max-width: 96vw; }
+    .catparty .dc {
+      flex: none;
+      width: min(16vw, 130px);
+      height: min(16vw, 130px);
+      animation: cpBop 0.48s ease-in-out infinite alternate;
+      transform-origin: 50% 90%;
+    }
+    .catparty .dc:nth-child(3) { width: min(22vw, 185px); height: min(22vw, 185px); }
+    .catparty .dc:nth-child(2n) { animation-delay: -0.24s; }
+    .catparty .dc svg { width: 100%; height: 100%; overflow: visible; }
+    .catparty .armL { transform-origin: 70px 136px; animation: cpArmL 0.35s ease-in-out infinite alternate; }
+    .catparty .armR { transform-origin: 130px 136px; animation: cpArmR 0.35s ease-in-out infinite alternate; }
+    .catparty .tail { transform-origin: 128px 176px; animation: cpTail 0.4s ease-in-out infinite alternate; }
+    .catparty h2 { font-family: 'Caveat', cursive; font-size: clamp(36px, 7vw, 62px); color: var(--orange); margin: 16px 0 4px; }
+    .catparty p { color: var(--ink-soft); font-size: 0.95rem; font-weight: 600; }
+    .catparty .cf { position: fixed; top: -40px; font-size: 24px; animation: cpFall linear forwards; pointer-events: none; }
+    @keyframes cpIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cpBop { from { transform: translateY(0) rotate(-7deg); } to { transform: translateY(-16px) rotate(7deg); } }
+    @keyframes cpArmL { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+    @keyframes cpArmR { from { transform: rotate(14deg); } to { transform: rotate(-18deg); } }
+    @keyframes cpTail { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+    @keyframes cpFall { to { transform: translateY(110vh) rotate(540deg); } }
+
+    /* ── RESPONSIVE & REDUCED MOTION ─────────────────── */
+    @media (max-width: 860px) {
+      .nav-links, .side-peeker { display: none; }
+      .hero-grid, .showcase-card, .steps-grid { grid-template-columns: 1fr; }
+      .span-7, .span-5 { grid-column: span 12; }
+      .stamp { right: 6px; bottom: -26px; width: 92px; height: 92px; font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .peeking-cat-inner, .sleep-cat-wrap, .cta-viking-cat, .catparty .dc, .catparty .armL, .catparty .armR, .catparty .tail { animation: none !important; }
+      .reveal, .cat-parade span, .yarn-path { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
+    }
+  
+/* ---- contact form (Skriv till oss) ---- */
+#contact{background:var(--bg-warm);border-block:1.5px solid var(--line)}
+#contact .cwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+#contact .cimg{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6);transform:rotate(-4deg)}
+#contact .cbox{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:7px 7px 0 var(--gold)}
+#contact form{display:grid;gap:18px}#contact fieldset{border:0;margin:0;padding:0;min-width:0}#contact legend{font-weight:800;font-size:15px;margin-bottom:10px;padding:0}
+#contact .chips{display:flex;flex-wrap:wrap;gap:8px}#contact .chips legend{width:100%}
+#contact .chip{position:relative;display:inline-flex;cursor:pointer}#contact .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#contact .chip span{display:inline-block;padding:10px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:15px;line-height:1.2;transition:background .15s,border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
+#contact .chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}#contact .chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}#contact .chip:active span{transform:scale(.97)}
+#contact .chip .rk-ico,.tab-pill .rk-ico{width:24px;height:24px;vertical-align:-6px;margin-right:4px}#contact .chip input:checked+span .rk-ico{background:#fffdf8;border-radius:50%;padding:2px}
+@media(hover:hover){#contact .chip:hover span{border-color:var(--ink)}}
+#contact .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#contact .fld{display:grid;gap:6px;font-weight:800;font-size:15px}#contact .fld small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
+#contact input:not([type=radio]):not([type=checkbox]),#contact textarea{font:inherit;font-weight:500;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfa;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+#contact input:not([type=radio]):not([type=checkbox]):focus,#contact textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+#contact ::placeholder{color:#b3a496}#contact textarea{min-height:130px;resize:vertical}
+#contact .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--muted);line-height:1.45}#contact .check input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--orange)}
+#contact .send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}#contact .send .msg{flex:1;min-width:200px;padding:10px 14px}
+#contact .done{text-align:center;padding:18px 6px}#contact .done img{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6)}#contact .done h3{margin:16px 0 6px;font-size:30px}#contact .done p{color:var(--muted);margin:0 0 18px}
+#contact .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#contact .msg{padding:14px 16px;border-radius:12px;font-weight:600}#contact .msg.ok{background:#e2efdc;border:1.5px solid #8cbf7e}#contact .msg.err{background:#fde8e4;border:1.5px solid #e0583f}
+.tab-pill .rk-ico{display:inline-block;margin-right:4px}.preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+@media(max-width:860px){#contact .cwrap{grid-template-columns:1fr}#contact .cimg{display:none}}
+@media(max-width:480px){#contact .two{grid-template-columns:1fr}#contact .cbox{padding:18px;box-shadow:5px 5px 0 var(--gold)}}
+</style>
+</head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="icon-192.png" alt="" width="40" height="40">RAGNARS SKATT</a>
-<nav aria-label="Main"><a href="#how" class="hide">How it works</a><a href="#families" class="hide">For families</a><a href="#faq" class="hide">FAQ</a><a href="#contact">Contact</a><a class="btn" id="navStart" href="daily.html" style="padding:10px 16px;font-size:15px">Open the app</a></nav></div></header>
 
-<main>
-<div class="wrap hero">
- <div>
-  <span class="kicker">Hej och välkommen!</span>
-  <h1>Learn Swedish together, a little every day.</h1>
-  <p class="lead">Ragnars skatt is a free daily practice app for the whole family. Words, grammar games, short videos and speaking practice, with Ragnar the Viking cat as your guide, from beginner to advanced.</p>
-  <div class="cta"><a class="btn" id="heroStart" href="daily.html">▶ Start today</a><a class="btn ghost" href="#contact">Say hello</a></div>
-  <p class="note">No account, no ads. Works on iPad, phone and computer.</p>
- </div>
- <div class="heroimg"><img src="icon-512.png" alt="Ragnar, a cat wearing a Viking helmet" width="320" height="320"><div class="stamp" aria-hidden="true">Medlem i<br><b>Viking&shy;klubben</b></div></div>
-</div>
+  <!-- Soft Parallax Watercolour Washes -->
+  <div class="bg-wash wash-1" data-parallax="-0.09" aria-hidden="true"></div>
+  <div class="bg-wash wash-2" data-parallax="0.07" aria-hidden="true"></div>
+  <div class="bg-wash wash-3" data-parallax="-0.06" aria-hidden="true"></div>
 
-<section id="how" class="band"><div class="wrap">
- <h2>One short session a day</h2>
- <p class="sub">Each day follows the same four steps, so it never takes long to get started and kids know what comes next.</p>
- <div class="grid g4">
-  <div class="card step"><div class="ico" aria-hidden="true">📚</div><h3>Lär · Learn</h3><p>New words and a short grammar lesson, with sound.</p></div>
-  <div class="card step"><div class="ico" aria-hidden="true">🔁</div><h3>Repetera · Review</h3><p>Words come back just before you forget them.</p></div>
-  <div class="card step"><div class="ico" aria-hidden="true">📺</div><h3>Titta · Watch</h3><p>A short video picked for each station.</p></div>
-  <div class="card step"><div class="ico" aria-hidden="true">🎤</div><h3>Säg · Speak</h3><p>Say it out loud and check yourself.</p></div>
- </div>
-</div></section>
+  <!-- Side-peeking Cat (slides in as you scroll down) -->
+  <div class="side-peeker" id="sidePeeker" aria-hidden="true"></div>
 
-<section id="families"><div class="wrap">
- <h2>Made for families</h2>
- <p class="sub">Everyone gets their own profile, level and streak on the same device.</p>
- <div class="grid g3">
-  <div class="card"><div class="ico" aria-hidden="true">🧒</div><h3>Kids' profile</h3><p>Child-friendly words and topics, a friendly cat, and quick wins that build a daily habit.</p></div>
-  <div class="card"><div class="ico" aria-hidden="true">🧑</div><h3>Grown-ups' profile</h3><p>Grammar explained in plain English, longer videos and a faster pace.</p></div>
-  <div class="card"><div class="ico" aria-hidden="true">🛡️</div><h3>Vikingklubben</h3><p>Finish stations to earn ranks from Skeppspojke to Kung av Birka, and keep up the weekly club quest together.</p></div>
- </div>
- <h3 style="margin:34px 0 10px">Beginner to advanced</h3>
- <ul class="levels" aria-label="Levels"><li>A1–A2 Grund</li><li>B1 Mellan</li><li>B2 Avancerad</li><li>C1 Expert</li></ul>
- <p class="sub" style="margin-top:14px">More than 50 stations. Each has words, a grammar lesson and game, a video, a mission and a speaking task. The app also offers level tests, a word bank and a reader for short Swedish texts.</p>
-</div></section>
+  <!-- ── HEADER ──────────────────────────────────────── -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="icon-192.png" alt="Ragnar the Viking cat" width="36" height="36" />
+        RAGNARS SKATT
+      </a>
+      <ul class="nav-links">
+        <li><a href="#preview">How it works</a></li>
+        <li><a href="#resan">Resan (A1–C1)</a></li>
+        <li><a href="#foraldrar">For families</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="daily.html" class="btn btn-outline">Open the app →</a>
+      </div>
+    </div>
+  </header>
 
-<section class="band"><div class="wrap">
- <h2>Private by design</h2>
- <div class="grid g2">
-  <div class="card"><h3>Your progress stays with you</h3><p>It is saved on your own device. Signing in to sync between devices is optional and invite-only for now.</p></div>
-  <div class="card"><h3>No ads, no tracking</h3><p>No advertising and no analytics scripts. Videos use YouTube's privacy-enhanced mode or open on the broadcaster's own site.</p></div>
- </div>
-</div></section>
+  <!-- ── HERO ────────────────────────────────────────── -->
+  <section class="hero" id="start">
+    <div class="container hero-grid">
+      <div class="reveal in-view">
+        <span class="handwritten hero-eyebrow">Hej och välkommen — nu kör vi!</span>
+        <h1>Learn Swedish together, a little every day<span class="asterisk">*</span></h1>
+        <p class="hero-sub">
+          A free daily Swedish practice app for the whole family. Words, grammar games, short videos, and speaking — with <strong>Ragnar the Viking cat</strong> across 50+ stations.
+        </p>
+        <div class="hero-ctas">
+          <a href="daily.html" class="btn btn-primary" id="heroStart">▶ Starta dagens pass →</a>
+          <a href="#preview" class="btn btn-outline">See how it works</a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ Free to use</span>
+          <span>✓ No account, no ads</span>
+          <span>✓ iPad, phone & computer</span>
+        </div>
+      </div>
 
-<section id="faq"><div class="wrap">
- <h2>Questions</h2>
- <details><summary>Is it really free?</summary><p>Yes. Open the app and start. There are no accounts to create and no ads.</p></details>
- <details><summary>Do I need to sign in?</summary><p>No. Everything works on your device without signing in. Syncing progress between devices needs an invitation for now. Use the form below to ask.</p></details>
- <details><summary>Which devices does it work on?</summary><p>Any modern browser on iPad, phone or computer. On an iPad or phone, use “Add to Home Screen” to open it like an app.</p></details>
- <details><summary>Is this a textbook course?</summary><p>No. It is an independent practice app with its own words, lessons and games, and it is not connected to any publisher or school course.</p></details>
- <details><summary>My child is brand new to Swedish. Where do we start?</summary><p>Create a kids' profile on the first screen. Ragnar will take you through the first station step by step.</p></details>
-</div></section>
+      <!-- Hero Interactive App Preview Card + Real Peeking Cat -->
+      <div class="hero-stage reveal in-view delay-1" id="heroStage">
+        <div class="peeking-cat-wrap" data-parallax="-0.08" id="heroPeekCat"></div>
 
-<section id="contact" class="band"><div class="wrap">
+        <div class="card hero-card" id="heroCard">
+          <div class="stat-list">
+            <div class="stat-row">
+              <span class="stat-label"><span class="stat-dot" style="background:var(--orange-soft)">🔥</span> Streak</span>
+              <span class="stat-value"><span data-count="5">5</span> <small>dagar</small></span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label"><span class="stat-dot" style="background:var(--green-soft)">✅</span> Ord & meningar</span>
+              <span class="stat-value" data-count="15">15</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label"><span class="stat-dot" style="background:var(--gold-soft)">⭐</span> XP</span>
+              <span class="stat-value" data-count="464">464</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label"><span class="stat-dot" style="background:var(--blue-soft)">🔁</span> Att repetera idag</span>
+              <span class="stat-value" data-count="6">6</span>
+            </div>
+          </div>
+
+          <div class="week-dots">
+            <div>
+              <span class="rank-kicker">Din rang</span>
+              <span class="rank-name">Skeppspojke</span>
+            </div>
+            <div class="week-dots-row" title="5/5 dagar i veckan">
+              <span class="day-sq done"></span>
+              <span class="day-sq done"></span>
+              <span class="day-sq done"></span>
+              <span class="day-sq done"></span>
+              <span class="day-sq done"></span>
+              <span class="day-sq today"></span>
+              <span class="day-sq"></span>
+            </div>
+          </div>
+
+          <div class="quick-grid" id="heroQuickGrid">
+            <button class="quick-btn active" data-mode="lar"><span>📚</span>Lär</button>
+            <button class="quick-btn" data-mode="repetera"><span>🔁</span>Repetera</button>
+            <button class="quick-btn" data-mode="titta"><span>📺</span>Titta</button>
+            <button class="quick-btn" data-mode="sag"><span>🎙</span>Säg</button>
+          </div>
+
+          <div class="quick-preview" id="heroQuickPreview">
+            <span><strong>Station 2:</strong> Hälsa, småprata och min väska</span>
+            <span style="color:var(--orange);font-weight:800;">2/10 →</span>
+          </div>
+        </div>
+        <p class="preview-note">Example preview of the daily screen</p>
+
+        <button type="button" class="stamp" id="vikingStamp" data-parallax="0.06" title="Click for a surprise!">
+          Medlem i
+          <b>Viking&shy;klubben</b>
+          <span style="font-size:12px;">tryck här!</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERACTIVE TABBED SHOWCASE ─────────────────── -->
+  <section id="preview">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="handwritten">ett kort pass om dagen</span>
+        <h2>One session. Four ways to learn.</h2>
+        <p>Each day follows the same friendly rhythm, so it never takes long to get started and kids always know what comes next.</p>
+      </div>
+
+      <div class="tabs-bar reveal delay-1" id="featureTabs">
+        <button class="tab-pill active" data-tab="resan">🗺 Resan</button>
+        <button class="tab-pill" data-tab="ord">📖 Mina ord</button>
+        <button class="tab-pill" data-tab="titta">📺 Titta</button>
+        <button class="tab-pill" data-tab="sag">🎙 Säg</button>
+        <button class="tab-pill" data-tab="skatt">💎 Skattkista</button>
+      </div>
+
+      <div class="card showcase-card reveal delay-2" id="tabPanel"></div>
+    </div>
+  </section>
+
+  <!-- ── MODULAR BENTO GRID (NOTION STRUCTURE + YOUR CATS) ── -->
+  <section id="resan">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="handwritten">byggt för riktiga framsteg</span>
+        <h2>50+ stations from A1 Grund to C1 Expert</h2>
+        <p>No bloated menus or noisy ads — just a clear, tactile journey for kids and grown-ups on the same device.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1: Interactive Station Path + Real Stalking Calico Cat -->
+        <div class="card bento-card span-7 reveal">
+          <div>
+            <h3>Din resa — follow the yarn</h3>
+            <p>Click any station below to preview its theme. Finish words, grammar, video, and speaking to unlock the next stop.</p>
+          </div>
+          <div class="path-wrap">
+            <div class="stalk-row">
+              <div class="stalk-cat-box" id="stalkCat" data-parallax="-0.03"></div>
+              <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">A2 · Grund (1/25)</span>
+            </div>
+            <!-- Animated Yarn Line -->
+            <svg class="yarn-svg" viewBox="0 0 420 22" fill="none" aria-hidden="true">
+              <path class="yarn-path" d="M 148 4 C 195 2, 190 20, 140 16 C 85 12, 24 14, 18 20" stroke="#E05A47" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+            <div class="nodes-row" id="stationNodes">
+              <button class="node done" data-station="1">✓</button>
+              <button class="node current" data-station="2">2</button>
+              <button class="node" data-station="3">3</button>
+              <button class="node" data-station="4">4</button>
+              <button class="node" data-station="5">5</button>
+              <button class="node" data-station="6">6</button>
+              <button class="node" data-station="7">7</button>
+              <button class="node" data-station="8">8</button>
+            </div>
+            <div class="node-caption" id="stationCaption">
+              <strong>Station 2:</strong> Hälsa, småprata och min väska — <em>Aktiv nu</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Weekly Goal -->
+        <div class="card bento-card span-5 reveal delay-1">
+          <div>
+            <h3>Välj din egen takt</h3>
+            <p>Set a calm weekly goal that fits real family life — no guilt-trip push notifications.</p>
+          </div>
+          <div>
+            <div class="goal-pills" id="goalPills">
+              <button class="goal-pill" data-goal="3">3 dagar / v</button>
+              <button class="goal-pill active" data-goal="5">5 dagar / v</button>
+              <button class="goal-pill" data-goal="7">Varje dag</button>
+            </div>
+            <p id="goalNote" style="margin-top:12px;font-size:0.84rem;color:var(--muted);">
+              Lagom pace: ~5 minutes a day, weekends off if you want.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: Private by Design -->
+        <div class="card bento-card span-5 reveal">
+          <div>
+            <h3>Private by design</h3>
+            <p>Your progress stays on your own device with zero tracking, zero ads, and optional invite-only sync.</p>
+          </div>
+          <div style="background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.86rem;font-weight:700;">🔒 Saved locally · No ads</span>
+            <span style="background:var(--green-soft);color:var(--green);font-weight:800;font-size:0.76rem;padding:4px 10px;border-radius:999px;">100% Free</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Made for Families / Parent Corner -->
+        <div class="card bento-card span-7 reveal delay-1" id="foraldrar">
+          <div>
+            <span class="handwritten" style="font-size:1.35rem;">För föräldrar · made for families</span>
+            <h3 style="margin-top:4px;">Kids' & Grown-ups' profiles on one device</h3>
+            <p>Child-friendly words and quick wins for kids; plain-English grammar and faster pace for grown-ups — plus Vikingklubben ranks from <em>Skeppspojke</em> to <em>Kung av Birka</em>.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;">
+            <span style="font-size:0.87rem;font-weight:700;">🧒 Kids' profile &nbsp;·&nbsp; 🧑 Grown-ups' profile</span>
+            <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">Parent Corner included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ── EDITORIAL QUOTE + SLEEPING CAT ──────────────── -->
+  <section class="quote-band">
+    <div class="container editorial-quote reveal">
+      <div class="sleep-cat-wrap" id="sleepCat"></div>
+      <blockquote>
+        “Språk fastnar när det känns som ett litet äventyr — inte som ännu en läxa.”
+      </blockquote>
+      <cite>— Made by a family who learn Swedish together</cite>
+    </div>
+  </section>
+
+    <!-- ── CONTACT ─────────────────────────────────────── -->
+  <section id="contact" class="reveal-skip"><div class="container">
  <div class="cwrap">
   <div class="cside">
-   <span class="kicker">Skriv till oss</span>
+   <span class="handwritten" style="font-size:1.7rem">Skriv till oss</span>
    <h2>Say hello</h2>
-   <p class="sub" style="margin-bottom:18px">Trying this with your family? Want sync access, or have an idea or a bug to report? Tell us. We read every message.</p>
+   <p style="margin:10px 0 18px;color:var(--ink-soft)">Trying this with your family? Want sync access, or have an idea or a bug to report? Tell us. We read every message.</p>
    <img src="icon-192.png" alt="" width="96" height="96" class="cimg">
   </div>
   <div class="cbox">
@@ -152,19 +1266,471 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1.5px so
     <label class="fld"><span>Message</span><textarea name="message" required minlength="10" maxlength="2000" placeholder="Tell us a little about you and what you would like to do with Ragnars skatt…"></textarea></label>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" name="consent" required><span>I agree that my message and email (if given) are stored so you can read and answer it. Nothing is shared, and it can be deleted on request.</span></label>
-    <div class="send"><button class="btn" type="submit" id="cfBtn">Send message →</button><div id="cfOut" role="status" aria-live="polite"></div></div>
+    <div class="send"><button class="btn btn-primary" type="submit" id="cfBtn">Send message →</button><div id="cfOut" role="status" aria-live="polite"></div></div>
    </form>
-   <div id="cfDone" class="done" hidden><img src="icon-192.png" alt="" width="84" height="84"><h3>Tack! Thank you.</h3><p>Your message has been sent. If you left an email address, we will write back.</p><button class="btn ghost" type="button" id="cfAgain">Send another</button></div>
+   <div id="cfDone" class="done" hidden><img src="icon-192.png" alt="" width="84" height="84"><h3>Tack! Thank you.</h3><p>Your message has been sent. If you left an email address, we will write back.</p><button class="btn btn-outline" type="button" id="cfAgain">Send another</button></div>
   </div>
  </div>
 </div></section>
-</main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Ragnars skatt · made by a family who learn Swedish together</span><span><a href="daily.html">Open the app</a></span></div></footer>
+  <!-- ── FINAL CTA + VIKING CAT + CAT PARADE ─────────── -->
+  <section style="padding-bottom:0;">
+    <div class="container">
+      <div class="card cta-box reveal" style="margin-top:40px;">
+        <div class="cta-viking-cat" id="vikingCat"></div>
+        <span class="handwritten" style="font-size:1.7rem;">nu kör vi!</span>
+        <h2>Redo för din första station?</h2>
+        <p>Follow Ragnar the Viking cat across 50+ stations — free, calm, and saved right on your device.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <a href="daily.html" class="btn btn-primary">▶ Starta dagens pass →</a>
+          <button type="button" class="btn btn-outline" id="partyBtn">🎉 Kattfest!</button>
+        </div>
+      </div>
 
+      <!-- Real 5-Cat Parade from your repo -->
+      <div class="cat-parade reveal" id="catParade" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="yr">2026</span> <strong>RAGNARS SKATT</strong> · made by a family who learn Swedish together</span>
+      <div class="footer-links">
+        <a href="#preview">How it works</a>
+        <a href="#resan">Resan</a>
+        <a href="#foraldrar">For families</a>
+        <a href="#contact">Contact</a>
+        <a href="daily.html">Open the app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── YOUR ORIGINAL WATERCOLOUR-AND-INK CAT ENGINE ─── -->
+  <script>
+  (function () {
+    var n = 0;
+    var PAPER = '#fffdf8', PEN = '#3b3837', EYE = '#bcc56c';
+    var COAT = {
+      grey: { w: '#8e8a8c' },
+      tuxedo: { w: '#5f5a5c' },
+      black: { w: '#474244', full: 1 },
+      orange: { w: '#e3a341', s: '#c27a1e', full: 1 },
+      ginger: { w: '#e3a341', s: '#c27a1e', full: 1 },
+      tabby: { w: '#a59a8d', s: '#5e554e', full: 1 },
+      brown: { w: '#b78d66', s: '#7b5636' },
+      cream: { w: '#ead2a6' },
+      calico: { w: '#e3a341', w2: '#6b6567' },
+      white: { w: '#ddd6cc' }
+    };
+    function K(col) { return COAT[col] || COAT.grey; }
+    function defs(id) {
+      return '<filter id="' + id + 'w" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="' + (n % 9 + 2) + '"/><feDisplacementMap in="SourceGraphic" scale="13"/><feGaussianBlur stdDeviation="2.4"/></filter>'
+        + '<filter id="' + id + 'p" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="' + (n % 13 + 1) + '" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.8"/></filter>';
+    }
+    function wash(d, c, id, o) { return c ? '<path d="' + d + '" fill="' + c + '" opacity="' + (o || .82) + '" filter="url(#' + id + 'w)"/>' : ''; }
+    function pen(d, id, w, o) { return '<path d="' + d + '" fill="none" stroke="' + PEN + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + (o || .9) + '" filter="url(#' + id + 'p)"/>'; }
+    function stroke(d, c, id, w, o) { return c ? '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" opacity="' + (o || .8) + '" filter="url(#' + id + 'w)"/>' : ''; }
+    function eye(x, y, rot, mood, id) {
+      if (mood === 'happy') return pen('M' + (x - 10) + ' ' + (y + 1) + ' q10 -9 20 0', id, 2.4);
+      if (mood === 'sleep') return pen('M' + (x - 10) + ' ' + (y - 1) + ' q10 6 20 1', id, 2.2);
+      if (mood === 'shock') return '<g transform="translate(' + x + ' ' + y + ')"><circle r="9.5" fill="' + EYE + '" stroke="' + PEN + '" stroke-width="1.8"/><circle r="3.4" fill="' + PEN + '"/><circle cx="-1.6" cy="-2" r="1.1" fill="#fff"/></g>';
+      var dx = mood === 'side' ? 3 : mood === 'sideL' ? -3.5 : 0, dy = mood === 'up' ? -1.5 : 0;
+      return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"><path d="M-11 1 C-6 -5 6 -6 11 -1 C6 5 -6 6 -11 1Z" fill="' + EYE + '" stroke="' + PEN + '" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="' + dx + '" cy="' + dy + '" rx="1.9" ry="4" fill="' + PEN + '"/><circle cx="' + (dx - 1.2) + '" cy="' + (dy - 1.8) + '" r=".9" fill="#fff"/><path d="M-12.5 0 C-6 -6.5 6 -7.5 12.5 -2.5" fill="none" stroke="' + PEN + '" stroke-width="2.6" stroke-linecap="round"/></g>';
+    }
+    function face(id, col, mood, mouth, chin) {
+      var k = K(col), o = '';
+      var L = 'M100 44 C66 44 44 58 48 88 C50 106 64 112 76 108 C84 92 92 80 100 76Z', R = 'M100 44 C134 44 156 58 152 88 C150 106 136 112 124 108 C116 92 108 80 100 76Z';
+      o += wash('M52 72 C47 50 49 30 55 16 C69 24 80 34 90 46 L90 72Z', k.w, id, .9) + wash('M148 72 C153 50 151 30 145 16 C131 24 120 34 110 46 L110 72Z', k.w2 || k.w, id, .9) + '<path d="M58 52 C58 40 59 32 61 28 C68 32 74 38 79 46Z M142 52 C142 40 141 32 139 28 C132 32 126 38 121 46Z" fill="#e8b7a8" opacity=".5" filter="url(#' + id + 'w)"/>' + wash(L, k.w, id, .9) + wash(R, k.w2 || k.w, id, .9);
+      if (k.full) o += '<ellipse cx="100" cy="98" rx="44" ry="24" fill="' + k.w + '" opacity=".7" filter="url(#' + id + 'w)"/><ellipse cx="100" cy="106" rx="15" ry="9" fill="' + PAPER + '" opacity=".75" filter="url(#' + id + 'w)"/>';
+      if (k.s) o += stroke('M88 46 q2 9 5 16 M100 44 v18 M112 46 q-2 9 -5 16', k.s, id, 4.5) + stroke('M52 86 q9 3 16 0 M54 98 q8 3 14 0 M148 86 q-9 3 -16 0 M146 98 q-8 3 -14 0', k.s, id, 3.6, .65);
+      o += wash('M124 50 C132 40 140 30 146 22 C151 36 152 52 148 66 Z', k.w2 || k.w, id, .45);
+      o += pen('M54 66 C50 48 51 32 55 20 C66 27 76 36 84 46', id, 3.2) + pen('M116 46 C124 36 134 27 145 20 C149 32 150 48 146 66', id, 3.2);
+      if (chin) o += pen('M56 106 C66 126 134 126 144 106', id, 2.4, .75);
+      o += eye(80, 90, 8, mood, id) + eye(120, 90, -8, mood, id);
+      o += '<ellipse cx="86" cy="104" rx="6.5" ry="3.6" fill="#e2a37f" opacity=".5" filter="url(#' + id + 'w)"/>';
+      o += '<path d="M96 101 h8 l-4 5z" fill="#e3b3aa" stroke="' + PEN + '" stroke-width="1.5" stroke-linejoin="round"/>';
+      if (mouth === 'o') o += '<ellipse cx="100" cy="113" rx="3.6" ry="4.6" fill="' + PEN + '"/>';
+      else if (mouth === 'smile') o += pen('M100 106 v3 q-4 4 -8 1 M100 109 q4 4 8 1', id, 1.7);
+      else o += pen('M100 106 v3.5', id, 1.6);
+      return o;
+    }
+    function H(id, col, mood, mouth, tx, ty, sc, rot, chin) {
+      return '<g transform="translate(' + (tx || 0) + ' ' + (ty || 0) + ')' + (sc ? ' scale(' + sc + ')' : '') + (rot ? ' rotate(' + rot + ' 100 84)' : '') + '">' + face(id, col, mood, mouth, chin) + '</g>';
+    }
+    function toes(x, y, id, s) {
+      s = s || 1;
+      return pen('M' + (x - 9 * s) + ' ' + y + ' q' + (-3 * s) + ' ' + (-10 * s) + ' ' + (6 * s) + ' ' + (-12 * s) + ' q' + (10 * s) + ' 0 ' + (12 * s) + ' ' + (12 * s) + ' M' + (x - 3 * s) + ' ' + y + ' v' + (-5 * s) + ' M' + (x + 3 * s) + ' ' + y + ' v' + (-5 * s), id, 2.6);
+    }
+    var HELMET = '<g><path d="M58 50 C62 18 138 18 142 50 Z" fill="#b8bec2" stroke="#3b3837" stroke-width="2.6" stroke-linejoin="round"/><path d="M56 50 h88" stroke="#7a5a32" stroke-width="7" stroke-linecap="round"/><path d="M58 40 C38 38 28 20 32 6 C42 20 52 24 62 30" fill="#f6eedf" stroke="#3b3837" stroke-width="2.4" stroke-linejoin="round"/><path d="M142 40 C162 38 172 20 168 6 C158 20 148 24 138 30" fill="#f6eedf" stroke="#3b3837" stroke-width="2.4" stroke-linejoin="round"/></g>';
+
+    function svg(kind, col) {
+      col = col || 'grey';
+      var id = 'c' + (++n), b = '', k = K(col), w = k.w, w2 = k.w2 || k.w;
+      var tailW = function (d, wd) { return stroke(d, w2, id, wd || 15, .85); };
+      var bst = function (list) { return k.s ? stroke(list, k.s, id, 4, .6) : ''; };
+
+      if (kind === 'sleep') {
+        b = wash('M32 132 C28 92 62 70 104 70 C150 70 178 96 174 132 C170 164 136 178 100 176 C62 176 36 164 32 132Z', w, id) + bst('M96 78 q4 12 0 24 M118 80 q4 12 0 24 M140 90 q2 10 -2 20')
+          + wash('M60 150 C62 132 84 128 112 132 C134 136 146 150 138 162 C120 172 78 172 60 150Z', PAPER, id, .85)
+          + tailW('M150 156 C120 176 80 176 56 160', 14) + H(id, col, 'sleep', '', -16, 54, .72, -10) + '<text x="140" y="60" font-family="Caveat,cursive" font-size="26" fill="' + PEN + '" opacity=".7">z z</text>';
+      } else if (kind === 'peek') {
+        b = H(id, col, 'open', '', 0, -2, 1) + '<path d="M24 124 C60 118 84 124 100 134 C116 124 140 118 176 124 V170 H24Z" fill="' + PAPER + '" stroke="none"/>' + pen('M24 124 C60 118 84 124 100 134 C116 124 140 118 176 124 V170 M100 134 V170', id, 3) + pen('M32 128 V168 M168 128 V168', id, 2, .6) + '<path d="M54 124 q-4 -14 10 -15 q14 0 14 14 q-10 6 -24 1Z M122 123 q0 -14 14 -14 q14 1 10 15 q-14 5 -24 -1Z" fill="' + PAPER + '"/>' + toes(66, 124, id, 1.05) + toes(134, 124, id, 1.05);
+      } else if (kind === 'sidepeek') {
+        b = wash('M100 196 C100 150 116 124 150 116 L186 116 V200Z', w, id, .85) + wash('M116 196 C116 164 128 142 150 138 L186 138 V200Z', PAPER, id, .7) + H(id, col, 'sideL', '', 34, 12, .92, -16, 1) + '<path d="M158 166 q-4 -15 11 -16 q15 0 13 16 q-11 6 -24 0Z" fill="' + PAPER + '"/>' + pen('M158 166 q-4 -15 11 -16 q15 0 13 16', id, 2.6) + toes(170, 166, id, .95) + '<path d="M190 0 V200" stroke="' + PEN + '" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".85"/>';
+      } else if (kind === 'onbooks') {
+        var bk = function (x1, x2, y1, y2, c) {
+          return wash('M' + x1 + ' ' + (y1 + 4) + ' C' + x1 + ' ' + (y1 + 1) + ' ' + (x1 + 4) + ' ' + y1 + ' ' + (x1 + 10) + ' ' + y1 + ' L' + (x2 - 10) + ' ' + y1 + ' C' + (x2 - 4) + ' ' + y1 + ' ' + x2 + ' ' + (y1 + 1) + ' ' + x2 + ' ' + (y1 + 4) + ' L' + x2 + ' ' + (y2 - 4) + ' C' + x2 + ' ' + (y2 - 1) + ' ' + (x2 - 4) + ' ' + y2 + ' ' + (x2 - 10) + ' ' + y2 + ' L' + (x1 + 10) + ' ' + y2 + ' C' + (x1 + 4) + ' ' + y2 + ' ' + x1 + ' ' + (y2 - 1) + ' ' + x1 + ' ' + (y2 - 4) + 'Z', c, id, .9)
+            + wash('M' + (x1 + 12) + ' ' + (y1 + 8) + ' H' + (x2 - 4) + ' V' + (y2 - 8) + ' H' + (x1 + 12) + 'Z', PAPER, id, .95)
+            + pen('M' + (x1 + 4) + ' ' + (y1 + 1) + ' H' + (x2 - 10) + ' M' + (x1 + 4) + ' ' + (y2 - 1) + ' H' + (x2 - 10) + ' M' + (x1 + 12) + ' ' + (y1 + 8) + ' V' + (y2 - 8), id, 2.6);
+        };
+        b = bk(22, 278, 146, 188, '#c66a49') + bk(42, 254, 114, 146, '#5f948e') + bk(60, 246, 88, 114, '#d9b24d') + tailW('M84 80 C52 76 28 98 32 134 C34 152 38 164 44 172', 13) + stroke('M42 166 q2 6 6 8', PEN, id, 7, .7)
+          + wash('M72 90 C68 60 100 44 142 44 C182 44 210 58 216 88 L216 92 L72 92Z', w, id) + bst('M92 52 q6 12 2 26 M118 46 q6 12 2 28 M144 46 q5 12 1 28 M170 50 q4 10 0 24')
+          + wash('M96 92 C110 82 176 82 204 92Z', PAPER, id, .8) + pen('M72 90 C68 60 100 44 142 44 C178 44 204 56 214 78', id, 3) + pen('M76 92 H212', id, 2.6, .8)
+          + wash('M188 88 C184 102 186 116 194 122 C204 124 212 118 210 106 C208 96 204 90 198 86Z', PAPER, id, .95) + pen('M188 90 C184 104 186 118 194 122 C204 126 212 120 210 106', id, 2.8) + toes(201, 124, id, .8)
+          + wash('M204 84 C214 78 238 80 246 88 C246 94 214 96 204 90Z', PAPER, id, .9) + pen('M206 92 C220 96 240 94 246 90', id, 2.4, .8)
+          + H(id, col, 'happy', 'smile', 150, 0, .7, 6);
+      } else if (kind === 'stalk') {
+        b = tailW('M46 98 C22 100 8 90 8 74', 12) + stroke('M5 76 q1 -7 7 -9', PEN, id, 7, .75) + wash('M30 104 C28 64 76 44 124 48 C172 52 204 70 222 92 L222 106 C150 112 80 112 30 104Z', w, id) + bst('M84 54 q6 12 2 28 M110 50 q6 12 2 28 M136 54 q5 12 1 26 M160 62 q4 10 0 20') + wash('M60 108 C90 98 140 98 190 106 C170 114 90 114 60 108Z', PAPER, id, .8) + pen('M30 104 C28 64 76 44 124 48 C164 51 192 64 210 82', id, 3) + pen('M36 106 C80 112 150 112 200 108', id, 2.4, .7) + wash('M186 104 C198 96 244 96 270 104 C270 112 196 114 186 104Z', PAPER, id, .9) + toes(236, 106, id, .9) + toes(262, 106, id, .9) + H(id, col, 'shock', '', 156, 2, .9, 5);
+      } else if (kind === 'face') {
+        b = H(id, col, 'up', '', 0, 14, 1, 0, true);
+      } else if (kind === 'shock') {
+        b = wash('M52 200 C52 164 66 140 80 132 L120 132 C134 140 148 164 148 200Z', w, id, .6) + wash('M78 200 C76 170 84 148 100 144 C116 148 124 170 122 200Z', PAPER, id, .9) + pen('M50 200 C52 168 60 146 72 134 M150 200 C148 168 140 146 128 134', id, 3) + H(id, col, 'shock', 'o', -10, 2, 1.1);
+      } else if (kind === 'belly') {
+        b = wash('M30 200 C26 150 40 96 100 92 C160 96 174 150 170 200Z', w, id) + bst('M52 150 q10 4 18 0 M50 172 q10 4 18 0 M148 150 q-10 4 -18 0 M150 172 q-10 4 -18 0')
+          + wash('M72 200 C70 160 82 132 100 130 C118 132 130 160 128 200Z', PAPER, id, .8) + H(id, col, 'sleep', 'smile', 0, -14, 1)
+          + pen('M50 150 C44 128 56 112 72 116 C86 120 88 140 80 152', id, 3.2) + pen('M62 150 v-7 M70 152 v-7', id, 2.2, .8) + pen('M150 150 C156 128 144 112 128 116 C114 120 112 140 120 152', id, 3.2) + pen('M138 150 v-7 M130 152 v-7', id, 2.2, .8);
+      } else if (kind === 'loaf') {
+        b = wash('M20 150 C16 110 50 92 96 94 C150 96 184 118 180 156 C178 180 150 190 110 190 C70 190 24 184 20 150Z', w, id) + bst('M44 118 q6 12 2 24 M64 106 q6 12 2 24')
+          + wash('M92 186 C84 160 92 132 122 128 C150 128 168 146 164 170 C160 184 130 190 92 186Z', PAPER, id, .9)
+          + pen('M170 128 C182 148 178 176 160 186 M112 190 C128 192 146 190 160 186', id, 3) + toes(118, 190, id, .9) + toes(146, 188, id, .9) + H(id, col, 'open', '', 34, 6, .92);
+      } else if (kind === 'dance') {
+        b = '<g class="tail">' + tailW('M136 178 C172 182 184 150 168 128', 14) + '</g>'
+          + wash('M62 196 C50 168 54 132 74 122 L126 122 C146 132 150 168 138 196Z', w, id) + wash('M82 196 C78 168 86 140 100 136 C114 140 122 168 118 196Z', PAPER, id, .9)
+          + pen('M62 196 C52 172 54 142 66 126 M138 196 C148 172 146 142 134 126', id, 3) + toes(84, 197, id, .9) + toes(116, 197, id, .9)
+          + '<g class="armL">' + wash('M70 136 C44 122 30 96 30 66 C32 54 46 54 48 66 C50 92 60 112 82 124Z', w, id, .8) + pen('M70 136 C44 122 30 96 30 66 C32 54 46 54 48 66 C50 92 60 112 82 124', id, 3) + pen('M34 62 v8 M40 60 v8', id, 2, .8) + '</g>'
+          + '<g class="armR">' + wash('M130 136 C156 122 170 96 170 66 C168 54 154 54 152 66 C150 92 140 112 118 124Z', w2, id, .8) + pen('M130 136 C156 122 170 96 170 66 C168 54 154 54 152 66 C150 92 140 112 118 124', id, 3) + pen('M166 62 v8 M160 60 v8', id, 2, .8) + '</g>'
+          + H(id, col, 'happy', 'smile', 18, 28, .82);
+      } else {
+        b = tailW('M138 186 C176 190 188 156 170 132', 14)
+          + wash('M58 196 C40 170 44 132 62 114 L84 118 C72 140 72 172 82 196Z', w, id) + wash('M142 196 C160 170 156 132 138 114 L116 118 C128 140 128 172 118 196Z', w2, id) + bst('M52 146 q10 4 18 0 M50 166 q10 4 18 0 M148 146 q-10 4 -18 0 M150 166 q-10 4 -18 0')
+          + pen('M84 132 C80 156 80 180 84 196 M116 132 C120 156 120 180 116 196', id, 3) + toes(84, 197, id, .9) + toes(116, 197, id, .9)
+          + H(id, col, kind === 'happy' ? 'happy' : 'open', kind === 'happy' ? 'smile' : '', 0, 0, 1);
+        if (kind === 'viking') b += HELMET;
+      }
+
+      var vb = kind === 'stalk' ? '0 0 300 120' : kind === 'onbooks' ? '0 0 300 200' : '0 0 200 ' + (kind === 'peek' ? 170 : 200);
+      return '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><defs>' + defs(id) + '</defs>' + b + '</svg>';
+    }
+
+    window.catSVG = svg;
+
+    window.catDance = function (msg, sub) {
+      var old = document.querySelector('.catparty');
+      if (old) old.remove();
+      var o = document.createElement('div');
+      o.className = 'catparty';
+      var r = document.createElement('div');
+      r.className = 'row';
+      ['white', 'grey', 'orange', 'cream', 'black'].forEach(function (c) {
+        var d = document.createElement('span');
+        d.className = 'dc';
+        d.innerHTML = svg('dance', c);
+        r.appendChild(d);
+      });
+      o.appendChild(r);
+      var h = document.createElement('h2'); h.textContent = msg || 'Heja dig!'; o.appendChild(h);
+      var pp = document.createElement('p'); pp.textContent = sub || 'Tryck var som helst för att stänga'; o.appendChild(pp);
+      var E = ['🐟', '⭐', '💛', '🐾', '✨'];
+      for (var i = 0; i < 20; i++) {
+        var c = document.createElement('span');
+        c.className = 'cf';
+        c.textContent = E[i % E.length];
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+        c.style.animationDelay = (Math.random() * 0.9) + 's';
+        o.appendChild(c);
+      }
+      var close = function () { if (o.parentNode) o.remove(); };
+      o.onclick = close;
+      document.body.appendChild(o);
+      setTimeout(close, 5200);
+    };
+
+    // Place your real cats across the landing page
+    document.getElementById('heroPeekCat').innerHTML = '<div class="peeking-cat-inner">' + svg('peek', 'orange') + '</div>';
+    document.getElementById('stalkCat').innerHTML = svg('stalk', 'calico');
+        document.getElementById('sleepCat').innerHTML = svg('sleep', 'cream');
+    document.getElementById('vikingCat').innerHTML = svg('viking', 'orange');
+    document.getElementById('sidePeeker').innerHTML = svg('sidepeek', 'grey');
+
+    // Cat Parade above footer
+    var parade = document.getElementById('catParade');
+    [
+      ['face', 'orange'],
+      ['loaf', 'grey'],
+      ['shock', 'calico'],
+      ['sleep', 'cream'],
+      ['belly', 'tuxedo']
+    ].forEach(function (pair) {
+      var s = document.createElement('span');
+      s.innerHTML = svg(pair[0], pair[1]);
+      parade.appendChild(s);
+    });
+  })();
+  </script>
+
+  <!-- ── INTERACTIONS + PARALLAX + SCROLL REVEAL ─────── -->
+  <script>
+    // 1. Scroll Reveal (IntersectionObserver)
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal, .bento-card, .cat-parade').forEach(el => io.observe(el));
+
+    // 2. Smooth 60fps Parallax + Side-Peeking Cat + Subtle Hero Mouse Tilt
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    const sidePeeker = document.getElementById('sidePeeker');
+
+    if (!prefersReduced) {
+      let ticking = false;
+      function updateScroll() {
+        const y = window.scrollY;
+        parallaxEls.forEach(el => {
+          const speed = parseFloat(el.dataset.parallax) || 0;
+          const rect = el.getBoundingClientRect();
+          const centerOffset = (rect.top + rect.height / 2) - window.innerHeight / 2;
+          const shift = Math.max(-42, Math.min(42, centerOffset * speed));
+          if (el.id === 'heroPeekCat') {
+            el.style.transform = `translate3d(-50%, ${shift}px, 0)`;
+          } else if (el.id === 'vikingStamp') {
+            el.style.transform = `translate3d(0, ${shift}px, 0) rotate(${11 + shift * 0.12}deg)`;
+          } else {
+            el.style.transform = `translate3d(0, ${shift}px, 0)`;
+          }
+        });
+
+        // Side-peeking cat peeks in between 32% and 78% scroll depth
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? y / docH : 0;
+        if (pct > 0.25 && pct < 0.82) sidePeeker.classList.add('visible');
+        else sidePeeker.classList.remove('visible');
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScroll();
+
+      // Subtle mouse tilt on Hero Card (desktop only)
+      const heroStage = document.getElementById('heroStage');
+      const heroCard = document.getElementById('heroCard');
+      heroStage.addEventListener('mousemove', (e) => {
+        const r = heroStage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        heroCard.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+      });
+      heroStage.addEventListener('mouseleave', () => {
+        heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // 3. Animated Stat Count-Up
+    if (!prefersReduced) {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const start = performance.now();
+        const dur = 900;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * ease);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // 4. Hero Quick Actions
+    const quickData = {
+      lar: { title: 'Station 2:', desc: 'Hälsa, småprata och min väska', badge: '2/10 →' },
+      repetera: { title: 'Repetera:', desc: '6 ord redo för snabb repetition', badge: '3 min →' },
+      titta: { title: 'Titta:', desc: 'Kort klipp anpassat till din nivå', badge: '0/1 →' },
+      sag: { title: 'Säg:', desc: 'Säg meningen högt & lyssna', badge: 'Starta →' }
+    };
+    const quickBtns = document.querySelectorAll('#heroQuickGrid .quick-btn');
+    const quickPreview = document.getElementById('heroQuickPreview');
+    quickBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        quickBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const item = quickData[btn.dataset.mode];
+        quickPreview.innerHTML = `<span><strong>${item.title}</strong> ${item.desc}</span><span style="color:var(--orange);font-weight:800;">${item.badge}</span>`;
+      });
+    });
+
+    // 5. Feature Showcase Tabs
+    const tabContent = {
+      resan: {
+        badge: 'Din resa · A1–C1',
+        title: 'Every station is a mini-mission',
+        desc: 'Each station has new words, a grammar lesson and game, a short video, a mission, and a speaking task. Finish them all to unlock the next station.',
+        bullets: ['More than 50 stations from A1 to C1', 'Short 5–10 minute daily rhythm', 'Checkpoints & Vikingklubben ranks'],
+        stage: `
+          <div class="station-banner">
+            <div class="handwritten" style="font-size:1.15rem;">A2 · Grund · 2</div>
+            <div class="serif" style="font-size:1.15rem;font-weight:700;margin-top:2px;">Station 2: Hälsa, småprata och min väska</div>
+            <div class="station-grid">
+              <div class="mini-tile"><strong>2/10</strong>Ord</div>
+              <div class="mini-tile done"><strong>✓</strong>Grammatik</div>
+              <div class="mini-tile"><strong>0/1</strong>Titta</div>
+              <div class="mini-tile"><strong>0/1</strong>Säg</div>
+            </div>
+          </div>`
+      },
+      ord: {
+        badge: 'Mina ord · Word Bank',
+        title: 'Words come back right before you forget',
+        desc: 'Hear Swedish pronunciation, learn words inside natural sentences, and review them automatically in your personal Ordbank.',
+        bullets: ['Audio on every word & sentence', 'Built-in spaced repetition', 'Kids & grown-ups word lists'],
+        stage: `
+          <div class="station-banner">
+            <div style="font-size:0.75rem;color:var(--muted);font-weight:700;">NYTT ORD · SUBSTANTIV</div>
+            <div class="serif" style="font-size:1.6rem;font-weight:700;margin:6px 0;">en ryggsäck</div>
+            <p style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:10px;">"Jag har min bok i <strong>ryggsäcken</strong>."</p>
+            <span style="display:inline-block;background:var(--gold-soft);padding:4px 10px;border-radius:8px;font-size:0.8rem;font-weight:700;">= a backpack</span>
+          </div>`
+      },
+      titta: {
+        badge: 'Titta · Short Videos',
+        title: 'Real Swedish picked for each station',
+        desc: 'Short videos chosen specifically for your level — using YouTube privacy-enhanced mode or opening directly on Swedish broadcasters.',
+        bullets: ['Zero algorithm rabbit holes', 'Matched to your station topic', 'Short & family-friendly'],
+        stage: `
+          <div class="station-banner" style="text-align:center;padding:24px 16px;">
+            <div style="width:48px;height:48px;border-radius:999px;background:var(--orange);color:#fff;display:grid;place-items:center;margin:0 auto 10px;border:1.5px solid var(--ink);">▶</div>
+            <div class="serif" style="font-size:1.12rem;font-weight:700;">"Hej! Vad heter du?"</div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">0:45 · Privacy-enhanced video</div>
+          </div>`
+      },
+      sag: {
+        badge: 'Säg · Speaking Practice',
+        title: 'Say it out loud, at your own pace',
+        desc: 'Each station includes a friendly speaking prompt using the words you just practiced — zero pressure, built for real confidence.',
+        bullets: ['Say full Swedish sentences from day one', 'Listen back & check yourself', 'Works on iPad, phone & laptop'],
+        stage: `
+          <div class="station-banner">
+            <div style="font-size:0.75rem;color:var(--orange);font-weight:800;">DIN TUR ATT SÄGA</div>
+            <div class="serif" style="font-size:1.22rem;font-weight:700;margin:8px 0;">"Hej! Jag heter Ragnar och jag bor i Sverige."</div>
+            <div style="display:inline-flex;align-items:center;gap:8px;background:var(--orange-soft);color:var(--orange-hover);padding:7px 14px;border-radius:999px;font-size:0.82rem;font-weight:800;">🎙 Tryck för att prata</div>
+          </div>`
+      },
+      skatt: {
+        badge: 'Skattkista & Vikingklubben',
+        title: 'Ranks, quests, and dancing cats',
+        desc: 'Climb ranks from Skeppspojke to Kung av Birka, finish weekly club quests together, and celebrate milestones with Ragnar’s cat dance.',
+        bullets: ['Vikingklubben ranks & badges', 'Weekly family club quest', 'Playful cat dance celebrations'],
+        stage: `
+          <div class="station-banner" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:0.74rem;color:var(--muted);font-weight:700;">VIKINGKLUBBEN</div>
+              <div class="serif" style="font-size:1.2rem;font-weight:700;">Skeppspojke → Kung av Birka</div>
+              <div style="font-size:0.84rem;color:var(--ink-soft);">36 XP kvar till nästa rang</div>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="window.catDance('Bra jobbat!','Så här firar vi i Ragnars skatt')" style="padding:7px 12px;font-size:0.8rem;">Fira! 🎉</button>
+          </div>`
+      }
+    };
+
+    const tabPanel = document.getElementById('tabPanel');
+    const tabBtns = document.querySelectorAll('#featureTabs .tab-pill');
+    function renderTab(key) {
+      const t = tabContent[key];
+      tabPanel.classList.add('switching');
+      setTimeout(() => {
+        tabPanel.innerHTML = `
+          <div class="showcase-copy">
+            <span class="badge">${t.badge}</span>
+            <h3>${t.title}</h3>
+            <p>${t.desc}</p>
+            <ul class="check-list">${t.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          </div>
+          <div class="showcase-stage">${t.stage}</div>`;
+        tabPanel.classList.remove('switching');
+      }, 110);
+    }
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTab(btn.dataset.tab);
+      });
+    });
+    renderTab('resan');
+
+    // 6. Interactive Station Nodes
+    const stationNames = {
+      1: '<strong>Station 1:</strong> Första orden & siffror — <em>Avklarad ✓</em>',
+      2: '<strong>Station 2:</strong> Hälsa, småprata och min väska — <em>Aktiv nu</em>',
+      3: '<strong>Station 3:</strong> Min familj och husdjur — <em>Nästa</em>',
+      4: '<strong>Station 4:</strong> Fika, mat och dryck',
+      5: '<strong>Station 5:</strong> Klockan och veckodagar',
+      6: '<strong>Station 6:</strong> Väder och årstider',
+      7: '<strong>Station 7:</strong> I skolan och på jobbet',
+      8: '<strong>Station 8:</strong> Resa och hitta vägen'
+    };
+    document.querySelectorAll('#stationNodes .node').forEach(n => {
+      n.addEventListener('click', () => {
+        document.getElementById('stationCaption').innerHTML = stationNames[n.dataset.station];
+      });
+    });
+
+    // 7. Weekly Goal Toggle
+    const goalNotes = {
+      3: 'Easygoing pace: 3 short sessions a week — great alongside school or work.',
+      5: 'Lagom pace: ~5 minutes a day, weekends off if you want.',
+      7: 'Adventure mode: build a daily Swedish habit in just 5 minutes.'
+    };
+    const goalBtns = document.querySelectorAll('#goalPills .goal-pill');
+    goalBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        goalBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('goalNote').textContent = goalNotes[btn.dataset.goal];
+      });
+    });
+
+    // 8. FAQ Accordion
+    document.querySelectorAll('.faq-item .faq-q').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    // 9. Cat Party Easter Egg (Vikingklubben stamp & button)
+    document.getElementById('vikingStamp').addEventListener('click', () => {
+      window.catDance('Välkommen till Vikingklubben!', 'Tryck var som helst för att fortsätta');
+    });
+    document.getElementById('partyBtn').addEventListener('click', () => {
+      window.catDance('Heja dig! 🎉', 'Dina riktiga katter från Ragnars skatt');
+    });
+  </script>
+<script>
+addEventListener('DOMContentLoaded',function(){function up(){if(!window.rkIcon)return;
+ document.querySelectorAll('#contact .chip span,.tab-pill').forEach(function(e){if(e.dataset.rk)return;var t=e.firstChild;if(!t||t.nodeType!==3)return;var m=t.nodeValue.match(/^(\S+)\s+/);if(!m)return;var s=rkIcon(m[1]);if(!s)return;e.dataset.rk=1;var w=document.createElement('span');w.innerHTML=s;t.nodeValue=t.nodeValue.slice(m[0].length);e.insertBefore(w.firstChild,t)});}
+ setTimeout(up,0);addEventListener('load',up)});
+</script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-try{var P=JSON.parse(localStorage.getItem('swedish-profiles-v1'));if(P&&P.list&&P.list.length){document.getElementById('heroStart').textContent='▶ Continue practising';document.getElementById('navStart').textContent='Continue'}}catch(e){}
+try{var P=JSON.parse(localStorage.getItem('swedish-profiles-v1'));if(P&&P.list&&P.list.length){document.getElementById('heroStart').textContent='▶ Continue practising'}}catch(e){}
 (function(){
  var form=document.getElementById('cf'),out=document.getElementById('cfOut'),btn=document.getElementById('cfBtn'),t0=Date.now(),sdk=null;
  function say(cls,txt){out.className='msg '+cls;out.textContent=txt}
@@ -204,4 +1770,5 @@ addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <script src="firebase-config.js"></script>
-</body></html>
+</body>
+</html>
