@@ -1005,7 +1005,14 @@
 #contact .done{text-align:center;padding:18px 6px}#contact .done img{border-radius:24%;box-shadow:0 14px 30px -16px rgba(90,60,20,.6)}#contact .done h3{margin:16px 0 6px;font-size:30px}#contact .done p{color:var(--muted);margin:0 0 18px}
 #contact .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #contact .msg{padding:14px 16px;border-radius:12px;font-weight:600}#contact .msg.ok{background:#e2efdc;border:1.5px solid #8cbf7e}#contact .msg.err{background:#fde8e4;border:1.5px solid #e0583f}
-.tab-pill .rk-ico{display:inline-block;margin-right:4px}.preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.tab-pill .rk-ico{display:inline-block;margin-right:4px}section[id],#foraldrar{scroll-margin-top:88px}
+header .btn,header .btn-outline{white-space:nowrap}
+.free-pill{white-space:nowrap;flex-shrink:0}
+.goal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0 4px}
+.goal-week span{display:grid;place-items:center;aspect-ratio:1;max-width:44px;border-radius:10px;background:#E8E0D4;color:var(--muted);font-weight:800;font-size:.8rem;transition:background .2s,color .2s,transform .2s}
+.goal-week span.on{background:var(--green);color:#fff}
+@media(min-width:861px){.showcase-card{min-height:346px}}@media(max-width:860px){.showcase-card{min-height:522px}}@media(max-width:600px){.showcase-card{min-height:622px}}
+.preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0}
 @media(max-width:860px){#contact .cwrap{grid-template-columns:1fr}#contact .cimg{display:none}}
 @media(max-width:480px){#contact .two{grid-template-columns:1fr}#contact .cbox{padding:18px;box-shadow:5px 5px 0 var(--gold)}}
 </style>
@@ -1127,19 +1134,19 @@
     <div class="container">
       <div class="section-head center reveal">
         <span class="handwritten">ett kort pass om dagen</span>
-        <h2>One session. Four ways to learn.</h2>
+        <h2>One session. Everything in one place.</h2>
         <p>Each day follows the same friendly rhythm, so it never takes long to get started and kids always know what comes next.</p>
       </div>
 
-      <div class="tabs-bar reveal delay-1" id="featureTabs">
-        <button class="tab-pill active" data-tab="resan">🗺 Resan</button>
-        <button class="tab-pill" data-tab="ord">📖 Mina ord</button>
-        <button class="tab-pill" data-tab="titta">📺 Titta</button>
-        <button class="tab-pill" data-tab="sag">🎙 Säg</button>
-        <button class="tab-pill" data-tab="skatt">💎 Skattkista</button>
+      <div class="tabs-bar reveal delay-1" id="featureTabs" role="tablist" aria-label="Features">
+        <button class="tab-pill active" role="tab" id="tab-resan" aria-controls="tabPanel" aria-selected="true" data-tab="resan">🗺 Resan</button>
+        <button class="tab-pill" role="tab" id="tab-ord" aria-controls="tabPanel" aria-selected="false" data-tab="ord">📖 Mina ord</button>
+        <button class="tab-pill" role="tab" id="tab-titta" aria-controls="tabPanel" aria-selected="false" data-tab="titta">📺 Titta</button>
+        <button class="tab-pill" role="tab" id="tab-sag" aria-controls="tabPanel" aria-selected="false" data-tab="sag">🎙 Säg</button>
+        <button class="tab-pill" role="tab" id="tab-skatt" aria-controls="tabPanel" aria-selected="false" data-tab="skatt">💎 Skattkista</button>
       </div>
 
-      <div class="card showcase-card reveal delay-2" id="tabPanel"></div>
+      <div class="card showcase-card reveal delay-2" id="tabPanel" role="tabpanel" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1196,6 +1203,7 @@
               <button class="goal-pill active" data-goal="5">5 dagar / v</button>
               <button class="goal-pill" data-goal="7">Varje dag</button>
             </div>
+            <div class="goal-week" id="goalWeek" aria-hidden="true"><span>M</span><span>T</span><span>O</span><span>T</span><span>F</span><span>L</span><span>S</span></div>
             <p id="goalNote" style="margin-top:12px;font-size:0.84rem;color:var(--muted);">
               Lagom pace: ~5 minutes a day, weekends off if you want.
             </p>
@@ -1210,7 +1218,7 @@
           </div>
           <div style="background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:0.86rem;font-weight:700;">🔒 Saved locally · No ads</span>
-            <span style="background:var(--green-soft);color:var(--green);font-weight:800;font-size:0.76rem;padding:4px 10px;border-radius:999px;">100% Free</span>
+            <span class="free-pill" style="background:var(--green-soft);color:var(--green);font-weight:800;font-size:0.76rem;padding:4px 10px;border-radius:999px;">100% Free</span>
           </div>
         </div>
 
@@ -1671,8 +1679,9 @@
     }
     tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+        tabPanel.setAttribute('aria-labelledby', btn.id);
         renderTab(btn.dataset.tab);
       });
     });
@@ -1701,12 +1710,18 @@
       5: 'Lagom pace: ~5 minutes a day, weekends off if you want.',
       7: 'Adventure mode: build a daily Swedish habit in just 5 minutes.'
     };
+    const goalDays = { 3: [0, 2, 4], 5: [0, 1, 2, 3, 4], 7: [0, 1, 2, 3, 4, 5, 6] };
+    function showGoal(g) {
+      document.querySelectorAll('#goalWeek span').forEach((d, i) => d.classList.toggle('on', goalDays[g].indexOf(i) > -1));
+    }
+    showGoal(5);
     const goalBtns = document.querySelectorAll('#goalPills .goal-pill');
     goalBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         goalBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('goalNote').textContent = goalNotes[btn.dataset.goal];
+        showGoal(btn.dataset.goal);
       });
     });
 
