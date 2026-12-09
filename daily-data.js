@@ -522,7 +522,7 @@ const VIDEOS={'mdQsUjsMV9o':['Nicke Nyfiken – Nicke städar upp','Nicke Nyfike
 /* id|level|book|chapter|title|grammar game|videos (comma)|speaking question|hint|starters (;) */
 const UNITS_RAW=`
 a1|A2|riv|1|Hej! Namn, språk och länder|v2|GRAyd0aeKgA,udui70tSXa8,EJ3VwXNnOnI,XjQ3b808_bs|Vem är du? Berätta om dig själv!|Introduce yourself|Jag heter;Jag kommer från;Jag pratar
-a2|A2|riv|2|Hälsa, småprata och min väska|enett|Kq6qJ2DI7R8,gpecA1j-ejQ,w_Yrfx1nHLw,LdMi0gSnORM,bbMsFH_j-84|Vad har du i din väska i dag?|What's in your bag?|I min väska har jag;Jag mår;Jag gillar
+a2|A2|riv|2|Hälsa, småprata och min väska|enett|Kq6qJ2DI7R8,gpecA1j-ejQ,w_Yrfx1nHLw,LdMi0gSnORM,bbMsFH_j-84|Vad har du i din väska i dag?|What's in your bag?|I min väska har jag;Jag tar alltid med mig;Mitt favoritföremål är
 a3|A2|riv|3|Siffror, tid och ålder|enett|w_Yrfx1nHLw,8s3G7vGreVM,J6tz6n7GVfo|När fyller du år, och hur firar du?|When is your birthday?|Jag fyller år den;Jag blir;Vi brukar
 k1|A2|kid|1|Skolan och klassrummet|enett|svt:skolan,udui70tSXa8,5v6vQOJaCnY|Vad gör du i skolan? Berätta!|A day at school|På rasten;Min lärare;Jag har
 k2|A2|kid|2|Kompisar och lek|verb|svt:fritids,5v6vQOJaCnY,2skBJjKfuSA|Vad leker du med dina kompisar?|Playing with friends|Vi leker;Vill du;Det är roligt när
