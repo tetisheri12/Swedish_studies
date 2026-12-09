@@ -128,9 +128,15 @@
       dels.forEach(function (k) { delete meta.hashes[k]; });
       // Advance the download cursor only past rows this device itself just wrote. If another device
       // changed something else in the meantime, leave the cursor so the next check still fetches it.
-      var mine = {}; sets.forEach(function (x) { mine[x.key] = 1; }); dels.forEach(function (k) { mine[k] = 1; });
+      // A fetched row only counts as our own write if it carries exactly the value we uploaded (or the
+      // deletion we sent). A different version of the same key came from another device: leave it for pull().
+      var mineV = {}, mineD = {}; sets.forEach(function (x) { mineV[x.key] = x.v; }); dels.forEach(function (k) { mineD[k] = 1; });
       return backend.changedSince(user.uid, meta.lastPull || 0).then(function (rows) {
-        var foreign = rows.some(function (r) { return r.key && r.key !== META && r.key.indexOf(PREFIX) === 0 && !mine[r.key]; });
+        var isOwn = function (r) { return r.del ? !!mineD[r.key] : (Object.prototype.hasOwnProperty.call(mineV, r.key) && mineV[r.key] === r.v); };
+        var rel = rows.filter(function (r) { return r.key && r.key !== META && r.key.indexOf(PREFIX) === 0; });
+        var foreign = rel.some(function (r) { return !isOwn(r); });
+        if (rel.some(function (r) { return !isOwn(r) && (mineD[r.key] || Object.prototype.hasOwnProperty.call(mineV, r.key)); }))
+          toast('Another device changed the same progress at the same time — the newest version is kept.');
         if (!foreign) rows.forEach(function (r) { if (r.t > (meta.lastPull || 0)) meta.lastPull = r.t; });
       }, function () {}).then(function () {
         saveMeta(); busy = false; lastSync = Date.now(); setState('on');
@@ -257,8 +263,18 @@
     }
     el.append(t, b);
   }
+  function footerNote() {
+    var signedIn = !!user && state !== 'off', re = /Saved on this device\. Sign in \(“Vem är du\?”\) to sync between devices\./;
+    document.querySelectorAll('footer').forEach(function (f) {
+      f.childNodes.forEach(function (n) {
+        if (n.nodeType !== 3) return;
+        if (!n.__orig && re.test(n.nodeValue)) n.__orig = n.nodeValue;
+        if (n.__orig) n.nodeValue = signedIn ? n.__orig.replace(re, 'Synced to your Google account.') : n.__orig;
+      });
+    });
+  }
   function setState(s) {
-    state = s;
+    state = s; footerNote();
     boxes = boxes.filter(function (x) { return x[0].isConnected; });
     boxes.forEach(function (x) { fillBox(x[0], x[1]); });
   }
