@@ -85,9 +85,9 @@
   // atStart: compare against what was saved before this page loaded, so the page's own
   // start-up writes never block newer progress from another device.
   // checkOnly: count what would change (for the "new progress" banner) without touching storage.
-  function pull(atStart, checkOnly) {
+  function pull(atStart, checkOnly, prefetched) {
     var uid = user.uid;
-    return backend.changedSince(uid, meta.lastPull || 0).then(function (rows) {
+    return (prefetched ? Promise.resolve(prefetched) : backend.changedSince(uid, meta.lastPull || 0)).then(function (rows) {
       var applied = 0, maxT = meta.lastPull || 0;
       rows.forEach(function (r) {
         if (!r.key || r.key === META || r.key.indexOf(PREFIX) !== 0) return;
@@ -126,8 +126,12 @@
     return backend.push(user.uid, user.email, sets, dels).then(function () {
       sets.forEach(function (s) { meta.hashes[s.key] = s.h; });
       dels.forEach(function (k) { delete meta.hashes[k]; });
-      return backend.remoteUpdated(user.uid).then(function (at) {
-        if (at && at > (meta.lastPull || 0)) meta.lastPull = at;
+      // Advance the download cursor only past rows this device itself just wrote. If another device
+      // changed something else in the meantime, leave the cursor so the next check still fetches it.
+      var mine = {}; sets.forEach(function (x) { mine[x.key] = 1; }); dels.forEach(function (k) { mine[k] = 1; });
+      return backend.changedSince(user.uid, meta.lastPull || 0).then(function (rows) {
+        var foreign = rows.some(function (r) { return r.key && r.key !== META && r.key.indexOf(PREFIX) === 0 && !mine[r.key]; });
+        if (!foreign) rows.forEach(function (r) { if (r.t > (meta.lastPull || 0)) meta.lastPull = r.t; });
       }, function () {}).then(function () {
         saveMeta(); busy = false; lastSync = Date.now(); setState('on');
         return sets.length + dels.length;
@@ -152,19 +156,38 @@
   /* ---------- first sign-in on this device ---------- */
   function link() {
     var uid = user.uid, local = localMap(), hasLocal = Object.keys(local).length > 0;
+    var switched = !!(meta.uid && meta.uid !== uid);
     return backend.remoteUpdated(uid).then(function (remoteAt) {
       var fresh = { uid: uid, lastPull: 0, hashes: {} };
-      if (!remoteAt) { meta = fresh; saveMeta(); return push().then(function () { toast('☁️ Progress saved to your Google account.'); }); }
-      if (!hasLocal) { meta = fresh; saveMeta(); START = {}; return pull(true).then(reloadOnce); }
+      if (!remoteAt) {
+        if (!hasLocal) { meta = fresh; saveMeta(); return; }
+        var upload = function () { meta = fresh; saveMeta(); return push().then(function () { toast('☁️ Progress saved to your Google account.'); }); };
+        if (!switched) return upload();
+        // This device still holds progress from a different account: never copy it into this one unasked.
+        return new Promise(function (res) {
+          ready.then(function () {
+            dialog('Add this device’s progress to ' + (user.email || 'this account') + '?',
+              'This device still has progress that was saved while another account was signed in. Add it to this account’s cloud, or leave it on this device only (you will be signed out).',
+              [['Add it to this account', function () { res(upload()); }, true],
+               ['Keep it on this device only', function () { var b = backend; user = null; res(Promise.resolve(b.signOut()).then(function () { setState('off'); toast('Signed out. Nothing was uploaded.'); })); }]]);
+          });
+        });
+      }
+      if (!hasLocal) {
+        return backend.changedSince(uid, 0).then(function (rows) { meta = fresh; saveMeta(); START = {}; return pull(true, false, rows).then(reloadOnce); });
+      }
       return choose().then(function (useCloud) {
-        meta = fresh; saveMeta();
         if (useCloud) {
-          Object.keys(local).forEach(function (k) { ls(function () { localStorage.removeItem(k); }); });
-          START = {};
-          return pull(true).then(function () { reloadOnce(1); });
+          // Download first; only replace this device's progress once the cloud copy is in hand.
+          return backend.changedSince(uid, 0).then(function (rows) {
+            Object.keys(local).forEach(function (k) { ls(function () { localStorage.removeItem(k); }); });
+            meta = fresh; saveMeta(); START = {};
+            return pull(true, false, rows).then(function () { reloadOnce(1); });
+          });
         }
         // Keep this device: upload everything, remove cloud keys this device doesn't have.
         return backend.changedSince(uid, 0).then(function (rows) {
+          meta = fresh;
           rows.forEach(function (r) { if (!r.del && !(r.key in local)) meta.hashes[r.key] = 'remote'; if (r.t > meta.lastPull) meta.lastPull = r.t; });
           saveMeta(); return push();
         }).then(function () { toast('☁️ This device’s progress is now in the cloud.'); });
