@@ -564,7 +564,9 @@ function stationLessons(u){const ids=[];(ST_LESS[u.id]||[]).forEach(i=>{if(!ids.
 function nextLesson(u){const gd=gramDone();return stationLessons(u).find(i=>!gd[i])||null}
 function nextMissionFor(u){const mst=missState(curProf());for(const i of (ST_MISS[u.id]||[])){const m=mst(i);if(m&&!m.done)return[i,m]}return null}
 function skippable(k){const u=curUnit();if(k==='lesson')return !nextLesson(u);if(k==='mission')return !nextMissionFor(u);return false}
-function startGroup(gi){const g=GROUPS4[gi];let idx=STEPS.findIndex(s=>g[2].includes(s[0])&&!D()[s[0]]);if(idx<0)idx=STEPS.findIndex(s=>s[0]===g[2][0]);$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);stepIdx=idx;runStep()}
+let curGroup=null;function groupOrder(gi){return gi===3?['say','mission']:GROUPS4[gi][2]}
+function groupNext(){if(curGroup==null)return -1;for(const k of groupOrder(curGroup)){if(D()[k])continue;if(skippable(k)){D()[k]=true;continue}const i=STEPS.findIndex(s=>s[0]===k);if(i>=0)return i}return -1}
+function startGroup(gi){const g=GROUPS4[gi];curGroup=gi;let idx=-1;for(const k of groupOrder(gi)){if(D()[k]||skippable(k))continue;idx=STEPS.findIndex(s=>s[0]===k);if(idx>=0)break}if(idx<0)idx=STEPS.findIndex(s=>s[0]===groupOrder(gi)[0]);$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);stepIdx=idx;runStep()}
 function nextStep(){return STEPS.findIndex(s=>{if(D()[s[0]])return false;if(skippable(s[0])){D()[s[0]]=true;return false}return true})}
 function streak(){let n=0,d=T;if(!(S.days[d]&&STEPS.filter(s=>S.days[d][s[0]]).length>=MINSTEPS))d--;while(S.days[d]&&STEPS.filter(s=>S.days[d][s[0]]).length>=MINSTEPS){n++;d--}return n}
 
@@ -712,9 +714,10 @@ addEventListener('message',e=>{if(location.origin!=='null'&&e.origin!==location.
 let stepIdx=0;
 function stage(){return $('stage')}
 function shell(title,sub){const s=stage();s.replaceChildren();const top=node('div',undefined,'shellbar');const bar=node('div',undefined,'steps');const curK=STEPS[stepIdx]&&STEPS[stepIdx][0];GROUPS4.forEach(g=>{const done=g[2].every(k=>D()[k]);const sp=node('span',(done?'✓ ':g[1]+' ')+g[0],done?'ok':'');if(g[2].includes(curK))sp.className='on';bar.append(sp)});const xbtn=button('✕ Paus',backHome,'pausetop');xbtn.setAttribute('aria-label','Pause and return to start');top.append(bar,xbtn);s.append(top);if(title){const h=node('h2');h.append(sv('span',title));s.append(h)}if(sub)s.append(node('p',sub,'muted'));return s}
-function openSession(){const cp=curProf();if(cp&&cp.askPlace&&!S.placement&&!S.skipPlace){S.skipPlace=true;save();$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);runLevelCheck();return}const ns=nextStep();$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);if(ns<0){stepIdx=STEPS.findIndex(x=>x[0]==='review');runReview(true);return}stepIdx=ns;runStep()}
+function openSession(){curGroup=null;const cp=curProf();if(cp&&cp.askPlace&&!S.placement&&!S.skipPlace){S.skipPlace=true;save();$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);runLevelCheck();return}const ns=nextStep();$('home').hidden=true;$('session').hidden=false;window.scrollTo(0,0);if(ns<0){stepIdx=STEPS.findIndex(x=>x[0]==='review');runReview(true);return}stepIdx=ns;runStep()}
 function finishStep(){if(!D()[STEPS[stepIdx][0]]){D()[STEPS[stepIdx][0]]=true;S.xp=(S.xp||0)+10}S.lastActive=T;save();
   const u=curUnit(),st=ust(u);if(!st.done&&unitComplete(u)){stationDone(u);return}
+  if(curGroup!=null){const gn=groupNext();if(gn>=0){stepIdx=gn;runStep();return}curGroup=null;if(nextStep()<0){celebrate();return}backHome();return}
   const ns=nextStep();if(ns<0){celebrate();return}stepIdx=ns;runStep()}
 
 let lessonMsg=null,missionMsg=null,watchIv=null;
@@ -807,8 +810,9 @@ function typeIn(s,o){
   function skip(){if(fin)return;end();o.reveal();selfGrade(s,o.done)}
   if(!o.noFocus)setTimeout(()=>inp.focus(),150)}
 function clozeHTML(full,blank,reveal){const p=sv('div',undefined,'cloze');const i=full.indexOf(blank);if(i<0){p.textContent=full;return p}p.append(document.createTextNode(full.slice(0,i)));if(reveal)p.append(node('mark',blank));else p.append(node('span',' ','gap'));p.append(document.createTextNode(full.slice(i+blank.length)));return p}
+function clozeCue(c){if(c.en&&c.en!=='?')return c.en;const m=/^m:(\d+)-\d+$/.exec(String(c.id));const u=m&&Array.isArray(window.LESSONS)&&LESSONS[+m[1]];if(!u||!Array.isArray(u.words))return null;const k=String(c.blank).toLocaleLowerCase('sv').replace(/[.!?,]/g,'').trim();const w=u.words.find(x=>{const a=String(x[0]).toLocaleLowerCase('sv');return a===k||a.replace(/^(en|ett) /,'')===k});return w?w[1]:null}
 function clozeCard(s,c,done){
-  s.append(node('p','Type the missing word.'+(c.src?' · '+c.src:''),'label'));let p=clozeHTML(c.full,c.blank,false);s.append(p);
+  s.append(node('p','Type the missing word.'+(c.src?' · '+c.src:''),'label'));let p=clozeHTML(c.full,c.blank,false);s.append(p);const cue=clozeCue(c);if(cue)s.append(node('p','Meaning of the missing word: '+cue,'center muted'));
   const hr=node('div',undefined,'row center');hr.append(button('💡 Hear the sentence',()=>say(c.full)));s.append(hr);
   typeIn(s,{ph:'missing word',accept:[c.blank],skip:'Visa svaret',done,reveal:()=>{const q=clozeHTML(c.full,c.blank,true);p.replaceWith(q);p=q;say(c.full)}})}
 function vWord(v){return v.art&&!/^(en|ett) /.test(v.sv)?v.art+' '+v.sv:v.sv}
@@ -826,12 +830,16 @@ function vocabCard(s,c,done){
   const pj=curProf();if(pj&&pj.lv==='junior'){lbl.textContent='What does it mean? Tap the right answer.'+(c.src?' · '+c.src:'');const enOf=a=>[...new Set(a.map(v=>v.en).filter(e=>e&&e!==c.en))];const near=shuffle(enOf(unitWords(curUnit())));const pool=near.length>=3?near:near.concat(shuffle(enOf([...VOCAB.values()].flat())));const opts=shuffle([c.en].concat(pool.slice(0,3)));const o=node('div','','topts');const fb=node('div','','fb');let fin=false;
     opts.forEach(op=>{const b=button(op,()=>{if(fin)return;fin=true;const ok=op===c.en;b.classList.add(ok?'right':'wrong');Array.from(o.children).forEach(x=>{if(x.textContent===c.en)x.classList.add('right')});fb.textContent=ok?'Rätt! ✓':'Nästan! It means: '+c.en;fb.className='fb '+(ok?'ok':'no');s.append(nextRow(done,ok))});o.append(b)});s.append(o,fb);say(c.w);return}
   typeIn(s,{ph:'English meaning',lang:'en',en:true,accept:engAlts(c.en),lenient:true,skip:'Visa svaret',done,reveal,noFocus:true});say(c.w)}
+const SYN_STOP=new Set(['the','a','an','to','of','in','on','is','are','it','and','or','be']);
+function vSyn(c){const mine=new Set(engAlts(c.en||'').filter(a=>a.length>=2&&!SYN_STOP.has(a)));if(!mine.size)return[];const out=[];VOCAB.forEach(arr=>arr.forEach(v=>{if(!v||!v.sv||vWord(v)===c.w||v.sv===c.w)return;if(engAlts(v.en||'').some(a=>mine.has(a))){out.push(v.sv);const b=bare(v.sv);if(b!==v.sv)out.push(b)}}));
+  if(Array.isArray(window.LESSONS))LESSONS.forEach(u=>(u.words||[]).forEach(x=>{const a=String(x[0]);if(/…/.test(a))return;if(engAlts(x[1]||'').some(y=>mine.has(y))){out.push(a);const b=bare(a);if(b!==a)out.push(b)}}));
+  const me=norm(bare(String(c.w)));return [...new Set(out)].filter(x=>norm(bare(x))!==me)}
 function vprodCard(s,c,done){
-  s.append(node('p','Fill the gap: type the missing Swedish word (en/ett optional).','card-prompt'));
+  s.append(node('p','Fill the gap: type the missing Swedish word (en/ett optional).','card-prompt'));const syn=vSyn(c);if(syn.length)s.append(node('p','Any Swedish word with this meaning counts.','center muted'));
   if(c.ex)s.append(exNode(c.ex,true));else s.append(node('div','🧩','pic'));
   if(c.note)s.append(node('div','💭 My memory hook: '+c.note,'note'));const mn=mnemonic(c);if(mn)s.append(mn);
   const hr=node('div','','row center card-tools');hr.append(hintBtn(c.en));if(c.ex)hr.append(button('🔊 Hear sentence',()=>say(exFull(c.ex).replace(c.exw||'','…'))));s.append(hr);
-  const acc=[c.w,bare(c.w)];if(c.exw)acc.push(c.exw);if(c.ex)(c.ex.match(/\[([^\]]+)\]/g)||[]).forEach(x=>acc.push(x.slice(1,-1)));
+  const acc=[c.w,bare(c.w)].concat(syn);if(c.exw)acc.push(c.exw);if(c.ex)(c.ex.match(/\[([^\]]+)\]/g)||[]).forEach(x=>acc.push(x.slice(1,-1)));
   typeIn(s,{ph:'missing word',accept:acc,skip:'Visa svaret',done,reveal:()=>{hr.remove();const h=node('div',undefined,'word');h.append(artSpan(c.w),sayBtn(c.w));s.append(h);if(c.en)s.append(node('p','= '+c.en,'center muted'));if(c.ex){s.append(exNode(c.ex,false))}say(c.ex?exFull(c.ex):c.w)}})}
 function formsCard(s,c,done){
   const q={noun:'Say the forms: the …, many …, all the …',verb:'Say the forms: now, yesterday, has …',adj:'Say the forms: ett …, många …'}[c.pos]||'Say the forms';
@@ -975,7 +983,7 @@ function runGame(){
   shareKnown();const g=pickGame(),u=curUnit(),p=curProf();const nm=GAME_NAMES[g.id]||['🎯',g.id];
   const s=shell(nm[0]+' '+nm[1],g.main?'This station’s grammar. Get 8 of 10 right to pass — you can play again as often as you like.':g.focus?'⚠ A weak spot from your level test. Get 8 of 10 right and it is strong again!':'This station’s game is passed ✓ — here is a review game from an earlier station.');
   const f=node('iframe');f.className='arena';f.title='Grammar game';f.src='arena.html?embed=1&game='+encodeURIComponent(g.id)+'&lv='+(p.lv||'junior')+'&pid='+encodeURIComponent(p.id)+'&name='+encodeURIComponent(p.name)+'&av='+encodeURIComponent(p.av);s.append(f);
-  const r=node('div',undefined,'row');const ll=node('a','🎓 Lesson');ll.href='grammatik.html#'+u.game;ll.target='_blank';r.append(ll,button('Skip today',()=>{arenaMsg=null;finishStep()}),exitBtn());s.append(r);
+  const r=node('div',undefined,'row');const hasL=id=>GRAM_PATH.some(x=>x[0]===id);const ll=node('a','🎓 Lesson · '+nm[1]);const lid=hasL(g.id)?g.id:null;ll.href='grammatik.html#'+(lid||u.game);ll.target='_blank';if(!lid){ll.textContent='🎓 Station lesson · '+((GAME_NAMES[u.game]||['',u.game])[1])}r.append(ll,button('Skip today',()=>{arenaMsg=null;finishStep()}),exitBtn());s.append(r);
   arenaMsg=m=>{if(m.type==='arena-done'&&g.focus&&m.game===g.id&&(m.right||0)>=8){S.focus=S.focus.filter(x=>x!==g.id);save();toast('💪 Weak spot fixed: '+(GAME_NAMES[g.id]||['',g.id])[1])}
     if(m.type==='arena-done'){if(m.game===u.game){const st=ust(u);const before=st.game;st.game=Math.max(st.game,m.right||0);save();if(before<8&&st.game>=8)toast('🎯 Grammar passed for this station!')}}
     else if(m.type==='arena-close'){arenaMsg=null;if(m.right!==undefined)finishStep();else backHome()}}
@@ -997,10 +1005,19 @@ function runWatch(){
   s.append(w);
   const ar=node('div','','row');if(!V[3]){const a=node('a','Open on YouTube ↗');a.href='https://www.youtube.com/watch?v='+vid;a.target='_blank';a.rel='noopener';ar.append(a)}
   ar.append(button('📖 Audiobook instead today',()=>{ADB.all().then(bs=>{if(!bs.length){toast('No audiobook yet — a parent can add one in the 🎧 Lyssna tab.');return}w.replaceWith(audioPlayer(bs[0]));toast('Listen for about 10 minutes, then tap ✓ Klar.')}).catch(()=>toast('Audiobooks are not available in this browser.'))}));s.append(ar);
-  s.append(node('p','⏱ 5–8 minutes is enough — you can stop any time after that. Afterwards, tell someone at home one thing you learned (in Swedish!).','muted'));
-  const r=node('div',undefined,'row');const WAIT=180,t0=Date.now();const klar=button('✓ Klar',()=>{if(!st.videos.includes(vid)&&u.videos.includes(vid))st.videos.push(vid);addXP(5,s);save();finishStep()},'primary');klar.disabled=true;
-  const tick=()=>{const left=WAIT-Math.floor((Date.now()-t0)/1000);if(!document.body.contains(klar)){clearInterval(watchIv);watchIv=null;return}if(left<=0){klar.disabled=false;klar.textContent='✓ Klar';clearInterval(watchIv);watchIv=null}else klar.textContent='Klar om '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};if(watchIv)clearInterval(watchIv);
-  r.append(klar,button('Video doesn’t work',()=>{const a=13+Math.floor(Math.random()*7),b=12+Math.floor(Math.random()*7);const v=prompt('Grown-up check: '+a+' × '+b+' = ?');if(v===null)return;if(Number(v)!==a*b){toast('Not quite — ask a grown-up.');return}st.videoSkip=true;save();toast('OK — this station’s video counts as done.');finishStep()}),button('Skip today',finishStep),exitBtn());s.append(r);watchIv=setInterval(tick,1000);tick();
+  s.append(node('p','⏱ Watch for at least 3 minutes — 5–8 is ideal. The timer starts when you press play (or tap “I started watching”). Then write one thing you noticed, and tell someone at home about it in Swedish!','muted'));
+  const r=node('div',undefined,'row');const WAIT=180;let t0=null;
+  const note=node('input',undefined,'spell');note.placeholder='One thing I noticed (any language)';note.setAttribute('aria-label','One thing I noticed');note.autocomplete='off';note.hidden=true;
+  const klar=button('✓ Klar',()=>{if((note.value||'').trim().length<3){toast('Write one thing you noticed first 🙂');note.focus();return}if(!st.videos.includes(vid)&&u.videos.includes(vid))st.videos.push(vid);addXP(5,s);save();finishStep()},'primary');klar.disabled=true;
+  let startBtn=null;const yt=ev=>{if(!w.querySelector('iframe')||ev.source!==w.querySelector('iframe').contentWindow)return;let d=ev.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}if(d&&d.event==='infoDelivery'&&d.info&&d.info.playerState===1)begin()};
+  function begin(){if(t0)return;t0=Date.now();if(startBtn){startBtn.remove();startBtn=null}}
+  const tick=()=>{if(!document.body.contains(klar)){clearInterval(watchIv);watchIv=null;window.removeEventListener('message',yt);return}
+    if(!t0){klar.textContent='✓ Klar (press play first)';return}
+    const left=WAIT-Math.floor((Date.now()-t0)/1000);if(left<=0){klar.disabled=false;note.hidden=false;klar.textContent='✓ Klar';clearInterval(watchIv);watchIv=null;window.removeEventListener('message',yt)}else klar.textContent='Klar om '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  if(watchIv)clearInterval(watchIv);
+  const fr=w.querySelector('iframe');if(fr){fr.src+='&enablejsapi=1';fr.addEventListener('load',()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(x){}});window.addEventListener('message',yt)}
+  startBtn=button('▶ I started watching',begin);
+  r.append(startBtn,klar,button('Video doesn’t work',()=>{const a=13+Math.floor(Math.random()*7),b=12+Math.floor(Math.random()*7);const v=prompt('Grown-up check: '+a+' × '+b+' = ?');if(v===null)return;if(Number(v)!==a*b){toast('Not quite — ask a grown-up.');return}st.videoSkip=true;save();toast('OK — this station’s video counts as done.');finishStep()}),button('Skip today',finishStep),exitBtn());s.append(note,r);watchIv=setInterval(tick,1000);tick();
 }
 
 /* ---------- level test (nivåprov) ---------- */
@@ -1127,7 +1144,7 @@ function runSay(){
   const rb=node('div','','rec');recorder(rb);s.append(rb);
   const ch=node('div',undefined,'chips');const ta=node('textarea');ta.lang='sv';ta.placeholder='Skriv här …';
   usePrompt[2].forEach(x=>ch.append(button(x+' …',()=>{ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+x+' ';ta.focus()})));
-  s.append(ch,ta);const r=node('div',undefined,'row');r.append(button('Save ✓',()=>{const t=ta.value.trim();let rest=t.toLowerCase();usePrompt[2].forEach(x=>{rest=rest.split(String(x).toLowerCase()).join(' ')});if((rest.match(/[a-zåäöéü]{2,}/g)||[]).length<3){toast('Write at least 3 words of your own 🙂');return}stopRec();S.out.push({d:T,q:usePrompt[0],text:t,corr:null,isl});if(!st.said)st.said=true;else if(isl)S.isl[isl]++;addXP(5,s);save();toast('Saved — a parent will check it');finishStep()},'primary'),button('Skip today',()=>{stopRec();finishStep()}),exitBtn());s.append(r);
+  s.append(ch,ta);const r=node('div',undefined,'row');r.append(button('Save ✓',()=>{const t=ta.value.trim();let rest=t.toLowerCase();usePrompt[2].forEach(x=>{rest=rest.split(String(x).toLowerCase()).join(' ')});const cw=x=>(x.match(/[a-zåäöéü]{2,}/g)||[]).length;if(cw(rest)<1){toast('Finish the sentence after the starter 🙂');return}if(cw(t.toLowerCase())<3){toast('Write a short sentence — at least 3 words 🙂');return}stopRec();S.out.push({d:T,q:usePrompt[0],text:t,corr:null,isl});if(!st.said)st.said=true;else if(isl)S.isl[isl]++;addXP(5,s);save();toast('Saved — a parent will check it');finishStep()},'primary'),button('Skip today',()=>{stopRec();finishStep()}),exitBtn());s.append(r);
 }
 
 /* ---------- picture word check (A2 core) ---------- */
