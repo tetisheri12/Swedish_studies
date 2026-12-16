@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ragnarskatt.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ragnarskatt.com/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ragnarskatt.com/daily.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/uppdrag.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/arena.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/grammatik.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/ordbank.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/reader.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/resurser.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/klubben.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/kemi.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ragnarskatt.com/app.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 </urlset>
