@@ -455,6 +455,7 @@ const DROPSET=new Set(DROP_IDS);
 const VOCAB=new Map();RIV.concat(RIVB,NEWV).forEach(v=>{if(DROPSET.has(v.id))return;if(!VOCAB.has(v.u))VOCAB.set(v.u,[]);VOCAB.get(v.u).push(v)});
 const VBYID=new Map(RIV.concat(RIVB,NEWV).map(v=>[v.id,v]));
 const KID_BLOCK=new Set(['mord','överdos','morfin','cannabis','knivmörda','jävel','jävla','förjävlig','våldtäkt','dödsstraff']);
+function knownNouns(){const out=new Set();for(let i=0;i<=Math.min(S.unit,UNITS.length-1);i++)(VOCAB.get(UNITS[i].id)||[]).forEach(v=>{out.add(bare(v.sv).toLowerCase())});return[...out]}
 function unitWords(u){const a=VOCAB.get(u.id)||[];const p=typeof curProf==='function'?curProf():null;return p&&p.lv==='junior'?a.filter(v=>!KID_BLOCK.has(norm(bare(v.sv)))):a}
 const SAGA=new Map(SAGAS_RAW.trim().split('\n').map(l=>{const[id,e,badge,svt,ent]=l.split('|');return[id,{e,badge,sv:svt,en:ent}]}));
 function originOf(w){const k=norm(bare(String(w))).replace(/ …/g,'');return ORIGINS[k]||null}
@@ -987,7 +988,7 @@ function shareKnown(){try{const n=new Set(),v=new Set(),a=new Set();
 function runGame(){
   shareKnown();const g=pickGame(),u=curUnit(),p=curProf();const nm=GAME_NAMES[g.id]||['🎯',g.id];
   const s=shell(nm[0]+' '+nm[1],g.main?'This station’s grammar. Get 8 of 10 right to pass — you can play again as often as you like.':g.focus?'⚠ A weak spot from your level test. Get 8 of 10 right and it is strong again!':'This station’s game is passed ✓ — here is a review game from an earlier station.');
-  const f=node('iframe');f.className='arena';f.title='Grammar game';f.src='arena.html?embed=1&game='+encodeURIComponent(g.id)+'&lv='+(p.lv||'junior')+'&pid='+encodeURIComponent(p.id)+'&name='+encodeURIComponent(p.name)+'&av='+encodeURIComponent(p.av);s.append(f);
+  const f=node('iframe');f.className='arena';f.title='Grammar game';f.src='arena.html?embed=1&game='+encodeURIComponent(g.id)+'&lv='+(p.lv||'junior')+'&pid='+encodeURIComponent(p.id)+'&name='+encodeURIComponent(p.name)+'&av='+encodeURIComponent(p.av)+'&known='+encodeURIComponent(knownNouns().join(','))+'&uch='+(UNITS[Math.min(S.unit,UNITS.length-1)].ch||1);s.append(f);
   const r=node('div',undefined,'row');const hasL=id=>GRAM_PATH.some(x=>x[0]===id);const ll=node('a','🎓 Lesson · '+nm[1]);const lid=hasL(g.id)?g.id:null;ll.href='grammatik.html#'+(lid||u.game);ll.target='_blank';if(!lid){ll.textContent='🎓 Station lesson · '+((GAME_NAMES[u.game]||['',u.game])[1])}r.append(ll,button('Skip today',()=>{arenaMsg=null;finishStep('skip')}),exitBtn());s.append(r);
   arenaMsg=m=>{if(m.type==='arena-done'&&g.focus&&m.game===g.id&&(m.right||0)>=8){S.focus=S.focus.filter(x=>x!==g.id);save();toast('💪 Weak spot fixed: '+(GAME_NAMES[g.id]||['',g.id])[1])}
     if(m.type==='arena-done'){if(m.game===u.game){const st=ust(u);const before=st.game;st.game=Math.max(st.game,m.right||0);save();if(before<8&&st.game>=8)toast('🎯 Grammar passed for this station!')}}
