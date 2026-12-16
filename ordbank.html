@@ -360,10 +360,10 @@ function render(){const {words}=collect();
   const list=$('list');list.replaceChildren();
   if(!PROF){const e=node('div','','empty');e.append(node('p','Choose who is practising first.'));const a=node('a','Go to Idag');a.href='daily.html';e.append(a);list.append(e);return}
   if(!show.length){const e=node('div','','empty');if(window.catEl)e.append(catEl('sleep','orange','cat'));e.append(node('p',words.length?'No words match.':'No words yet. Words land here after you practise them in Idag (step “Lär”), or when you tap ＋ on a word in Läsa.','muted'));list.append(e);return}
-  show.slice(0,400).forEach(w=>{const r=node('div','','row');r.append(button('🔊',()=>say(w.sv),'say'));
+  show.slice(0,400).forEach(w=>{const r=node('div','','row');{const sb=button('🔊',()=>say(w.sv),'say');sb.setAttribute('aria-label','Listen to '+(w.form||w.sv));r.append(sb)}
     const mid=node('div');mid.style.minWidth='0';if(w.pending==='reader'){const hd=node('b',w.form);hd.style.fontSize='20px';hd.lang='sv';mid.append(hd)}const sn=sentNode(w,'sv');if(w.pending==='reader')sn.style.cssText='font-size:15px;color:var(--muted)';mid.append(sn);if(w.en)mid.append(node('div',w.en,'en'));const meta=node('div','','meta');meta.append(node('span',SL[w.status][0],'pill '+SL[w.status][1]),node('span',w.src,'pill'));mid.append(meta);r.append(mid);
-    const acts=node('div','','acts');if(w.pending==='reader')acts.append(button('▶ Lär mig',()=>{startWords([w])},'small primary'));if(!w.pending&&w.status!=='know')acts.append(button('✓ Kan',()=>know(w),'small'));
-    const del=button('🗑',()=>{if(del.dataset.sure){remove(w);return}del.dataset.sure=1;del.textContent='Ta bort?';setTimeout(()=>{del.dataset.sure='';del.textContent='🗑'},3000)},'small');del.setAttribute('aria-label','Remove word');acts.append(del);r.append(acts);list.append(r)});
+    const acts=node('div','','acts');if(w.pending==='reader'){const lb=button('▶ Lär mig',()=>{startWords([w])},'small primary');lb.setAttribute('aria-label','Learn '+(w.form||w.sv));acts.append(lb)};if(!w.pending&&w.status!=='know'){const kb=button('✓ Kan',()=>know(w),'small');kb.setAttribute('aria-label','I know '+(w.form||w.sv));acts.append(kb)};
+    const del=button('🗑',()=>{if(del.dataset.sure){remove(w);return}del.dataset.sure=1;del.textContent='Ta bort?';setTimeout(()=>{del.dataset.sure='';del.textContent='🗑'},3000)},'small');del.setAttribute('aria-label','Remove '+(w.form||w.sv));acts.append(del);r.append(acts);list.append(r)});
   if(show.length>400)list.append(node('p','Showing 400 of '+show.length+' — search to find the rest.','muted'));
 }
 

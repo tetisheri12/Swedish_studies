@@ -461,14 +461,15 @@ function update(){
   if(prevDone){const fresh=[...doneNow].filter(i=>!prevDone.has(i));if(fresh.length){const i=fresh[0];stampFx(missions[i].place);const st=$('passport').children[i];if(st)st.classList.add('thump');const c=$('stamps');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
   prevDone=doneNow;
 }
-function openMission(i){current=i;try{localStorage.setItem(KEY+'-last',String(i))}catch(e){}const first=missions[i].tasks.findIndex((t,j)=>!state.solved.includes(i+'-'+j));step=first<0?0:first;view=(solvedCount(i)===0||/[?&]embed=1/.test(location.search))?'words':first<0?'boss':'tasks';$('game').hidden=false;draw();$('game').scrollIntoView({behavior:'auto',block:'start'})}
+function openMission(i){current=i;try{localStorage.setItem(KEY+'-last',String(i))}catch(e){}const first=missions[i].tasks.findIndex((t,j)=>!state.solved.includes(i+'-'+j));step=first<0?0:first;const sv0=state.view&&state.view[i];view=['words','story','tasks','boss'].includes(sv0)?sv0:'words';if(view==='tasks'&&first<0)view='boss';$('game').hidden=false;draw();$('game').scrollIntoView({behavior:'auto',block:'start'})}
 
 /* ---------- Mission view ---------- */
 function draw(){
   if(synth)synth.cancel();
   $('studioholder').append($('designer'));
   const m=missions[current],g=$('game');g.replaceChildren();
-  let head=node('div',undefined,'gamehead');head.append(node('span','UNIT '+(m.unit||current+1)+' / '+m.place,'label'),button('Close',()=>{g.hidden=true;if(synth)synth.cancel()}));
+  if(!state.view||typeof state.view!=='object')state.view={};if(state.view[current]!==view){state.view[current]=view;save()}
+  let head=node('div',undefined,'gamehead');head.append(node('span',(/[?&]embed=1/.test(location.search)?'MISSION':'UNIT '+(m.unit||current+1))+' / '+m.place,'label'),button('Close',()=>{g.hidden=true;if(synth)synth.cancel()}));
   const h=node('h2',m.title+' ');h.append(sv('span',m.sv,'svtitle'));g.append(head,h);
   let p=node('progress');p.max=m.tasks.length+1;p.value=solvedCount(current)+(state.boss.includes(current)?1:0);g.append(p);
   const tabs=node('div',undefined,'tabs');tabs.setAttribute('role','tablist');
