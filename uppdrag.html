@@ -461,7 +461,7 @@ function update(){
   if(prevDone){const fresh=[...doneNow].filter(i=>!prevDone.has(i));if(fresh.length){const i=fresh[0];stampFx(missions[i].place);const st=$('passport').children[i];if(st)st.classList.add('thump');const c=$('stamps');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
   prevDone=doneNow;
 }
-function openMission(i){current=i;try{localStorage.setItem(KEY+'-last',String(i))}catch(e){}const first=missions[i].tasks.findIndex((t,j)=>!state.solved.includes(i+'-'+j));step=first<0?0:first;view=solvedCount(i)===0?'words':first<0?'boss':'tasks';$('game').hidden=false;draw();$('game').scrollIntoView({behavior:'auto',block:'start'})}
+function openMission(i){current=i;try{localStorage.setItem(KEY+'-last',String(i))}catch(e){}const first=missions[i].tasks.findIndex((t,j)=>!state.solved.includes(i+'-'+j));step=first<0?0:first;view=(solvedCount(i)===0||/[?&]embed=1/.test(location.search))?'words':first<0?'boss':'tasks';$('game').hidden=false;draw();$('game').scrollIntoView({behavior:'auto',block:'start'})}
 
 /* ---------- Mission view ---------- */
 function draw(){
@@ -518,6 +518,7 @@ function solvedSentence(t){
 function drawTask(g,m){
   if(step>=m.tasks.length)step=0;
   const t=m.tasks[step];order=[];choice=null;passed=false;tries=0;
+  {const fu=m.tasks.findIndex((x,j)=>!state.solved.includes(current+'-'+j));if(step>0&&step===fu&&view==='tasks'){const rb=node('div',undefined,'solvedline');rb.append(node('span','↩ Continuing where you left off — '+solvedCount(current)+' of '+m.tasks.length+' solved.'),button('Start from challenge 1',()=>{step=0;draw()}));g.append(rb)}}
   g.append(node('p',step===0?m.intro:'Challenge '+(step+1)+' of '+m.tasks.length+(state.solved.includes(key())?' · solved before':''),'muted'),node('h3',t.prompt));
   if(t.type==='tiles'){
     g.append(node('p','Tap the tiles to build. Tap a placed tile to return it.','muted'));
