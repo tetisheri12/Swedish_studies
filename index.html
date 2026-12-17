@@ -972,7 +972,7 @@
     /* ── RESPONSIVE & REDUCED MOTION ─────────────────── */
     @media (max-width: 860px) {
       .nav-links, .side-peeker { display: none; }
-      .hero-grid, .showcase-card, .steps-grid { grid-template-columns: 1fr; }
+      .hero-grid, .showcase-card, .steps-grid { grid-template-columns: minmax(0, 1fr); }.hero-grid > *, .showcase-card > *, .steps-grid > * { min-width: 0; }
       .span-7, .span-5 { grid-column: span 12; }
       .stamp { right: 6px; bottom: -26px; width: 92px; height: 92px; font-size: 13px; }
     }
@@ -1016,7 +1016,7 @@ header .btn,header .btn-outline{white-space:nowrap}
 .preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0}
 @media(max-width:860px){#contact .cwrap{grid-template-columns:1fr}#contact .cimg{display:none}}
 @media(max-width:480px){#contact .two{grid-template-columns:1fr}#contact .cbox{padding:18px;box-shadow:5px 5px 0 var(--gold)}}
-</style>
+.showcase-stage{min-width:0;max-width:100%;overflow-x:auto}.showcase-stage *{min-width:0}</style>
 </head>
 <body>
 
